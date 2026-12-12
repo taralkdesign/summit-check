@@ -1172,6 +1172,7 @@ main{gap:28px!important}
 @keyframes flashring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--spruce) 60%,transparent)}60%{box-shadow:0 0 0 8px color-mix(in srgb,var(--spruce) 0%,transparent)}100%{box-shadow:none}}
 @media(max-width:860px){.overall{grid-template-columns:1fr;padding:18px}}
 </style>
+<style id="p9">.jelse{font-size:13px;color:var(--mute)}.jelse a{font-weight:600}.jwho em{font-style:normal}</style>
 <script>
 {
 const PEAKS=[
@@ -1925,17 +1926,20 @@ function sampleItems(t){const W=t.wp,n=W.length,a=W[Math.min(1,n-1)][0],b=W[Math
 function journeyItems(){const t=curRoute(),win=12*3600e3,now=Date.now(),wps=t?t.wp.map(w=>w[0]):[];
   if(jSample&&t)return sampleItems(t);
   const reps=store.get('sc_rep_'+cur.id,[]).map(r=>({who:'Summit Check hiker',at:r.at||r.date+'T12:00',wp:r.wp||null,text:[r.surface,r.gear,r.note].filter(Boolean).join('. '),src:'Hiker report'}));
-  const S=social[cur.id],posts=(S?S.posts:[]).map(x=>({who:x.who||x.acct,at:x.at,url:x.url,text:x.text,src:'Mastodon',wp:wps.find(n=>wpAliases(n).some(a=>a.length>3&&x.text.toLowerCase().includes(a)))||null}));
+  const S=social[cur.id],posts=(S?S.posts:[]).map(x=>({who:x.who||x.acct,at:x.at,url:x.url,text:x.text,src:x.src||'Mastodon',wp:wps.find(n=>wpAliases(n).some(a=>a.length>3&&x.text.toLowerCase().includes(a)))||null}));
   return [...reps,...posts].filter(x=>now-new Date(x.at)<win&&now-new Date(x.at)>=0&&callOf(signals(x.text))>=0).sort((a,b)=>a.at.localeCompare(b.at))}
 const agoS=d=>{const m=Math.max(1,Math.round((Date.now()-new Date(d))/6e4));return m<60?m+' min ago':Math.round(m/60)+' h ago'};
 function crowdCall(){const it=journeyItems();if(!it.length)return null;const L=it.map(x=>({x,l:callOf(signals(x.text))}));const last=L[L.length-1],recent=L.filter(o=>Date.now()-new Date(o.x.at)<4*3600e3);const top=(recent.length?recent:[last]).reduce((a,b)=>b.l>=a.l?b:a);
   return {lvl:top.l,item:top.x,ago:agoS(top.x.at),sample:!!top.x.sample,first:L[0],L}}
+function srcLine(){const S=social[cur.id];const live=(S&&S.srcs&&S.srcs.length?S.srcs:['Mastodon','Bluesky']);return live.map(x=>`<b>${x}</b>`).join(', ')+' and Summit Check hiker reports'}
+function elseLinks(){const pk=cur.n.replace(/\s*\(.*\)/,''),q=encodeURIComponent(pk+' conditions');const tag=(TAGS[cur.id]||[pk.replace(/\W/g,'').toLowerCase()])[0];
+  return [`<a href="https://www.reddit.com/search/?q=${q}&sort=new" target="_blank" rel="noopener">Reddit</a>`,`<a href="https://www.alltrails.com/search?q=${encodeURIComponent(pk)}" target="_blank" rel="noopener">AllTrails reviews</a>`,`<a href="https://www.instagram.com/explore/tags/${tag}/" target="_blank" rel="noopener">Instagram #${tag}</a>`].join(' · ')}
 function renderJourney(){
   setTimeout(syncDuo,0);
   const el=$('journey');if(!el)return;const t=curRoute();if(!t){el.innerHTML='';return}
   const cc=crowdCall(),pk=cur.n.replace(/\s*\(.*\)/,'');
   const head=`<div class="sayhead"><span class="sayk">${ic('chat')} Climbers say<span class="livedot">live</span></span><label class="jsw"><input type="checkbox" id="jSample" ${jSample?'checked':''}><span>Sample</span></label></div>`;
-  if(!cc){el.style.setProperty('--cc','var(--spruce)');el.innerHTML=head+`<div class="jempty">${ic('chat')}<div><b>No gear calls in the last 12 hours.</b><p>When climbers post from the route, their calls show here in order, like the moment microspikes stop being enough.</p><p><a href="#" id="jReport">Post a report</a> · or switch on <strong>Sample</strong> to see it work.</p></div></div>`;return}
+  if(!cc){el.style.setProperty('--cc','var(--spruce)');el.innerHTML=head+`<div class="jempty">${ic('chat')}<div><b>No gear calls in the last 12 hours.</b><p>Checking ${srcLine()} for posts about ${esc(pk)} that mention traction, snow or ice. When climbers post from the route, their calls show here in order.</p><p class="jelse">Also check: ${elseLinks()}</p><p><a href="#" id="jReport">Post a report</a> · or switch on <strong>Sample</strong> to see it work.</p></div></div>`;return}
   const L=cc.L,lv=Math.max(0,cc.lvl),col=LADDER[lv][2],first=Math.max(0,L[0].l);el.style.setProperty('--cc',col);
   const notSpikes=lv>=3&&L.some(o=>signals(o.x.text).some(z=>z.g==='spikes'&&z.st==='no'));
   const shift=lv>first?`Raised from ${esc(LADDER[first][0].toLowerCase())} (${agoS(L[0].x.at)}) to ${esc(LADDER[lv][0].toLowerCase())} (${cc.ago}).`:`Steady since ${agoS(L[0].x.at)}.`;
@@ -1945,7 +1949,7 @@ function renderJourney(){
     return `<li class="${up?'up':''}" style="--c:${c[2]}"><span class="jtime">${agoS(o.x.at).replace(' ago','')}<small>ago</small></span><span class="jrail"><i></i></span><div class="jbody">${up?'<span class="jraise">↑ Call raised</span>':''}<p class="jcall"><b>${esc(c[0])}</b>${o.x.wp?` · ${esc(o.x.wp)}`:''}</p><q>${esc(o.x.text)}</q><div class="jfoot">${chips}<span class="jwho">${esc(o.x.who)}${o.x.sample?' · <em>sample</em>':' · '+esc(o.x.src)}${o.x.url?` · <a href="${esc(o.x.url)}" target="_blank" rel="noopener">post</a>`:''}</span></div></div></li>`}).join('');
   el.innerHTML=head+(cc.sample?`<p class="jbanner">${ic('alert')}<span><strong>Sample</strong> · made-up reports, not real conditions on ${esc(pk)}</span></p>`:'')+
    `<div class="ccall"><span class="cc-ic">${ic(LADDER[lv][1])}</span><div><b>${esc(LADDER[lv][0])}${notSpikes?', not microspikes':''}</b><p>${cc.item.wp?`From ${esc(cc.item.wp)} up. `:''}${shift}</p></div></div>`+
-   `<div class="jlist"><div class="jlisthd"><span>Reports, newest first</span><span class="jnav"><span id="jPos"></span><button type="button" class="jarr" data-jn="-1" aria-label="Newer report">▲</button><button type="button" class="jarr" data-jn="1" aria-label="Older report">▼</button></span></div><div class="jscroll" tabindex="0" aria-label="Reports, newest first"><ol class="jv">${items}</ol></div><button type="button" class="jnext" id="jNext" hidden></button></div><p class="jnote">${L.length} report${L.length>1?'s':''} in the last 12 hours · calls read from the words people use · your gear list follows the latest call</p>`;
+   `<div class="jlist"><div class="jlisthd"><span>Reports, newest first</span><span class="jnav"><span id="jPos"></span><button type="button" class="jarr" data-jn="-1" aria-label="Newer report">▲</button><button type="button" class="jarr" data-jn="1" aria-label="Older report">▼</button></span></div><div class="jscroll" tabindex="0" aria-label="Reports, newest first"><ol class="jv">${items}</ol></div><button type="button" class="jnext" id="jNext" hidden></button></div><p class="jnote">${cc.sample?`${L.length} sample reports`:`${L.length} report${L.length>1?'s':''} in the last 12 hours from ${srcLine()}`} · calls read from the words people use · your gear list follows the latest call</p>`;
 }
 
 document.addEventListener('change',e=>{if(e.target.id==='jSample'){jSample=e.target.checked;planResults()}});
@@ -2073,6 +2077,11 @@ function groundFor(name){
 
 // ---------- Social feed: Mastodon public hashtag timelines (readable by a page, no sign-in) + hiker reports
 const TAGS={whitney:['mountwhitney','mtwhitney'],baldy:['mtbaldy','mountbaldy','mountsanantonio'],sanjac:['sanjacinto','mtsanjacinto','sanjacintopeak'],gorgonio:['sangorgonio','mountsangorgonio'],halfdome:['halfdome','yosemite'],tallac:['mounttallac','tallac'],rainier:['mountrainier','mtrainier','rainier'],hood:['mounthood','mthood'],shasta:['mountshasta','mtshasta'],helens:['mountsthelens','mtsthelens','sthelens']};
+const BSKY={whitney:['mount whitney','mt whitney'],baldy:['mt baldy','mount baldy','baldy bowl','devils backbone'],sanjac:['san jacinto','mt san jacinto'],gorgonio:['san gorgonio'],halfdome:['half dome'],tallac:['mount tallac','mt tallac'],rainier:['mount rainier','mt rainier','camp muir'],hood:['mount hood','mt hood','timberline lodge'],shasta:['mount shasta','mt shasta'],helens:['mount st helens','mt st helens']};
+async function loadBsky(p){const qs=BSKY[p.id]||[];if(!qs.length)return {posts:[],ok:true};const since=new Date(Date.now()-72*3600e3).toISOString();
+  const res=await Promise.allSettled(qs.map(q=>fetch(`https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=${encodeURIComponent('"'+q+'"')}&sort=latest&limit=50&since=${encodeURIComponent(since)}`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})));
+  const posts=[];let ok=0;res.forEach(r=>{if(r.status!=='fulfilled')return;ok++;(r.value.posts||[]).forEach(x=>{const a=x.author||{},rk=String(x.uri||'').split('/').pop();posts.push({src:'Bluesky',id:x.uri,who:a.displayName||a.handle||'',acct:a.handle||'',at:(x.record&&x.record.createdAt)||x.indexedAt,text:String((x.record&&x.record.text)||'').replace(/\s+/g,' ').trim(),url:`https://bsky.app/profile/${a.handle||a.did}/post/${rk}`})})});
+  return {posts,ok:ok>0}}
 const BROAD={yosemite:/half ?dome/i,rainier:/mount rainier|mt\.? rainier|paradise|camp muir/i};
 let social={},socialFor=null,openFeeds=new Set();
 const strip=h=>{const d=document.createElement('div');d.innerHTML=String(h).replace(/<br\s*\/?>/gi,' ').replace(/<\/p>/gi,' ');return (d.textContent||'').replace(/\s+/g,' ').trim()};
@@ -2080,13 +2089,14 @@ const localDay=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.get
 const dayKey=k=>{const d=new Date();d.setDate(d.getDate()-k);return localDay(d)};
 const ago=d=>{const m=Math.round((Date.now()-new Date(d))/6e4);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
 async function loadSocial(p){
-  const tags=TAGS[p.id];if(!tags){social[p.id]={posts:[],err:null};return}
+  const tags=TAGS[p.id]||[];const bP=loadBsky(p).catch(()=>({posts:[],ok:false}));
   const res=await Promise.allSettled(tags.map(t=>fetch(`https://mastodon.social/api/v1/timelines/tag/${t}?limit=40`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>j.map(x=>Object.assign(x,{_tag:t})))));
   const seen=new Set(),posts=[];let ok=0;
   res.forEach(r=>{if(r.status!=='fulfilled')return;ok++;r.value.forEach(x=>{const id=x.reblog?x.reblog.id:x.id;if(seen.has(id))return;seen.add(id);const o=x.reblog||x;const text=strip(o.content);if(BROAD[x._tag]&&!BROAD[x._tag].test(text))return;
     posts.push({src:'Mastodon',who:o.account?.display_name||o.account?.acct||'',acct:o.account?.acct||'',at:o.created_at,text,url:o.url||o.uri,tag:x._tag})})});
-  posts.sort((a,b)=>b.at.localeCompare(a.at));
-  social[p.id]={posts,err:ok?null:'Could not reach Mastodon.'};
+  const B=await bP;B.posts.forEach(x=>{if(seen.has(x.id))return;seen.add(x.id);posts.push(x)});
+  posts.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  social[p.id]={posts,err:(ok||B.ok)?null:'Could not reach Mastodon or Bluesky.',srcs:[ok?'Mastodon':null,B.ok?'Bluesky':null].filter(Boolean)};
   if(p===cur){renderCams();renderTrail()}
 }
 function wpAliases(name){const n=name.toLowerCase().replace(/\s*\(.*\)/,'').replace(/^(the|top of|start of|base of)\s+/,'');const a=[n];if(/switchbacks/.test(n))a.push('switchbacks');if(/&/.test(n))n.split('&').forEach(x=>a.push(x.trim()));return a}
@@ -2104,12 +2114,12 @@ function feedFor(name){
     :all.length?`<strong>Nothing in the last 48 hours.</strong> The newest mention was ${ago(all[0].at)}, so it may not reflect current conditions.`:`<strong>No posts mention ${esc(name)} yet.</strong>`;
   const card=x=>{const old=Date.now()-new Date(x.at)>=2*864e5;return `<div class="post"><div class="who"><span class="src${x.hr?' hr':''}">${esc(x.src)}</span><b>${esc(x.who)}</b>${x.acct?`<span>@${esc(x.acct)}</span>`:''}<span class="${old?'old':''}">${x.hr?esc(x.at.slice(0,10)):ago(x.at)}${old?' (older)':''}</span></div><p>${esc(x.text.length>240?x.text.slice(0,237)+'…':x.text)}</p>${(x.media||[]).length?`<div class="mgrid">${x.media.map(m=>mediaThumb(m)).join('')}</div>`:''}${extract(x.text).length?`<div>${kwChips(extract(x.text))}</div>`:''}${x.url?`<a class="small" href="${esc(x.url)}" target="_blank" rel="noopener">View original post</a>`:''}</div>`};
   const shown=[...recent.slice(0,5),...older.slice(0,Math.max(0,3-recent.length))];
-  return `<details class="feed" data-wp="${esc(name)}"${openFeeds.has(name)?' open':''}><summary><span class="cnt">${recent.length}</span><span class="small">${sum}<br><span class="mute">${head} · Mastodon${(TAGS[cur.id]||[]).map(t=>' #'+t).join('')} + hiker reports</span></span><span class="tap">${all.length?'Tap for posts':'Tap'}</span></summary>
+  return `<details class="feed" data-wp="${esc(name)}"${openFeeds.has(name)?' open':''}><summary><span class="cnt">${recent.length}</span><span class="small">${sum}<br><span class="mute">${head} · Mastodon, Bluesky + hiker reports</span></span><span class="tap">${all.length?'Tap for posts':'Tap'}</span></summary>
    <div class="posts">${shown.length?shown.map(card).join(''):'<p class="small mute">Be the first: post a hiker report for this milestone below.</p>'}
    ${S.err?`<p class="small mute">${esc(S.err)}</p>`:''}<p class="small mute">Also check: <a target="_blank" rel="noopener" href="https://x.com/search?q=${encodeURIComponent('"'+name+'" '+SOC[cur.id][0])}&f=live">X</a> · <a target="_blank" rel="noopener" href="https://www.reddit.com/search/?q=${encodeURIComponent('"'+name+'" '+SOC[cur.id][0])}&sort=new">Reddit</a>. These can't be read by this page.</p></div></details>`;
 }
 document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('feed')){d.open?openFeeds.add(d.dataset.wp):openFeeds.delete(d.dataset.wp)}},true);
-function mountainFeedLine(){const S=social[cur.id];if(!S)return 'Loading social posts…';const r=S.posts.filter(x=>Date.now()-new Date(x.at)<2*864e5);return S.err?esc(S.err):`<strong>${r.length}</strong> Mastodon post${r.length===1?'':'s'} about ${esc(cur.n)} in the last 48 hours (${S.posts.length} loaded in total)${S.posts[0]?`, the newest ${ago(S.posts[0].at)}`:''}.`}
+function mountainFeedLine(){const S=social[cur.id];if(!S)return 'Loading social posts…';const r=S.posts.filter(x=>Date.now()-new Date(x.at)<2*864e5);return S.err?esc(S.err):`<strong>${r.length}</strong> post${r.length===1?'':'s'} on Mastodon and Bluesky about ${esc(cur.n)} in the last 48 hours (${S.posts.length} loaded in total)${S.posts[0]?`, the newest ${ago(S.posts[0].at)}`:''}.`}
 
 
 // ---------- Sketch flow: suggestion, gear, snow check, SAR activity
@@ -2190,7 +2200,7 @@ function planResults(){
   $('sarTitle').innerHTML=`${ic('cam')} Recent rescues on ${esc(pk)}, on video`;
   const play='<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>';
   $('sarVids').innerHTML=(YT[cur.id]||[]).map(([id,t,ch,age])=>`<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="scr"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><div class="play">${play}</div><span class="age">${esc(age)}</span></div><div class="cap"><b>${esc(t)}</b><span>${esc(ch)} · YouTube</span></div></a>`).join('')+
-   resc.map(x=>`<a class="vid txt" href="${esc(x.url)}" target="_blank" rel="noopener"><div class="scr">${esc(x.text.length>200?x.text.slice(0,197)+'…':x.text)}</div><div class="cap"><b>${esc(x.who)} on Mastodon</b><span>${ago(x.at)}</span></div></a>`).join('')+
+   resc.map(x=>`<a class="vid txt" href="${esc(x.url)}" target="_blank" rel="noopener"><div class="scr">${esc(x.text.length>200?x.text.slice(0,197)+'…':x.text)}</div><div class="cap"><b>${esc(x.who)} on ${esc(x.src||'Mastodon')}</b><span>${ago(x.at)}</span></div></a>`).join('')+
    `<a class="vid txt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(pk+' rescue')}&sp=CAI%253D" target="_blank" rel="noopener"><div class="scr"><div class="play" style="align-self:center;justify-self:center">${play}</div></div><div class="cap"><b>More rescue videos</b><span>YouTube, newest first</span></div></a>`;
   renderJourney();
   $('sarNote').textContent=`Videos picked from YouTube's newest results for "${pk} rescue" on Dec 9, 2026. Ages are as of that date. Some are older news reports about rescues and deaths. Tap one to watch on YouTube.`;
