@@ -342,22 +342,34 @@ main{margin:0 auto}
 #planOut[hidden]{display:none}
 @media(max-width:860px){.cols{grid-template-columns:1fr}.tips{grid-template-columns:1fr}.sug{grid-template-columns:68px minmax(0,1fr)}.sug .ico .ic{width:38px;height:38px}}
 </style>
-<section data-tab="trail" class="card brief" id="planOut" aria-live="polite">
-  <p class="briefhead" id="goSum"></p>
-  <div class="sug" id="sug"></div>
-  <div class="cols">
-    <div class="panel"><h3 class="h"><svg class="ic" aria-hidden="true"><use href="#i-mtn"/></svg> Right now on the mountain</h3>
-      <div id="verdict"><div class="badge" id="vBadge">—</div><div><strong id="vTitle">Reading conditions…</strong><ul class="reasons" id="vReasons"></ul></div></div>
+<section data-tab="trail" class="card brief" id="planOut" aria-live="polite" aria-labelledby="todayH">
+  <div class="framehd"><h2 id="todayH"><svg class="ic" aria-hidden="true"><use href="#i-mtn"/></svg> Today on <span id="todayPeak">the mountain</span></h2><p class="briefhead" id="goSum"></p></div>
+  <div class="overall" id="overall" aria-live="polite"></div>
+  <div class="duo">
+    <article class="say msay" id="verdict" aria-labelledby="msayH">
+      <div class="sayhead"><span class="sayk" id="msayH"><svg class="ic" aria-hidden="true"><use href="#i-mtn"/></svg> The mountain says</span><span class="nowpill" id="vBadge">—</span></div>
+      <div class="sug" id="sug"></div>
+      <div class="vplan" id="vPlan"></div>
+      <button type="button" class="vmore" id="vMore">See summit conditions <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <p class="rlbl">At the summit right now</p>
+      <ul class="rchips" id="vReasons"></ul>
       <div class="snap" id="snap"></div>
-      <div class="why">This is a conditions read, not a go/no-go. It flags what the data shows. It can't see route-specific hazards like ice in a chute, a washed-out trail or rockfall. Turn around when your gut says so.</div>
-    </div>
+      <span id="vTitle" hidden></span>
+    </article>
+    <article class="say csay journey" id="journey" aria-live="polite"></article>
+  </div>
+  <section class="snowsec" id="snowSec" hidden aria-label="Snow on the trail"><div id="snowQ"></div><div id="snowTips"></div></section>
+  <p class="saynote"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>This is a read, not a go/no-go. The forecast and reports can’t see ice in a chute, a washed-out trail or rockfall. Turn around when your gut says so.</span></p>
+</section>
+
+<section data-tab="trail" class="card prepframe" aria-labelledby="prepH">
+  <div class="framehd"><h2 id="prepH"><svg class="ic" aria-hidden="true"><use href="#i-boot"/></svg> Before you go</h2><p>Pack for what the mountain and the climbers are saying, and take a look at the cameras.</p></div>
+  <div class="cols cols2">
     <div class="panel"><h3 class="h"><svg class="ic" aria-hidden="true"><use href="#i-boot"/></svg> You need</h3>
       <div class="need" id="need"></div><div class="pack" id="pack"></div>
-      <div id="snowQ"></div>
     </div>
     <div class="panel campanel" id="trCams"></div>
   </div>
-  <div id="snowTips"></div>
 </section>
 
 <style>
@@ -607,7 +619,7 @@ main{margin:0 auto}
     <div class="panel"><h3 class="h"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg> New report</h3>
     <form class="repform" id="repForm">
       <select name="wp" aria-label="Where on the route" style="grid-column:1/-1"></select>
-      <input type="date" name="date" required aria-label="Date hiked">
+      <input type="date" name="date" required aria-label="Date of report"><input type="time" name="time" aria-label="Time you were there">
       <select name="surface" aria-label="Trail surface"><option value="">Surface?</option><option>Dry</option><option>Patchy snow</option><option>Snow</option><option>Ice</option><option>Mud</option></select>
       <select name="gear" aria-label="Gear used"><option value="">Gear?</option><option>No traction needed</option><option>Microspikes</option><option>Crampons + axe</option><option>Snowshoes</option></select>
       <div class="media" style="grid-column:1/-1"><label class="upl" for="repMedia"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg><span><b>Add photos or video</b><small>Show what the trail looks like. Photos are saved with your report. Videos stay for this session only in the prototype.</small></span></label><input id="repMedia" type="file" accept="image/*,video/*" multiple><div class="mprev" id="mprev"></div></div>
@@ -931,6 +943,235 @@ select,input[type=date],input[type=time],input:not([type]),.repform input,.repfo
 .sf-brand{display:flex;gap:12px;align-items:center}.sf-brand svg{width:40px;height:40px;border-radius:10px}.sf-brand b{display:block;font-size:17px}.sf-brand span{font-size:13px;color:var(--mute)}
 .sf-warn{margin:0;font-size:14px;max-width:80ch}.sf-credits{margin:0;font-size:12px;color:var(--mute);max-width:110ch}
 </style>
+<style id="journeycss">
+.journey{display:grid;gap:12px;padding-top:6px}
+.jhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}.jhead .lbl{margin:0}
+.jsw{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer}
+.jsw input{appearance:none;-webkit-appearance:none;width:42px;height:26px;border-radius:999px;background:var(--fill);position:relative;cursor:pointer;transition:background .2s;margin:0}
+.jsw input:before{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s}
+.jsw input:checked{background:var(--l0)}.jsw input:checked:before{transform:translateX(16px)}
+.jempty{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:var(--g2);border:1px dashed var(--line)}.jempty>.ic{width:26px;height:26px;color:var(--spruce);flex:none}.jempty b{font-size:16px}.jempty p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.jbanner{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 14px;border-radius:12px;background:light-dark(rgba(255,149,0,.14),rgba(255,159,10,.18));font-size:14px}.jbanner .ic{width:18px;height:18px;color:#c93400;flex:none;margin-top:1px}
+.jverdict{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,transparent),color-mix(in srgb,var(--c) 8%,transparent));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.jv-ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff}.jv-ic .ic{width:26px;height:26px;stroke-width:2}
+.jv-k{font-size:12px;font-weight:600;color:var(--mute);text-transform:none}.jverdict b{display:block;font-size:clamp(20px,2.4vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.2}.jverdict p{margin:6px 0 0;font-size:14px}
+.jline{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0;align-items:stretch}
+.jline{display:flex;gap:0;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.jn{flex:1 0 220px;max-width:300px;scroll-snap-align:start;display:grid;gap:6px;align-content:start;padding:14px;border-radius:14px;background:light-dark(rgba(255,255,255,.55),rgba(44,44,46,.5));-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid light-dark(rgba(255,255,255,.7),rgba(255,255,255,.08));box-shadow:inset 0 3px 0 var(--c),0 8px 24px light-dark(rgba(0,0,0,.05),rgba(0,0,0,.35))}
+.jt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;align-items:baseline}.jt b{font-size:15px}.jt span{font-size:12px;color:var(--mute);display:inline-flex;gap:3px;align-items:center}.jt .ic{width:12px;height:12px}
+.jdot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff}.jdot .ic{width:18px;height:18px;stroke-width:2}
+.jcall{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em}
+.jn blockquote{margin:0;font-size:14px;line-height:1.4;color:var(--ink)}
+.jchips{display:flex;flex-wrap:wrap;gap:4px}.jc{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.jc.ok{background:light-dark(rgba(52,199,89,.16),rgba(48,209,88,.2));color:light-dark(#1e7a35,#7ee29a)}.jc.warn{background:light-dark(rgba(255,149,0,.16),rgba(255,159,10,.22));color:light-dark(#a35200,#ffc56e)}.jc.no{background:light-dark(rgba(255,59,48,.14),rgba(255,69,58,.22));color:light-dark(#c4221a,#ff8a82)}
+.jwho{margin:0;font-size:12px;color:var(--mute)}.jwho em{font-style:normal;font-weight:700;color:#c93400}
+.jarrow{flex:0 0 34px;display:grid;place-items:center;position:relative}
+.jarrow:before{content:"";width:22px;height:2px;background:var(--line)}
+.jarrow.up:before{background:var(--l2);height:3px}
+.jarrow.up{flex-basis:76px}.jarrow.up:before{width:60px}.jarrow span{position:absolute;top:calc(50% - 22px);left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:700;color:#c93400;white-space:nowrap}
+@media(max-width:700px){.jline{flex-direction:column;overflow:visible}.jn{max-width:none;flex:none}.jarrow{flex:0 0 26px}.jarrow:before{width:2px;height:18px}.jarrow.up:before{width:3px}.jarrow span{left:calc(50% + 12px);top:4px;transform:none}.jarrow.up{flex-basis:30px}.jarrow.up:before{width:3px;height:22px}}
+</style>
+<style id="duocss">
+#verdict.say{display:flex;grid-template-columns:none}#vTitle[hidden]{display:none!important}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.say{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;background:light-dark(rgba(255,255,255,.6),rgba(44,44,46,.55));-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--hl);box-shadow:var(--sh);min-width:0}
+.sayhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sayk{display:inline-flex;gap:8px;align-items:center;font-size:15px;font-weight:700;letter-spacing:-.01em}.sayk .ic{width:18px;height:18px;color:var(--spruce)}
+.nowpill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--lvl,#888);color:var(--lvlink,#fff);white-space:nowrap}
+.msay .sug{grid-template-columns:64px minmax(0,1fr);border-radius:14px;box-shadow:0 8px 24px color-mix(in srgb,var(--lvl) 30%,transparent)}
+.msay .sug .ico .ic{width:28px;height:28px;padding:10px}
+.msay .sug .tx{padding:12px 14px}.msay .sug .tx b{font-size:clamp(22px,2.4vw,28px)}.msay .sug .tx p{font-size:16px;margin-top:4px}.msay .sug .tx .sm{font-size:13px}
+.msay .sug .tx .times{gap:6px;margin-top:10px}.msay .sug .tx .times span{font-size:12px;padding:4px 8px}.msay .sug .tx .times strong{font-size:14px}
+.rlbl{margin:2px 0 -4px;font-size:12px;font-weight:600;color:var(--mute)}
+.rchips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.rchips li{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 13%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);cursor:default}
+.rchips li .ic{width:14px;height:14px;color:var(--c)}
+.msay .snap{margin-top:auto;grid-template-columns:repeat(4,minmax(0,1fr))}.msay .snap b{font-size:17px}
+.saynote{margin:-4px 0 0;font-size:12px;color:var(--mute);text-align:center}
+.csay{border:2px solid color-mix(in srgb,var(--cc,var(--spruce)) 55%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--cc,var(--spruce)) 12%,transparent),transparent 55%),light-dark(rgba(255,255,255,.6),rgba(44,44,46,.55));box-shadow:0 14px 40px color-mix(in srgb,var(--cc,var(--spruce)) 22%,transparent)}
+.livedot{display:inline-flex;gap:5px;align-items:center;margin-left:8px;font-size:11px;font-weight:600;color:var(--l0)}.livedot:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--l0);box-shadow:0 0 0 3px color-mix(in srgb,var(--l0) 25%,transparent)}
+.ccall{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.cc-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--cc);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--cc) 40%,transparent)}.cc-ic .ic{width:28px;height:28px;stroke-width:2}
+.cc-k{font-size:12px;font-weight:600;color:var(--mute)}.ccall b{display:block;font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.1}.ccall p{margin:4px 0 0;font-size:14px}
+.jv{list-style:none;margin:0;padding:0;display:grid}
+.jv li{display:grid;grid-template-columns:44px 18px minmax(0,1fr);gap:8px;align-items:stretch}
+.jtime{font-size:14px;font-weight:700;text-align:right;padding-top:2px;line-height:1.1}.jtime small{display:block;font-size:10px;font-weight:500;color:var(--mute)}
+.jrail{position:relative;display:flex;justify-content:center}.jrail:before{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--line)}.jv li:first-child .jrail:before{top:8px}.jv li:last-child .jrail:before{bottom:calc(100% - 8px)}
+.jrail i{position:relative;margin-top:4px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px light-dark(#fff,#2c2c2e)}
+.jbody{padding-bottom:12px;min-width:0}
+.jraise{display:inline-block;font-size:10.5px;font-weight:700;color:#c93400;background:light-dark(rgba(255,149,0,.14),rgba(255,159,10,.2));padding:1px 7px;border-radius:999px;margin-bottom:3px}
+.jcall{margin:0;font-size:13px;color:var(--mute)}.jcall b{color:var(--ink);font-size:15px}
+.jbody q{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.35;margin:2px 0 4px;quotes:"\201C" "\201D"}
+.jfoot{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.jfoot .jwho{font-size:11.5px;color:var(--mute)}.jfoot .jwho em{font-style:normal;font-weight:700;color:#c93400}
+.jnote{margin:auto 0 0;font-size:11.5px;color:var(--mute)}
+.csay .jbanner{font-size:12.5px;padding:8px 10px}
+.csay .jempty{flex:1;align-items:flex-start}
+.cols2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.snowsec{border-radius:18px;padding:18px;background:linear-gradient(160deg,light-dark(rgba(214,234,255,.7),rgba(16,50,90,.45)),light-dark(rgba(255,255,255,.55),rgba(44,44,46,.5)));border:1px solid var(--hl);box-shadow:var(--sh);display:grid;gap:14px}
+.snowsec[hidden]{display:none}
+.snowhd{display:flex;gap:12px;align-items:flex-start}.snowhd>.ic{width:34px;height:34px;color:var(--spruce);flex:none}.snowhd h3{font-size:22px;margin:0}.snowhd p{margin:4px 0 0;font-size:15px}
+.snowsec .q{margin-top:0}
+.snowsec #snowTips .lbl{font-size:18px}
+@media(max-width:900px){.duo,.cols2{grid-template-columns:1fr!important}.msay .snap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style id="fixcss">
+.duo{align-items:start}
+.msay .snap{margin-top:4px}
+.jnote{margin:0}
+.jmore{justify-self:start;align-self:flex-start;border:0;background:var(--fill);color:var(--spruce);font-size:13px;font-weight:600;border-radius:999px;padding:7px 14px;cursor:pointer;min-height:34px}
+.jv li:first-child .jrail i{width:16px;height:16px;margin-top:3px;box-shadow:0 0 0 3px light-dark(#fff,#2c2c2e),0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent)}
+.cols2{align-items:start}
+.camhd{display:flex;justify-content:space-between;align-items:center;gap:8px}.camhd h3{margin:0!important}
+.camnav{display:inline-flex;gap:6px;align-items:center}.camct{font-size:12px;color:var(--mute);margin-right:2px}
+.camnav button{width:32px;height:32px;border-radius:50%;border:0;background:var(--fill);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}.camnav button:hover{background:var(--sky)}
+.campanel .row{grid-auto-columns:minmax(150px,58%)!important;gap:10px!important;mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.campanel .cam .cap{padding:7px 9px;gap:1px}.campanel .cam .cap b{font-size:13px;line-height:1.25}
+.campanel .cam .cap span:not(.mute){font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.campanel .cam .cap .mute{font-size:11px}
+.campanel .soc{margin-top:4px}
+@media(max-width:1100px){.campanel .row{grid-auto-columns:minmax(170px,40%)!important}}
+@media(max-width:700px){.campanel .row{grid-auto-columns:minmax(150px,62%)!important}}
+</style>
+<style id="framecss">
+main{gap:28px!important}
+.brief,.prepframe,.trail{border-radius:22px!important}
+.brief{border-bottom:1px solid var(--hl)!important;padding:clamp(18px,2.6vw,28px)!important;box-shadow:var(--sh)!important}
+.trail{margin-top:0!important;border-top:1px solid var(--hl)!important;box-shadow:var(--sh)!important}.trail:before{display:none!important}
+.framehd{display:grid;gap:4px;margin-bottom:4px}
+.framehd h2{display:flex;gap:10px;align-items:center;margin:0;font-size:clamp(24px,2.8vw,30px);letter-spacing:-.03em}.framehd h2 .ic{width:24px;height:24px;color:var(--spruce)}
+.framehd p{margin:0;font-size:15px;color:var(--mute);font-weight:400}
+.framehd .briefhead{font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0}.framehd .briefhead em{font-weight:600}
+.brief .duo{margin-top:6px}
+.duo{align-items:start!important}
+.csay{display:flex;flex-direction:column;overflow:hidden}
+.jscroll{flex:1 1 auto;min-height:0;overflow-y:auto;margin:0 -6px;padding:0 6px;scrollbar-width:thin;position:relative;overscroll-behavior:contain}
+.jscroll.more{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.jscroll:focus-visible{outline:3px solid color-mix(in srgb,var(--spruce) 50%,transparent);border-radius:10px}
+.csay .jnote{flex:none;padding-top:8px;border-top:1px solid var(--line)}
+.prepframe{display:grid;gap:16px;padding:clamp(18px,2.6vw,28px)!important;box-shadow:var(--sh)!important}
+.prepframe .cols2{gap:0!important}
+.prepframe .cols2>.panel{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;padding:4px 24px 4px 0}
+.prepframe .cols2>.panel+.panel{padding:4px 0 4px 24px;border-left:1px solid var(--line)!important}
+.prepframe .cols2>.panel h3{font-size:18px!important;font-weight:600}
+.prepframe .snowsec{margin-top:4px}
+.brief .saynote{margin:2px 0 0}
+@media(max-width:900px){.prepframe .cols2>.panel{padding:0}.prepframe .cols2>.panel+.panel{padding:18px 0 0;border-left:0!important;border-top:1px solid var(--line)!important;margin-top:18px}}
+</style>
+<style id="jscroll2">
+.msay{display:flex!important;flex-direction:column}.msay>.sug{flex:1 1 auto;align-content:center}
+.csay{gap:12px!important}
+.csay .jbanner{padding:6px 10px!important;font-size:12.5px!important;align-items:center}
+.csay .ccall{gap:10px}.csay .ccall .cc-ic{width:44px!important;height:44px!important}.csay .ccall b{font-size:clamp(20px,2vw,24px)!important}.csay .ccall p{font-size:13px}
+.jlist{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.04));overflow:hidden}
+.jlisthd{flex:none;display:flex;justify-content:space-between;align-items:center;padding:8px 14px;font-size:12px;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line);background:light-dark(rgba(248,248,250,.9),rgba(255,255,255,.04))}
+.jlisthd #jPos{font-variant-numeric:tabular-nums;color:var(--ink)}
+.jscroll{margin:0!important;padding:12px 14px 52px!important;scrollbar-width:auto;scrollbar-color:light-dark(rgba(0,0,0,.35),rgba(255,255,255,.4)) transparent}
+.jscroll::-webkit-scrollbar{width:10px}.jscroll::-webkit-scrollbar-thumb{background:light-dark(rgba(0,0,0,.3),rgba(255,255,255,.35));border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+.jscroll.more{-webkit-mask-image:none!important;mask-image:none!important}
+.jlist:after{content:"";position:absolute;left:0;right:12px;bottom:0;height:70px;pointer-events:none;background:linear-gradient(transparent,light-dark(#fff,#1c1c1e) 80%);opacity:0;transition:opacity .2s}
+.jlist:has(.jscroll.more):after{opacity:1}
+.jnext{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:2;border:0;border-radius:999px;padding:8px 16px;font:600 13px/1 inherit;font-family:inherit;color:#fff;background:var(--cc,var(--spruce));box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}
+.jnext:hover{filter:brightness(1.08)}.jnext:focus-visible{outline:3px solid color-mix(in srgb,var(--cc) 45%,transparent);outline-offset:2px}
+#journey.flow .jscroll{overflow:visible!important;padding-bottom:12px!important}#journey.flow .jnext,#journey.flow .jlist:after{display:none!important}#journey.flow{overflow:visible}
+.jv q{font-size:15px;line-height:1.5;-webkit-line-clamp:unset!important;display:block!important;overflow:visible!important}
+</style>
+<style id="jarrows">
+.jnav{display:flex;align-items:center;gap:6px}
+.jarr{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:light-dark(#fff,rgba(255,255,255,.08));color:var(--ink);font-size:11px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.jarr:hover:not(:disabled){background:var(--cc);color:#fff;border-color:transparent}
+.jarr:disabled{opacity:.3;cursor:default}
+.jlisthd{padding:6px 8px 6px 14px!important}
+.jscroll{padding-top:18px!important}
+.jrail,.jv li{overflow:visible!important}
+.jlist:before{content:"";position:absolute;left:0;right:12px;top:43px;height:36px;z-index:1;pointer-events:none;background:linear-gradient(light-dark(#fff,#1c1c1e),transparent);opacity:0;transition:opacity .2s}
+.jlist:has(.jscroll.topfade):before{opacity:1}
+</style>
+<style id="vminimal">
+#vBadge,.msay .rlbl,.msay .rchips,.msay .snap{display:none!important}
+.msay{gap:14px!important}
+.msay .sug{display:flex!important;flex-direction:column;align-items:flex-start;padding:24px 26px;flex:1 1 auto;min-height:0}
+.msay .sug .ico{padding:0!important;border:0!important}.msay .sug .ico .ic{width:30px;height:30px;padding:12px}
+.msay .sug .tx{padding:0;margin-top:14px;flex:1 1 auto;display:flex;flex-direction:column;width:100%}
+.msay .sug .tx b{font-size:clamp(34px,4vw,48px)!important;line-height:1}
+.msay .sug .tx p{font-size:clamp(17px,1.7vw,20px);margin-top:10px;max-width:34ch}
+.msay .sug .tx .sm{font-size:15px!important;font-weight:600;opacity:.95;margin-top:10px}
+.vturn{margin-top:auto;padding-top:20px;display:flex;flex-direction:column;gap:2px}
+.vturn span{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;opacity:.9}.vturn .ic{width:16px;height:16px}
+.vturn strong{font-size:clamp(30px,3.2vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.vplan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.04))}
+.vplan>div{padding:10px 14px;display:grid;gap:2px}.vplan>div+div{border-left:1px solid var(--line)}
+.vplan span{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--mute)}.vplan .ic{width:14px;height:14px}
+.vplan b{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}.vplan small{font-size:11px;font-weight:600;color:var(--mute)}
+.vmore{align-self:flex-start;display:inline-flex;gap:6px;align-items:center;border:0;background:none;padding:2px 0;font:600 14px inherit;font-family:inherit;color:var(--blue,#0071e3);cursor:pointer}.vmore .ic{width:14px;height:14px}
+.vmore:hover{text-decoration:underline}
+.csay .ccall b{margin-top:0}
+.vplan{width:100%;box-sizing:border-box;align-self:stretch}.vplan em{font-style:normal}.vplan b{white-space:nowrap}
+@media(max-width:600px){.vplan>div{padding:8px 10px}.vplan b{font-size:15px}.vplan .dk{display:none}}
+</style>
+<style id="p5">
+.vplan>div{padding:14px 18px!important;gap:6px!important}
+.vplan span{font-size:14px!important;color:var(--ink)!important;opacity:.75}.vplan .ic{width:16px!important;height:16px!important}
+.vplan b{font-size:clamp(22px,2.2vw,26px)!important;font-weight:800!important;letter-spacing:-.02em}
+.vplan small{font-size:12px!important}
+.vturn{margin-top:auto;align-self:flex-start;padding:14px 20px!important;margin-top:auto;border-radius:16px;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.msay .sug .tx>.vturn{margin-top:auto}
+.msay .sug .tx p.sm+.vturn,.msay .sug .tx p+.vturn{margin-top:auto}
+.vturn span{font-size:16px!important;font-weight:700!important;opacity:1!important;text-transform:uppercase;letter-spacing:.04em}.vturn .ic{width:18px!important;height:18px!important}
+.vturn strong{font-size:clamp(40px,4.4vw,56px)!important;line-height:1!important;margin-top:4px}
+.msay .sug .tx{gap:0}.msay .sug .tx>.vturn{margin-top:auto;}
+.msay .sug .tx:has(.vturn){padding-bottom:0}
+.saynote{display:flex!important;gap:12px;align-items:flex-start;justify-content:center;text-align:left!important;margin:6px auto 0!important;max-width:760px;font-size:16px!important;line-height:1.5;color:var(--ink)!important;padding:14px 18px;border-radius:14px;background:light-dark(rgba(255,149,0,.1),rgba(255,159,10,.14))}
+.saynote .ic{width:20px;height:20px;flex:none;color:#c93400;margin-top:2px}
+.vplan .dk{justify-self:start;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:light-dark(#1d1d1f,#f5f5f7);color:light-dark(#fff,#1d1d1f)}
+@media(max-width:600px){.vplan .dk{display:inline-block!important;font-size:11px}.vplan>div{padding:10px 10px!important}.vplan b{font-size:18px!important}.vplan span{font-size:12px!important}.vturn strong{font-size:40px!important}.saynote{font-size:15px!important}}
+</style>
+<style id="p6">
+.msay .sug .tx>p:last-of-type{margin-bottom:24px}
+.cols .need.one{grid-template-columns:1fr;gap:8px}
+.cols .need.one button{min-height:54px;padding:10px 16px}
+.cols .need.one button>span{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;font-size:16px}
+.cols .need.one button>span br{display:none}
+.cols .need.one button>span small{font-size:13px;text-align:right}
+.prepframe .cols2>.panel:first-child{display:flex;flex-direction:column}
+.prepframe .cols2>.panel:first-child .pack{margin-top:auto;padding-top:14px}
+</style>
+<style id="p7">
+.snowsec{padding:22px 24px!important}
+.snowhd{display:flex;gap:14px;align-items:flex-start}.snowhd>.ic{width:28px;height:28px;flex:none;margin-top:2px}
+.snowhd h3{margin:0;font-size:22px}.snowhd p{margin:4px 0 0;font-size:16px;color:var(--ink)}
+.snowhd .smp{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:light-dark(rgba(255,149,0,.16),rgba(255,159,10,.2));color:#c93400;vertical-align:2px}
+.snowsec .q{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0 0 42px;font-size:17px;font-weight:600}
+.snowbtns{display:flex;gap:8px}
+.snowok{display:flex;gap:6px;align-items:center;font-size:15px;font-weight:500;color:var(--l0)}.snowok .ic{width:16px;height:16px}
+.snowans{display:none!important}
+#snowTips:empty{display:none}
+#snowTips .lbl{margin:20px 0 10px 42px;font-size:17px;font-weight:700;color:var(--ink)}#snowTips .lbl .ic{display:none}
+.tips3{list-style:none;counter-reset:t;padding:0;margin:0 0 0 42px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tips3 .tip3{counter-increment:t;position:relative;padding:16px 18px 16px 56px!important}
+.tips3 .tip3:before{content:counter(t);position:absolute;left:16px;top:15px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;background:var(--spruce);color:#fff}
+.tips3 h4{margin:3px 0 6px;font-size:17px}.tips3 h4 .ic{display:none}
+.tips3 p{margin:0;font-size:15px;line-height:1.5}.tips3 a{display:inline-block;margin-top:8px}
+@media(max-width:860px){.tips3{grid-template-columns:1fr;margin-left:0}.snowsec .q,#snowTips .lbl{margin-left:0}}
+</style>
+<style id="p8">
+.overall{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:center;padding:20px 24px;border-radius:20px;background:color-mix(in srgb,var(--ov) 12%,light-dark(#fff,#1c1c1e));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ov) 45%,transparent);margin:6px 0 4px}
+.overall:empty{display:none}
+.ovk{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.ovmain b{display:block;margin-top:4px;font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:color-mix(in srgb,var(--ov) 75%,light-dark(#000,#fff))}
+.overall.o1 .ovmain b{color:light-dark(#8a6a00,#ffd60a)}
+.ovmain p{margin:8px 0 0;font-size:16px;line-height:1.45;color:var(--ink)}
+.sigs{display:grid;gap:8px}
+.sigk{font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.sig{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:0;cursor:pointer;font:inherit;color:var(--ink);padding:9px 12px;border-radius:12px;background:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.06));box-shadow:inset 4px 0 0 var(--sc,#aaa),inset 0 0 0 1px var(--line)}
+.sig:hover{box-shadow:inset 4px 0 0 var(--sc,#aaa),inset 0 0 0 1.5px var(--sc,#aaa)}
+.sig .ic{width:18px;height:18px;flex:none;color:var(--sc,#888)}
+.sig span{display:flex;flex-direction:column;font-size:15px;font-weight:700;line-height:1.25}.sig small{font-size:12px;font-weight:600;color:var(--mute)}.sig em{font-style:normal;font-size:11px;font-weight:700;color:#c93400;text-transform:uppercase}
+.sig.s0{--sc:var(--l0)}.sig.s1{--sc:#d4a600}.sig.s2{--sc:var(--l2)}.sig.s3{--sc:var(--l3)}.sig.sn{--sc:#9a9aa0}
+.brief>.snowsec{margin-top:4px}
+.flash{animation:flashring 1.2s ease}
+@keyframes flashring{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--spruce) 60%,transparent)}60%{box-shadow:0 0 0 8px color-mix(in srgb,var(--spruce) 0%,transparent)}100%{box-shadow:none}}
+@media(max-width:860px){.overall{grid-template-columns:1fr;padding:18px}}
+</style>
 <script>
 {
 const PEAKS=[
@@ -1172,13 +1413,14 @@ function draw(s,b,al,av){
   drawHours(s,win);
 }
 
+function shortReason(t,i){const m=[...String(t).matchAll(/<strong>(.*?)<\/strong>/g)].map(x=>x[1].replace(/<[^>]+>/g,'')),v=m[0]||'',plain=String(t).replace(/<[^>]+>/g,'');
+  switch(i){case 'wind':return 'Wind '+v;case 'temp':return 'Feels like '+v;case 'storm':return 'Thunderstorms';case 'drop':return v+' chance of precip';case 'snowc':return v+' new snow';case 'boot':return 'Snow and ice up high';case 'freeze':return 'Freezing level '+v;case 'eye':return 'Low visibility';case 'alert':return v||plain.slice(0,40);case 'avy':return 'Avalanche '+v;case 'ban':return v+' to avoid';default:return plain.length>44?plain.slice(0,42)+'…':plain}}
 function setVerdict(R){
   const v=$('verdict');
-  if(!R){$('vBadge').textContent='—';v.style.setProperty('--lvl','#888');$('vTitle').textContent='Reading conditions…';$('vReasons').innerHTML='';return}
+  if(!R){$('vBadge').textContent='Reading…';v.style.setProperty('--lvl','#888');$('vReasons').innerHTML='';return}
   const lvl=R.length?Math.max(...R.map(x=>x[0])):0,[name,col,ink]=LV[lvl];
-  v.style.setProperty('--lvl',col);v.style.setProperty('--lvlink',ink);$('vBadge').textContent=name;
-  $('vTitle').textContent={0:'No major red flags in the data. Normal mountain precautions apply.',1:'Manageable for prepared hikers. Plan for the items below.',2:'Serious conditions. Only experienced, well-equipped parties should go, with a firm turnaround time.',3:'Extreme conditions. Most parties should not attempt the summit today.'}[lvl];
-  $('vReasons').innerHTML=R.sort((a,b)=>b[0]-a[0]).map(([l,t,i])=>`<li>${ic(i||'alert',`color:${l===1?'#b38f00':LV[l][1]}`)}<span>${t}</span></li>`).join('');
+  v.style.setProperty('--lvl',col);v.style.setProperty('--lvlink',ink);$('vBadge').textContent='Summit now: '+name;$('vTitle').textContent=name;
+  $('vReasons').innerHTML=R.sort((a,b)=>b[0]-a[0]).map(([l,t,i])=>`<li style="--c:${l===1?'#b38f00':LV[l][1]}" title="${esc(String(t).replace(/<[^>]+>/g,''))}">${ic(i||'alert')}<span>${esc(shortReason(t,i))}</span></li>`).join('');
 }
 
 function stats(sn,bn,s){
@@ -1662,7 +1904,116 @@ new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!mapWanted){mapWa
 
 
 function renderSnap(sn,bn){$('snap').innerHTML=`<div><span>${ic('temp')}Summit now</span><b>${fT(sn.t)}</b></div><div><span>${ic('temp')}Feels like</span><b>${fT(sn.a)}</b></div><div><span>${ic('wind')}Wind up top</span><b>${fW(Math.max(sn.g??0,sn.free??0))}</b></div><div><span>${ic('freeze')}Freezing level</span><b>${sn.fl!=null?(Math.round(sn.fl/100)*100).toLocaleString()+' ft':'—'}</b></div>`}
-function renderSar(){setTimeout(updSend,0);$('snPeak').textContent=cur.n.replace(/\s*\(.*\)/,'');$('repPeak').textContent=cur.n.replace(/\s*\(.*\)/,'');
+
+// ---------- Decision journey: how today's reports moved the gear call
+let jSample=false;
+const LADDER=[['No traction needed','sun','var(--l0)'],['Microspikes','boot','var(--l1)'],['Microspikes, marginal','boot','var(--l2)'],['Crampons','boot','var(--l2)'],['Crampons + ice axe','boot','var(--l3)']];
+function signals(text){const out=[];String(text).toLowerCase().split(/(?<=[.!?;])\s+|\s+[—–-]\s+/).forEach(s=>{
+  const no=/\bnot\b|n't\b|\bno longer\b|\buseless\b|\binsufficient\b|not enough|\binadequate\b/.test(s),warn=/sketchy|slipping|slipped|marginal|barely|sketch/.test(s);
+  if(/micro ?-?spikes?|\bspikes\b/.test(s))out.push({g:'spikes',st:no?'no':warn?'warn':'ok'});
+  if(/crampons?/.test(s))out.push({g:'crampons',st:/no need|didn't need|not needed|unnecessary|overkill/.test(s)?'no':'ok'});
+  if(/ice ?axe/.test(s))out.push({g:'axe',st:'ok'});
+  if(/no traction|bare trail|\bdry\b/.test(s))out.push({g:'none',st:'ok'});
+  if(/turned (back|around)|\bbailed\b|we turned/.test(s))out.push({g:'turn',st:'ok'});
+  if(/slid|slide|fell|fall\b/.test(s))out.push({g:'slip',st:'ok'})});return out}
+function callOf(sig){let l=-1;sig.forEach(x=>{if(x.g==='none'&&x.st==='ok')l=Math.max(l,0);if(x.g==='spikes')l=Math.max(l,x.st==='ok'?1:x.st==='warn'?2:3);if(x.g==='crampons'&&x.st==='ok')l=Math.max(l,3);if(x.g==='axe')l=Math.max(l,sig.some(y=>y.g==='crampons'&&y.st==='ok')||l>=3?4:l)});return l}
+function sampleItems(t){const W=t.wp,n=W.length,a=W[Math.min(1,n-1)][0],b=W[Math.max(1,Math.floor(n*.55))][0],c=W[Math.max(1,Math.floor(n*.7))][0],d=W[Math.max(1,n-2)][0],now=Date.now(),h=3600e3;
+  return [{who:'Maya',at:new Date(now-8*h).toISOString(),wp:a,text:`Started at 4 AM. Trail packed and mostly dry to ${a}. Microspikes on for a few icy patches, worked fine.`},
+   {who:'Jordan',at:new Date(now-4*h).toISOString(),wp:b,text:`Hard, glazed ice above ${b}. Microspikes OK but sketchy on the steep bits. Wind picking up.`},
+   {who:'Sam',at:new Date(now-2*h).toISOString(),wp:c,text:`Spikes were slipping at ${c}. Watched someone slide a few feet. We turned back here.`},
+   {who:'Priya',at:new Date(now-1*h).toISOString(),wp:d,text:`Not safe to use microspikes past ${c}. Use crampons and carry an ice axe. Brutal wind at ${d}.`}].map(x=>Object.assign(x,{src:'Sample',sample:true}))}
+function journeyItems(){const t=curRoute(),win=12*3600e3,now=Date.now(),wps=t?t.wp.map(w=>w[0]):[];
+  if(jSample&&t)return sampleItems(t);
+  const reps=store.get('sc_rep_'+cur.id,[]).map(r=>({who:'Summit Check hiker',at:r.at||r.date+'T12:00',wp:r.wp||null,text:[r.surface,r.gear,r.note].filter(Boolean).join('. '),src:'Hiker report'}));
+  const S=social[cur.id],posts=(S?S.posts:[]).map(x=>({who:x.who||x.acct,at:x.at,url:x.url,text:x.text,src:'Mastodon',wp:wps.find(n=>wpAliases(n).some(a=>a.length>3&&x.text.toLowerCase().includes(a)))||null}));
+  return [...reps,...posts].filter(x=>now-new Date(x.at)<win&&now-new Date(x.at)>=0&&callOf(signals(x.text))>=0).sort((a,b)=>a.at.localeCompare(b.at))}
+const agoS=d=>{const m=Math.max(1,Math.round((Date.now()-new Date(d))/6e4));return m<60?m+' min ago':Math.round(m/60)+' h ago'};
+function crowdCall(){const it=journeyItems();if(!it.length)return null;const L=it.map(x=>({x,l:callOf(signals(x.text))}));const last=L[L.length-1],recent=L.filter(o=>Date.now()-new Date(o.x.at)<4*3600e3);const top=(recent.length?recent:[last]).reduce((a,b)=>b.l>=a.l?b:a);
+  return {lvl:top.l,item:top.x,ago:agoS(top.x.at),sample:!!top.x.sample,first:L[0],L}}
+function renderJourney(){
+  setTimeout(syncDuo,0);
+  const el=$('journey');if(!el)return;const t=curRoute();if(!t){el.innerHTML='';return}
+  const cc=crowdCall(),pk=cur.n.replace(/\s*\(.*\)/,'');
+  const head=`<div class="sayhead"><span class="sayk">${ic('chat')} Climbers say<span class="livedot">live</span></span><label class="jsw"><input type="checkbox" id="jSample" ${jSample?'checked':''}><span>Sample</span></label></div>`;
+  if(!cc){el.style.setProperty('--cc','var(--spruce)');el.innerHTML=head+`<div class="jempty">${ic('chat')}<div><b>No gear calls in the last 12 hours.</b><p>When climbers post from the route, their calls show here in order, like the moment microspikes stop being enough.</p><p><a href="#" id="jReport">Post a report</a> · or switch on <strong>Sample</strong> to see it work.</p></div></div>`;return}
+  const L=cc.L,lv=Math.max(0,cc.lvl),col=LADDER[lv][2],first=Math.max(0,L[0].l);el.style.setProperty('--cc',col);
+  const notSpikes=lv>=3&&L.some(o=>signals(o.x.text).some(z=>z.g==='spikes'&&z.st==='no'));
+  const shift=lv>first?`Raised from ${esc(LADDER[first][0].toLowerCase())} (${agoS(L[0].x.at)}) to ${esc(LADDER[lv][0].toLowerCase())} (${cc.ago}).`:`Steady since ${agoS(L[0].x.at)}.`;
+  const RL=L.slice().reverse(),SHOW=RL;
+  const items=SHOW.map((o,i)=>{const c=LADDER[Math.max(0,o.l)],older=RL[i+1],up=older&&o.l>older.l,sig=signals(o.x.text);
+    const chips=[...sig.filter(z=>z.g==='spikes').slice(0,1).map(z=>`<span class="jc ${z.st}">${z.st==='no'?'✕':z.st==='warn'?'!':'✓'} Spikes</span>`),...sig.filter(z=>z.g==='crampons'&&z.st==='ok').slice(0,1).map(()=>`<span class="jc ok">✓ Crampons</span>`),...sig.filter(z=>z.g==='axe').slice(0,1).map(()=>`<span class="jc ok">✓ Axe</span>`),...sig.filter(z=>z.g==='turn').slice(0,1).map(()=>`<span class="jc no">Turned back</span>`)].join('');
+    return `<li class="${up?'up':''}" style="--c:${c[2]}"><span class="jtime">${agoS(o.x.at).replace(' ago','')}<small>ago</small></span><span class="jrail"><i></i></span><div class="jbody">${up?'<span class="jraise">↑ Call raised</span>':''}<p class="jcall"><b>${esc(c[0])}</b>${o.x.wp?` · ${esc(o.x.wp)}`:''}</p><q>${esc(o.x.text)}</q><div class="jfoot">${chips}<span class="jwho">${esc(o.x.who)}${o.x.sample?' · <em>sample</em>':' · '+esc(o.x.src)}${o.x.url?` · <a href="${esc(o.x.url)}" target="_blank" rel="noopener">post</a>`:''}</span></div></div></li>`}).join('');
+  el.innerHTML=head+(cc.sample?`<p class="jbanner">${ic('alert')}<span><strong>Sample</strong> · made-up reports, not real conditions on ${esc(pk)}</span></p>`:'')+
+   `<div class="ccall"><span class="cc-ic">${ic(LADDER[lv][1])}</span><div><b>${esc(LADDER[lv][0])}${notSpikes?', not microspikes':''}</b><p>${cc.item.wp?`From ${esc(cc.item.wp)} up. `:''}${shift}</p></div></div>`+
+   `<div class="jlist"><div class="jlisthd"><span>Reports, newest first</span><span class="jnav"><span id="jPos"></span><button type="button" class="jarr" data-jn="-1" aria-label="Newer report">▲</button><button type="button" class="jarr" data-jn="1" aria-label="Older report">▼</button></span></div><div class="jscroll" tabindex="0" aria-label="Reports, newest first"><ol class="jv">${items}</ol></div><button type="button" class="jnext" id="jNext" hidden></button></div><p class="jnote">${L.length} report${L.length>1?'s':''} in the last 12 hours · calls read from the words people use · your gear list follows the latest call</p>`;
+}
+
+document.addEventListener('change',e=>{if(e.target.id==='jSample'){jSample=e.target.checked;planResults()}});
+document.addEventListener('click',e=>{if(e.target.id==='jReport'){e.preventDefault();setTab('report',true)}});
+
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(!b)return;const row=b.closest('.campanel').querySelector('.row');if(!row)return;const c=row.querySelector('.cam');row.scrollBy({left:(+b.dataset.cs)*((c?c.offsetWidth:200)+10),behavior:'smooth'})});
+let jAll=false;
+document.addEventListener('click',e=>{if(e.target.closest('#jMore')){jAll=!jAll;renderJourney()}});
+
+
+function fitNeed(){const nd=$('need'),cam=$('trCams');if(!nd||!cam)return;const pnl=nd.closest('.panel'),b=nd.querySelector('button');if(!b)return;
+  const cols=pnl.parentElement,side=getComputedStyle(cols).gridTemplateColumns.trim().split(/\s+/).length>1;
+  nd.classList.remove('one');if(!side){nd.classList.add('one');return}
+  const n=nd.children.length;nd.classList.add('one');const oneH=nd.offsetHeight;nd.classList.remove('one');
+  const other=pnl.offsetHeight-nd.offsetHeight,avail=cam.offsetHeight-other;
+  // one column if it fits beside the cameras (allow ~one row of overhang), and never for long lists
+  nd.classList.add('one');
+  nd.dataset.n=n;
+}
+window.addEventListener('resize',()=>{clearTimeout(fitNeed.t);fitNeed.t=setTimeout(fitNeed,120)});
+
+function renderOverall(o){const el=$('overall');if(!el)return;
+  const cc=crowdCall(),cl=cc?[0,1,2,2,3][Math.max(0,cc.lvl)]:-1;
+  const sn=!o.needSnow?0:o.ans==='yes'?1:o.ans==='no'?((o.icy||(cc&&cc.lvl>=3))?3:2):-1;
+  let all=Math.max(o.m,cl,sn);if(plan.level==='casual'&&cc&&cc.lvl>=3)all=3;
+  const pending=o.needSnow&&!o.ans&&all<3;
+  const why=[];if(o.m===all&&o.m>0)why.push(['the forecast',['looks fine','has some hazards','is risky','says reconsider'][o.m]]);
+  if(cl===all&&cl>0)why.push([`${cc.sample?'sample ':''}climbers`,`call for ${LADDER[cc.lvl][0].toLowerCase()}`]);
+  if(sn===all&&sn>=2)why.push(['you','haven’t hiked in snow before']);
+  const whyS=why.map(([a,b])=>`${a} ${b}`);const join=whyS.length>1?whyS.slice(0,-1).join(', ')+' and '+whyS.slice(-1):whyS[0]||'';
+  const T=pending?'Depends on your snow experience':['Good to go','OK, with care','Experienced hikers only',(sn===3||(plan.level==='casual'&&cc&&cc.lvl>=3)?'Not safe for you today':'Not safe today')][all];
+  const cls=pending?1:all;
+  const gear=cc&&cc.lvl>=1?LADDER[cc.lvl][0].toLowerCase():o.needSnow?'microspikes':'';
+  let msg=pending?`There's snow on the route. Answer the snow question below to finish this read.`:
+    all===3?`${join?join.charAt(0).toUpperCase()+join.slice(1)+'.':''} ${o.clear?`Hike to <strong>${esc(o.clear)}</strong> and turn back, or pick another day.`:'Pick another day or a lower peak.'}`:
+    all===2?`${join?join.charAt(0).toUpperCase()+join.slice(1)+'.':''} Go only if you have ${gear||'the right gear'} and know how to use them. Turn around by <strong>${fmtM(o.turn)}</strong>.`:
+    all===1?`Bring ${gear||'warm layers'} and turn around by <strong>${fmtM(o.turn)}</strong>.`:
+    `Nothing worrying in the forecast or reports. Turn around by <strong>${fmtM(o.turn)}</strong>.`;
+  const lab=['Low','Some','High','Very high'];
+  const chip=(id,i,k,v,sv)=>`<button type="button" class="sig s${sv<0?'n':sv}" data-to="${id}">${ic(i)}<span><small>${k}</small>${v}</span></button>`;
+  el.style.setProperty('--ov',['var(--l0)','var(--l1)','var(--l2)','var(--l3)'][cls]);el.className='overall o'+cls;
+  el.innerHTML=`<div class="ovmain"><span class="ovk">Is it safe to hike today?</span><b>${T}</b><p>${msg}</p></div><div class="sigs"><span class="sigk">Based on</span>`+
+    chip('verdict','mtn','The mountain',['Looks good','Heads up','Be careful','Reconsider'][o.m],o.m)+
+    chip('journey','chat','Climbers',cc?LADDER[cc.lvl][0]+(cc.sample?' <em>sample</em>':''):'No reports yet',cl)+
+    chip('snowSec','snow','Snow & you',!o.needSnow?'No snow on route':o.ans==='yes'?'Experienced':o.ans==='no'?'First time in snow':'Answer below',sn)+`</div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.sig[data-to]');if(!b)return;const t=$(b.dataset.to);if(t&&!t.hidden){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}});
+function syncDuo(){const l=$('verdict'),r=$('journey'),d=document.querySelector('.duo');if(!l||!r||!d)return;const sc=r.querySelector('.jscroll');
+  const two=getComputedStyle(d).gridTemplateColumns.trim().split(/\s+/).length>1;
+  if(two){l.style.minHeight='';const nat=l.offsetHeight;let chrome=0;if(sc){r.style.height=nat+'px';chrome=r.offsetHeight-sc.offsetHeight}
+    const L2=[...(sc?sc.querySelectorAll('.jv>li'):[])].slice(0,2).reduce((a,x)=>a+x.offsetHeight+14,40);const H=Math.max(nat,chrome+(sc?Math.min(sc.scrollHeight,Math.max(380,L2)):0));r.style.height=H+'px';r.style.maxHeight='';l.style.minHeight=H+'px'}
+  else{l.style.minHeight='';r.style.height='';r.style.maxHeight=''}r.classList.toggle('flow',!two);
+  if(!sc)return;const lis=[...sc.querySelectorAll('.jv>li')],top=sc.scrollTop,bot=top+sc.clientHeight,st=sc.getBoundingClientRect().top-sc.scrollTop*0;
+  const vis=lis.filter(li=>li.offsetTop-sc.offsetTop<bot-24),below=Math.max(1,lis.filter(li=>li.offsetTop-sc.offsetTop+li.offsetHeight>bot-40).length),atEnd=top+sc.clientHeight>=sc.scrollHeight-4,over=sc.scrollHeight>sc.clientHeight+4;
+  sc.classList.toggle('more',over&&!atEnd);
+  const first=lis.findIndex(li=>li.offsetTop-sc.offsetTop+li.offsetHeight>top+8)+1;
+  $('jPos').textContent=over?`${first}–${vis.length} of ${lis.length}`:`${lis.length} report${lis.length>1?'s':''}`;
+  r.querySelectorAll('.jarr').forEach(a=>{a.hidden=!over;a.disabled=+a.dataset.jn<0?top<=2:atEnd});sc.classList.toggle('topfade',over&&top>2);
+  const b=$('jNext');b.hidden=!over;if(over)b.innerHTML=atEnd?'↑ Back to newest':`↓ ${below} more report${below>1?'s':''}`;
+}
+document.addEventListener('click',e=>{const a=e.target.closest('.jarr');if(!a)return;const sc=document.querySelector('#journey .jscroll');const lis=[...sc.querySelectorAll('.jv>li')],t=sc.scrollTop,o=x=>x.offsetTop-sc.offsetTop-6;let tgt;if(+a.dataset.jn>0){tgt=lis.find(x=>o(x)>t+4)}else{tgt=[...lis].reverse().find(x=>o(x)<t-4)}sc.scrollTo({top:tgt?Math.max(0,o(tgt)):(+a.dataset.jn>0?sc.scrollHeight:0),behavior:'smooth'})});
+document.addEventListener('click',e=>{if(!e.target.closest('#jNext'))return;const sc=document.querySelector('#journey .jscroll');if(!sc)return;
+  if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4){sc.scrollTo({top:0,behavior:'smooth'});return}
+  const li=[...sc.querySelectorAll('.jv>li')].find(x=>x.offsetTop-sc.offsetTop+x.offsetHeight>sc.scrollTop+sc.clientHeight-4);sc.scrollTo({top:li?li.offsetTop-sc.offsetTop-4:sc.scrollHeight,behavior:'smooth'})});
+new ResizeObserver(syncDuo).observe($('verdict'));window.addEventListener('resize',syncDuo);
+document.addEventListener('scroll',e=>{if(e.target.classList&&e.target.classList.contains('jscroll'))syncDuo()},true);
+function renderSar(){$('todayPeak').textContent=cur.n.replace(/\s*\(.*\)/,'');setTimeout(updSend,0);$('snPeak').textContent=cur.n.replace(/\s*\(.*\)/,'');$('repPeak').textContent=cur.n.replace(/\s*\(.*\)/,'');
   const S=SAR[cur.id];
   $('sarCounty').textContent=S?S.county:'local county sheriff';
   $('sarTeams').innerHTML=S?S.teams.map(x=>{const [n,u]=Array.isArray(x)?x:[x,'https://www.google.com/search?q='+encodeURIComponent(x)];return `<div class="team"><span>${esc(n)}</span><a href="${esc(u)}" target="_blank" rel="noopener">${Array.isArray(x)?'Website':'Find their page'}</a></div>`}).join(''):'<p class="mute small">Look up the county sheriff\'s search and rescue team for this area before you go.</p>';
@@ -1671,6 +2022,7 @@ function renderSar(){setTimeout(updSend,0);$('snPeak').textContent=cur.n.replace
   $('sarPlan').value=[`TRIP PLAN: ${cur.n}`,c?`Route: ${c.t.route}`:'',c?`Hiker level: ${c.lvl.n}`:'',`Trailhead: ${cur.bn}`,c?`Day: ${c.day}`:'',c?`Start: ${fmtM(c.start)}`:'',c?`Expected summit: ${fmtM(c.summit)}`:'',c?`Turnaround no later than: ${fmtM(c.turn)}`:'',c?`Expected back at the trailhead: ${fmtM(c.back)}`:'',
     c?`If I haven't checked in by ${fmtM(c.back+120)}, call 911 and ask for the ${S?S.county:'county sheriff'}'s search and rescue team.`:'',`Party (names, phone numbers):`,`Vehicle (make, color, plate):`,`Gear (layers, traction, shelter, satellite messenger):`].filter(Boolean).join('\n');
 }
+$('vMore').addEventListener('click',()=>setTab('summit',true));
 $('sarCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('sarPlan').value);$('sarCopied').textContent='Copied.'}catch(e){$('sarPlan').select();$('sarCopied').textContent='Selected. Press Ctrl/Cmd+C to copy.'}});
 
 
@@ -1702,8 +2054,8 @@ const tNow=()=>new Date(camStamp).toLocaleTimeString([], {hour:'numeric',minute:
 const camImg=c=>c.img?`<img data-cam="${esc(c.img)}" src="${esc(camSrc(c.img))}" alt="${esc(c.n)}" loading="lazy"><span class="live">${ic('live')}Live</span>`:`<a href="${esc(c.link)}" target="_blank" rel="noopener">${ic('cam')} Open camera</a>`;
 function renderCams(){
   const C=CAMS[cur.id]||[],r=curRoute(),names=r?r.wp.map(w=>w[0]):[],S=SOC[cur.id];
-  $('trCams').innerHTML=`<h3 class="h">${ic('cam')} Live cameras on ${esc(cur.n)}</h3>`+(C.length?`<div class="row">${C.map(c=>`<div class="cam"><div class="img">${camImg(c)}</div><div class="cap"><b>${esc(c.n)}</b>${c.wp&&names.includes(c.wp)?`<span>At waypoint: <strong>${esc(c.wp)}</strong></span>`:''}<span>${esc(c.note)}</span><span class="mute">${c.img?`Image loaded ${tNow()} · refreshes every 5 min · `:''}<a href="${esc(c.link)}" target="_blank" rel="noopener">Source</a></span></div></div>`).join('')}</div>`:'<p class="mute small">No public webcams found on this route yet.</p>')+
-   (C.length>1?`<p class="swipe">Swipe for ${C.length-1} more camera${C.length>2?'s':''}</p>`:'')+`<p class="small" style="margin:10px 0 0">${ic('chat')} ${mountainFeedLine()} Open any milestone below to see the posts that mention it.</p><div class="soc"><span>More places to look:</span> <a target="_blank" rel="noopener" href="https://x.com/search?q=${encodeURIComponent('"'+S[0]+'"')}&f=live">X</a><a target="_blank" rel="noopener" href="https://www.reddit.com/search/?q=${encodeURIComponent('"'+S[0]+'" conditions')}&sort=new">Reddit</a><a target="_blank" rel="noopener" href="https://www.instagram.com/explore/tags/${S[1]}/">Instagram #${S[1]}</a>${S[2].map(([t,u])=>`<a target="_blank" rel="noopener" href="${u}">${esc(t)}</a>`).join('')}</div>`;
+  $('trCams').innerHTML=`<div class="camhd"><h3 class="h">${ic('cam')} Live cameras</h3>${C.length>1?`<span class="camnav"><span class="camct">${C.length} cameras</span><button type="button" data-cs="-1" aria-label="Previous camera">‹</button><button type="button" data-cs="1" aria-label="Next camera">›</button></span>`:''}</div>`+(C.length?`<div class="row">${C.map(c=>`<div class="cam"><div class="img">${camImg(c)}</div><div class="cap"><b>${esc(c.n)}</b>${c.wp&&names.includes(c.wp)?`<span>At waypoint: <strong>${esc(c.wp)}</strong></span>`:''}<span>${esc(c.note)}</span><span class="mute">${c.img?`Image loaded ${tNow()} · refreshes every 5 min · `:''}<a href="${esc(c.link)}" target="_blank" rel="noopener">Source</a></span></div></div>`).join('')}</div>`:'<p class="mute small">No public webcams found on this route yet.</p>')+
+   `<p class="small" style="margin:10px 0 0">${ic('chat')} ${mountainFeedLine()} Open any milestone below to see the posts that mention it.</p><div class="soc"><span>More places to look:</span> <a target="_blank" rel="noopener" href="https://x.com/search?q=${encodeURIComponent('"'+S[0]+'"')}&f=live">X</a><a target="_blank" rel="noopener" href="https://www.reddit.com/search/?q=${encodeURIComponent('"'+S[0]+'" conditions')}&sort=new">Reddit</a><a target="_blank" rel="noopener" href="https://www.instagram.com/explore/tags/${S[1]}/">Instagram #${S[1]}</a>${S[2].map(([t,u])=>`<a target="_blank" rel="noopener" href="${u}">${esc(t)}</a>`).join('')}</div>`;
 }
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.closest&&i.closest('.vid')){i.remove();return}if(i.tagName==='IMG'&&i.dataset.cam){const box=i.parentElement;box.innerHTML=`<span>${ic('cam')} Camera offline right now</span>`}},true);
 setInterval(()=>{camStamp=Date.now();document.querySelectorAll('img[data-cam]').forEach(i=>i.src=camSrc(i.dataset.cam));document.querySelectorAll('.cam .cap .mute').forEach(m=>{m.innerHTML=m.innerHTML.replace(/Image loaded [^·]+·/,`Image loaded ${tNow()} ·`)})},300000);
@@ -1794,10 +2146,10 @@ function planResults(){
   let txt=parts.length?parts.slice(0,2).join(' &amp; ')+(parts.length>2?', and '+parts.slice(2).join(', '):''):`No major weather hazards on ${esc(trCalc.t.route)} at your times.`;txt=txt.charAt(0).toUpperCase()+txt.slice(1);
   const L=LEVELS[plan.level],fitGap=effDiff(trCalc.t)-L.max;
   const sg=$('sug');sg.style.setProperty('--lvl',LV[lvl][1]);sg.style.setProperty('--lvlink',LV[lvl][2]);
-  sg.innerHTML=`<div class="ico">${ic(lvl?'alert':'sun')}</div><div class="tx"><b>${T}</b><p>${txt}</p>
-   ${fitGap>0?`<p class="sm"><strong>${plan.level==='casual'?'Not recommended for a first summit on this route.':'This route is beyond the range you picked.'}</strong> ${esc(trCalc.t.why)}</p>`:''}
-   ${trCalc.summit>trCalc.turn?`<p class="sm"><strong>At this pace you can't summit and be back before dark.</strong> Start earlier, or make your turnaround your high point.</p>`:''}
-   <div class="times"><span>${ic('clock')}Start <strong>${fmtM(trCalc.start)}</strong></span><span>${ic('flag')}Summit <strong>${fmtM(trCalc.summit)}</strong></span><span>${ic('ban')}Turn around by <strong>${fmtM(trCalc.turn)}</strong></span><span>${ic('boot')}Back <strong>${fmtM(trCalc.back)}</strong></span>${dark?`<span>${ic('lamp')}Part of it in the dark</span>`:''}</div></div>`;
+  const late=trCalc.summit>trCalc.turn,sub=fitGap>0?(plan.level==='casual'?'Not recommended for a first summit on this route.':'This route is beyond the range you picked.'):late?'At this pace you won’t reach the summit before your turnaround.':'';
+  sg.innerHTML=`<div class="ico">${ic(lvl?'alert':'sun')}</div><div class="tx"><b>${T}</b><p>${txt}</p>${sub?`<p class="sm">${sub}</p>`:''}<div class="vturn"><span>${ic('ban')} Turn around by</span><strong>${fmtM(trCalc.turn)}</strong></div></div>`;
+  const nd=t=>t>=1440?' <small>+1 day</small>':'',tm=t=>fmtM(t).replace(/\s*\(\+1 day\)/,'')+nd(t);
+  $('vPlan').innerHTML=`<div><span>${ic('clock')} Start</span><b>${tm(trCalc.start)}</b></div><div><span>${ic('flag')} Summit</span><b>${tm(trCalc.summit)}</b></div><div><span>${ic(dark?'lamp':'boot')} Back</span><b>${tm(trCalc.back)}</b>${dark?'<em class="dk">In the dark</em>':''}</div>`;
   // gear
   const G=[],add=(n,i,why)=>{if(!G.some(g=>g[0]===n))G.push([n,i,why])};
   const steep=effDiff(trCalc.t)>=3||icy.some(r=>r.w[5]);
@@ -1810,20 +2162,29 @@ function planResults(){
   if(rain||storm)add('Rain shell','drop','precipitation likely');
   const hrs=(trCalc.back-trCalc.start)/60,Lw=Math.min(6,Math.max(2,Math.round(hrs*0.35)+(maxT>=75?1:0)));
   add(`${Lw} L of water`,'drop',`about ${Math.round(hrs)} hours out`);
+  const cc=crowdCall();if(cc&&cc.lvl>=2){if(G.some(g=>g[0]==='Microspikes')){const i=G.findIndex(g=>g[0]==='Microspikes');G.splice(i,1)}add('Crampons','boot','');{const g=G.find(g=>g[0]==='Crampons');g[2]=`${cc.sample?'sample ':''}climbers ${cc.ago}: not microspikes`}if(cc.lvl>=3)add('Ice axe','boot',`${cc.sample?'sample ':''}reports say carry one`)}else if(cc&&cc.lvl>=1&&!G.some(g=>/Crampons|Microspikes/.test(g[0])))add('Microspikes','boot',`${cc.sample?'sample ':''}reports ${cc.ago}`);
   add('Sunglasses','sun',snowy.length?'snow glare':'high-altitude sun');
   if(dark)add('Headlamp','lamp','start or finish in the dark');
   add('Map & navigation','pin','offline map or GPS track');
   const packed=store.get('sc_pack_'+cur.id,[]);
   const nP=G.filter(g=>packed.includes(g[0])).length;$('pack').innerHTML=`<div class="pbar"><i style="width:${Math.round(nP/G.length*100)}%"></i></div><p><b><strong>${nP} of ${G.length}</strong> packed${nP===G.length?' · ready to go':''}</b><span>Tap an item to mark it packed</span></p>`;
   $('need').innerHTML=G.map(([n,i,why])=>`<button type="button" data-g="${esc(n)}" aria-pressed="${packed.includes(n)}">${ic(packed.includes(n)?'flag':i)}<span>${esc(n)}<br><small>${esc(why)}</small></span></button>`).join('');
+  setTimeout(fitNeed,0);setTimeout(fitNeed,600);
   // snow question + tips
-  const needSnow=icy.length||snowy.length,ans=plan.snow||'';
-  $('snowQ').innerHTML=needSnow?`<div class="q" style="margin-top:16px"><span>Have you hiked in snow before?</span><span style="display:flex;gap:8px" id="snowAns"><button type="button" class="pill" data-a="yes" aria-pressed="${ans==='yes'}">Yes</button><button type="button" class="pill" data-a="no" aria-pressed="${ans==='no'}">No</button></span></div>${ans==='yes'?`<p class="snowans ok">${ic('flag')}<span>Good. Still check the ice notes on each milestone, and the Avoid list for ${esc(cur.n)}.</span></p>`:ans==='no'?`<p class="snowans no">${ic('snow')}<span><strong>That's OK, plenty of people start here.</strong> Do these three things before your first snow hike.</span><button type="button" class="snowgo">See the 3 steps ${ic('arrow')}</button></p>`:''}`:'';
-  const fl=last&&last[0]?toFt(last[0].hourly.freezing_level_height?.[idxNow(last[0])],last[0].hourly_units.freezing_level_height):null;
-  $('snowTips').innerHTML=needSnow&&ans==='no'?`<p class="lbl">${ic('snow')} For a first hike in snow, make sure you do this</p><div class="tips">
-      <div class="tip3"><h4>${ic('mtn')} Choose a lower-altitude mountain</h4><p>Stay below the snow line for your first time.${fl?` Today the freezing level is around <strong>${(Math.round(fl/500)*500).toLocaleString()} ft</strong>, so pick a summit or turnaround below that.`:''}</p><p>On <strong>${esc(trCalc.t.route)}</strong>, a good first goal is to turn back at <strong>${esc((R.filter(r=>!(r.v.sd>2)).pop()||R[0]).w[0])}</strong>.</p></div>
-      <div class="tip3"><h4>${ic('boot')} Learn how to self-arrest</h4><ul><li>Self-arrest means using an ice axe to stop yourself sliding down a slope.</li><li>Practice on a safe slope with a clean runout, or take a one-day snow skills course.</li><li>An axe you've never practiced with won't save you.</li></ul><a class="small" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('ice axe self arrest course near '+(cur.r==='Pacific Northwest'?'Portland Seattle':'Los Angeles San Diego'))}">Find a snow skills course</a></div>
-      <div class="tip3"><h4>${ic('snow')} Know the basics of ice &amp; snow</h4><ul><li>Microspikes are for packed trails. Crampons are for steep, hard snow and ice.</li><li>Snow is rock-hard early and slushy by afternoon. Plan for both.</li><li>Check the avalanche forecast, and avoid slopes steeper than about 30° after storms.</li><li>Sun on snow burns fast, so wear sunglasses and sunscreen.</li></ul></div></div>`:'';
+  const ccS=crowdCall(),repSnow=ccS?ccS.L.slice().reverse().find(o=>/snow|\bice\b|\bicy\b|glaz|spikes|crampon|posthol|verglas/i.test(o.x.text)):null;
+  const needSnow=icy.length||snowy.length||!!repSnow,ans=plan.snow||'';
+  $('snowSec').hidden=!needSnow;
+  const smp=repSnow&&repSnow.x.sample?'<span class="smp">sample</span>':'';
+  const why=snowy.length?`${icy.length?'Snow and ice':'Snow'} from <strong>${esc(snowy[0].w[0])}</strong> up.`:`Climbers reported snow or ice${repSnow&&repSnow.x.wp?` at <strong>${esc(repSnow.x.wp)}</strong>`:''} ${repSnow?agoS(repSnow.x.at):''}. ${smp}`;
+  $('snowQ').innerHTML=needSnow?`<div class="snowhd">${ic('snow')}<div><h3>Snow on the trail today</h3><p>${why}</p></div></div><div class="q"><span>Hiked in snow before?</span><span class="snowbtns" id="snowAns"><button type="button" class="pill" data-a="yes" aria-pressed="${ans==='yes'}">Yes</button><button type="button" class="pill" data-a="no" aria-pressed="${ans==='no'}">No</button></span>${ans==='yes'?`<span class="snowok">${ic('flag')} Good. Check the ice notes on each milestone.</span>`:''}</div>`:'';
+  const fl=last&&last[0]?toFt(last[0].hourly.freezing_level_height?.[idxNow(last[0])],last[0].hourly_units.freezing_level_height):null,flS=fl?(Math.round(fl/500)*500).toLocaleString()+' ft':null;
+  const rIdx=repSnow&&repSnow.x.wp?R.findIndex(r=>r.w[0]===repSnow.x.wp):-1,fIdx=R.findIndex(r=>r.v.sd>2),cut=[rIdx,fIdx].filter(i=>i>=0).reduce((a,b)=>Math.min(a,b),R.length-1);
+  const clear=cut>0?R[cut-1]:null;
+  $('snowTips').innerHTML=needSnow&&ans==='no'?`<p class="lbl">First time in snow? Do these 3 things.</p><ol class="tips tips3">
+      <li class="tip3"><h4>Stay below the snow</h4><p>${clear?`On this route, turn back at <strong>${esc(clear.w[0])}</strong>.`:`Pick a peak that tops out below the snow line.`}${flS?` The freezing level today is about <strong>${flS}</strong>.`:''}</p></li>
+      <li class="tip3"><h4>Learn to self-arrest</h4><p>Stopping a slide with an ice axe is a skill. Practice it on a safe slope or in a one-day course.</p><a class="small" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('ice axe self arrest course near '+(cur.r==='Pacific Northwest'?'Portland Seattle':'Los Angeles San Diego'))}">Find a course</a></li>
+      <li class="tip3"><h4>Read the snow</h4><p>Microspikes for packed trails, crampons for steep, hard snow. Snow is icy early and slushy by afternoon. Check the avalanche forecast.</p></li></ol>`:'';
+  renderOverall({m:lvl,needSnow:!!needSnow,icy:!!icy.length,ans,clear:clear?clear.w[0]:null,turn:trCalc.turn});
   // SAR thumbnails
   const pk=cur.n.replace(/\s*\(.*\)/,''),S=social[cur.id],resc=(S?S.posts:[]).filter(x=>/rescue|search and rescue|\bSAR\b|airlift|hoist|missing hiker|helicopter|closure/i.test(x.text)).slice(0,2);
   $('sarTitle').innerHTML=`${ic('cam')} Recent rescues on ${esc(pk)}, on video`;
@@ -1831,6 +2192,7 @@ function planResults(){
   $('sarVids').innerHTML=(YT[cur.id]||[]).map(([id,t,ch,age])=>`<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="scr"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><div class="play">${play}</div><span class="age">${esc(age)}</span></div><div class="cap"><b>${esc(t)}</b><span>${esc(ch)} · YouTube</span></div></a>`).join('')+
    resc.map(x=>`<a class="vid txt" href="${esc(x.url)}" target="_blank" rel="noopener"><div class="scr">${esc(x.text.length>200?x.text.slice(0,197)+'…':x.text)}</div><div class="cap"><b>${esc(x.who)} on Mastodon</b><span>${ago(x.at)}</span></div></a>`).join('')+
    `<a class="vid txt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(pk+' rescue')}&sp=CAI%253D" target="_blank" rel="noopener"><div class="scr"><div class="play" style="align-self:center;justify-self:center">${play}</div></div><div class="cap"><b>More rescue videos</b><span>YouTube, newest first</span></div></a>`;
+  renderJourney();
   $('sarNote').textContent=`Videos picked from YouTube's newest results for "${pk} rescue" on Dec 9, 2026. Ages are as of that date. Some are older news reports about rescues and deaths. Tap one to watch on YouTube.`;
 }
 $('need').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let P=store.get('sc_pack_'+cur.id,[]);const n=b.dataset.g;P=P.includes(n)?P.filter(x=>x!==n):[...P,n];store.set('sc_pack_'+cur.id,P);planResults()});
@@ -1925,9 +2287,9 @@ function renderReports(){
   const R=store.get('sc_rep_'+cur.id,[]);
   const rt=curRoute(),sel=$('repForm').wp,prev=sel.value;sel.innerHTML='<option value="">Where? (whole mountain)</option>'+(rt?rt.wp.map(w=>`<option>${esc(w[0])}</option>`).join(''):'');if(prev)sel.value=prev;
   $('reports').innerHTML=R.length?R.slice().reverse().map(r=>{const age=ageD(r.date);return `<div class="rep">${r.surface?`<span class="chip">${esc(r.surface)}</span>`:''}${r.gear?`<span class="chip">${esc(r.gear)}</span>`:''}${r.wp?`<span class="chip">${ic('pin')} ${esc(r.wp)}</span>`:''}<span class="small mute">${esc(r.date)}${age>3?` · ${age} days old, conditions may have changed`:''}</span><div>${esc(r.note)}</div>${(r.media||[]).length?`<div class="mgrid">${r.media.map(m=>mediaThumb(m)).join('')}</div>`:''}<div>${kwChips(extract(r.surface+' '+r.gear+' '+r.note))}</div></div>`}).join(''):'<p class="mute small">No reports yet for this peak. Been up recently? Post what you found.</p>';
-  const d=new Date();$('repForm').date.value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const d=new Date();$('repForm').time.value=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;$('repForm').date.value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
-$('repForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const R=store.get('sc_rep_'+cur.id,[]);R.push({date:f.date.value,surface:f.surface.value,gear:f.gear.value,note:f.note.value.trim(),wp:f.wp.value,media:pendMedia});try{localStorage.setItem('sc_rep_'+cur.id,JSON.stringify(R))}catch(err){R[R.length-1].media=pendMedia.filter(m=>m.t==='vid');try{localStorage.setItem('sc_rep_'+cur.id,JSON.stringify(R))}catch(e2){}}pendMedia=[];renderPend();f.note.value='';renderReports();renderTrail()});
+$('repForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const R=store.get('sc_rep_'+cur.id,[]);R.push({date:f.date.value,at:f.time.value?new Date(f.date.value+'T'+f.time.value).toISOString():undefined,surface:f.surface.value,gear:f.gear.value,note:f.note.value.trim(),wp:f.wp.value,media:pendMedia});try{localStorage.setItem('sc_rep_'+cur.id,JSON.stringify(R))}catch(err){R[R.length-1].media=pendMedia.filter(m=>m.t==='vid');try{localStorage.setItem('sc_rep_'+cur.id,JSON.stringify(R))}catch(e2){}}pendMedia=[];renderPend();f.note.value='';renderReports();renderTrail()});
 
 function renderLinks(){
   const p=cur,L=[...(p.links||[]),['NWS point forecast (summit)',`https://forecast.weather.gov/MapClick.php?lat=${p.s[0]}&lon=${p.s[1]}`],['Recent trip reports on Peakbagger','https://www.peakbagger.com/'],['Mountain Project (routes & comments)','https://www.mountainproject.com/']];
