@@ -595,6 +595,10 @@ main{margin:0 auto}
 
 <style>.per{display:grid;grid-template-columns:minmax(110px,160px) minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--line)}.per h4{margin:0;font:700 19px/1.2 "Barlow Condensed","Arial Narrow",sans-serif}.per p{margin:0}.per strong{color:var(--ink);background:light-dark(#e6f0ec,#1f2c28);padding:0 4px;border-radius:4px}@media(max-width:600px){.per{grid-template-columns:1fr}}</style>
 <section data-tab="summit" class="card"><h3 class="h" style="font-size:22px"><svg class="ic" aria-hidden="true"><use href="#i-radio"/></svg> Forecaster's summit forecast</h3><div id="nws" class="small mute">Loading…</div></section>
+<section data-tab="summit" class="card snowdata" aria-labelledby="sdH">
+  <div class="framehd"><h2 id="sdH"><svg class="ic" aria-hidden="true"><use href="#i-snow"/></svg> Snow on the ground</h2><p>Measured by snow sensors and seen from satellite. These are observations, not forecasts.</p></div>
+  <div class="cols cols2"><div class="panel"><h3 class="h"><svg class="ic" aria-hidden="true"><use href="#i-radio"/></svg> Snow sensors nearby</h3><div id="sensors" class="small mute">Loading snow sensors…</div></div><div class="panel"><h3 class="h"><svg class="ic" aria-hidden="true"><use href="#i-mtn"/></svg> Snow from space <span class="sdsub">NASA VIIRS, last 5 days</span></h3><div id="satSnow" class="small mute">Loading satellite snow cover…</div></div></div>
+</section>
 <div data-tab="summit" class="two">
   <section class="card"><h3 class="h" style="font-size:22px"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg> Official alerts</h3><div id="alerts" class="small mute">Loading National Weather Service alerts…</div></section>
   <section class="card"><h3 class="h" style="font-size:22px"><svg class="ic" aria-hidden="true"><use href="#i-avy"/></svg> Avalanche danger</h3><div id="avy" class="small mute">Loading avalanche forecast…</div></section>
@@ -614,16 +618,32 @@ main{margin:0 auto}
 </style>
 <section data-tab="report" class="card report" aria-labelledby="repH">
   <h2 class="h" id="repH" style="font-size:clamp(26px,3.4vw,34px)"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg> Report conditions</h2>
-  <p class="note" style="margin:4px 0 0">Tell the next climber what you found. Tie your report to a waypoint and it appears on that milestone in the trail plan, with condition words like ice, microspikes or whiteout tagged automatically. Prototype: reports are saved only in this browser.</p>
+  <p class="note" style="margin:4px 0 0">Tell the next climber what you found. Four quick questions: your report shows up in Climbers say and on that milestone in the trail plan. Prototype: reports are saved only in this browser.</p>
   <div class="repgrid">
     <div class="panel"><h3 class="h"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg> New report</h3>
-    <form class="repform" id="repForm">
-      <select name="wp" aria-label="Where on the route" style="grid-column:1/-1"></select>
-      <input type="date" name="date" required aria-label="Date of report"><input type="time" name="time" aria-label="Time you were there">
-      <select name="surface" aria-label="Trail surface"><option value="">Surface?</option><option>Dry</option><option>Patchy snow</option><option>Snow</option><option>Ice</option><option>Mud</option></select>
-      <select name="gear" aria-label="Gear used"><option value="">Gear?</option><option>No traction needed</option><option>Microspikes</option><option>Crampons + axe</option><option>Snowshoes</option></select>
-      <div class="media" style="grid-column:1/-1"><label class="upl" for="repMedia"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg><span><b>Add photos or video</b><small>Show what the trail looks like. Photos are saved with your report. Videos stay for this session only in the prototype.</small></span></label><input id="repMedia" type="file" accept="image/*,video/*" multiple><div class="mprev" id="mprev"></div></div>
-      <textarea name="note" placeholder="What did you find? Where did conditions change?" required></textarea>
+    <form class="repform2" id="repForm" novalidate>
+      <fieldset class="rq"><legend><span class="rn">1</span>Where are you reporting from today?</legend>
+        <label class="rl"><span>Trail</span><select name="route" aria-label="Trail"></select></label>
+        <div class="rl"><span id="wpLbl">Milestone</span><div class="wpchips" id="repWp" role="radiogroup" aria-labelledby="wpLbl"></div></div>
+        <div class="rdt"><label class="rl"><span>Date</span><input type="date" name="date" required></label><label class="rl"><span>Time you were there</span><input type="time" name="time"></label></div>
+      </fieldset>
+      <fieldset class="rq"><legend><span class="rn">2</span>Describe the trail in your own words</legend>
+        <textarea name="note" required placeholder="For example: hard ice from the Ski Hut up, the boot pack is solid but slick, strong wind on the ridge."></textarea>
+        <div class="media"><label class="upl" for="repMedia"><svg class="ic" aria-hidden="true"><use href="#i-photo"/></svg><span><b>Add a photo or video</b><small>Show what the trail looks like. Photos are saved with your report. Videos stay for this session only in the prototype.</small></span></label><input id="repMedia" type="file" accept="image/*,video/*" capture="environment" multiple><div class="mprev" id="mprev"></div></div>
+      </fieldset>
+      <fieldset class="rq"><legend><span class="rn">3</span>Did you reach the summit?</legend>
+        <div class="seg2" role="radiogroup"><label><input type="radio" name="summit" value="yes" checked><span>Yes, I summited</span></label><label><input type="radio" name="summit" value="no"><span>No, I turned back</span></label></div>
+        <div id="tbBox" class="tbbox" hidden>
+          <label class="rl"><span>Where did you turn back?</span><select name="tbwp"></select></label>
+          <div class="rl"><span>Why? Pick any that apply</span><div class="chipset"><label class="ck"><input type="checkbox" name="why" value="Ice"><span>Ice</span></label><label class="ck"><input type="checkbox" name="why" value="Deep snow"><span>Deep snow</span></label><label class="ck"><input type="checkbox" name="why" value="Postholing"><span>Postholing</span></label><label class="ck"><input type="checkbox" name="why" value="Wind"><span>Wind</span></label><label class="ck"><input type="checkbox" name="why" value="Storm or whiteout"><span>Storm or whiteout</span></label><label class="ck"><input type="checkbox" name="why" value="Ran out of time"><span>Ran out of time</span></label><label class="ck"><input type="checkbox" name="why" value="Tired or unwell"><span>Tired or unwell</span></label><label class="ck"><input type="checkbox" name="why" value="Not the right gear"><span>Not the right gear</span></label><label class="ck"><input type="checkbox" name="why" value="Couldn’t find the trail"><span>Couldn’t find the trail</span></label><label class="ck"><input type="checkbox" name="why" value="Other"><span>Other</span></label></div></div>
+          <input name="whyNote" placeholder="Anything else about why (optional)" aria-label="More about why you turned back">
+        </div>
+      </fieldset>
+      <fieldset class="rq"><legend><span class="rn">4</span>What gear were you wearing or carrying?</legend>
+        <div class="chipset"><label class="ck"><input type="checkbox" name="gear" value="Microspikes"><span>Microspikes</span></label><label class="ck"><input type="checkbox" name="gear" value="Crampons"><span>Crampons</span></label><label class="ck"><input type="checkbox" name="gear" value="Ice axe"><span>Ice axe</span></label><label class="ck"><input type="checkbox" name="gear" value="Helmet"><span>Helmet</span></label><label class="ck"><input type="checkbox" name="gear" value="Snowshoes"><span>Snowshoes</span></label><label class="ck"><input type="checkbox" name="gear" value="Trekking poles"><span>Trekking poles</span></label><label class="ck"><input type="checkbox" name="gear" value="Gaiters"><span>Gaiters</span></label><label class="ck"><input type="checkbox" name="gear" value="Snow jacket / shell"><span>Snow jacket / shell</span></label><label class="ck"><input type="checkbox" name="gear" value="Insulated layers"><span>Insulated layers</span></label><label class="ck"><input type="checkbox" name="gear" value="Waterproof gloves"><span>Waterproof gloves</span></label><label class="ck"><input type="checkbox" name="gear" value="Goggles"><span>Goggles</span></label><label class="ck"><input type="checkbox" name="gear" value="Headlamp"><span>Headlamp</span></label></div>
+        <input name="gearNote" placeholder="Anything else (optional)" aria-label="Other gear">
+      </fieldset>
+      <p class="rerr" id="repErr" role="alert" hidden></p>
       <button class="btn">Post report</button>
     </form></div>
     <div class="panel"><h3 class="h"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg> Recent reports for <span id="repPeak"></span></h3><div id="reports"></div></div>
@@ -1173,6 +1193,60 @@ main{gap:28px!important}
 @media(max-width:860px){.overall{grid-template-columns:1fr;padding:18px}}
 </style>
 <style id="p9">.jelse{font-size:13px;color:var(--mute)}.jelse a{font-weight:600}.jwho em{font-style:normal}</style>
+<style id="p10">
+.snowdata{display:grid;gap:16px;padding:clamp(18px,2.6vw,28px)!important}
+.snowdata .cols2{gap:16px!important}
+.sdsub{font-size:13px;font-weight:500;color:var(--mute);margin-left:4px}
+.sdrow{display:grid;grid-template-columns:minmax(0,1.1fr) auto;gap:4px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.sdrow:first-child{border-top:0;padding-top:4px}
+.sdname{display:grid;gap:2px}.sdname b{font-size:16px;color:var(--ink)}.sdname small,.sdval small{font-size:13px;color:var(--mute)}
+.sdval{display:grid;justify-items:end;text-align:right}.sdval>b{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}.sdval>b small{font-size:15px;font-weight:600;color:var(--mute)}
+.sdchg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;color:var(--ink)}
+.sdtag{display:inline-flex;gap:6px;align-items:center;padding:3px 10px;border-radius:999px;background:var(--fill);font-weight:600;font-size:13px}.sdtag .ic{width:14px;height:14px}
+.sdtag.ice{background:light-dark(rgba(0,113,227,.12),rgba(10,132,255,.2));color:light-dark(#0058b0,#64b5ff)}.sdtag.warm{background:light-dark(rgba(255,149,0,.14),rgba(255,159,10,.2));color:#c93400}
+.sdnote{margin:10px 0 0;font-size:13.5px;color:var(--mute);line-height:1.45}
+.sdbtn{background:var(--fill)!important;color:var(--spruce)!important;box-shadow:none!important;display:inline-flex;gap:6px;align-items:center}.sdbtn .ic{width:14px;height:14px}
+.btn.sm{padding:7px 12px!important;font-size:13px!important}
+.satline{display:grid;gap:2px;margin-bottom:10px}.satline b{font-size:19px;color:var(--ink)}.satline span{font-size:14px;color:var(--mute)}
+.satwrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--fill)}
+#satCv{display:block;width:100%;height:auto}
+.satkey{position:absolute;left:8px;bottom:8px;display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}.satkey i{width:12px;height:12px;border-radius:3px;background:#ebf6ff;box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+.satdate{position:absolute;right:8px;bottom:8px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}
+.satwp{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.satwp li{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;font-size:14px;color:var(--ink)}
+.satwp li i{width:10px;height:10px;border-radius:50%;background:var(--rock)}.satwp li.s i{background:#fff;box-shadow:0 0 0 2px #0071e3}
+.satwp small{color:var(--mute);font-size:12.5px}
+@media(max-width:600px){.sdval>b{font-size:22px}}
+</style>
+<style id="p11">
+.repform2{display:grid;gap:14px;margin-top:10px}
+.rq{border:0;margin:0;padding:14px 16px 16px;border-radius:16px;background:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:12px;min-width:0}
+.rq legend{float:left;width:100%;display:flex;gap:10px;align-items:center;font-size:17px;font-weight:700;color:var(--ink);padding:0;margin-bottom:2px}
+.rq legend+*{clear:both}
+.rn{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--spruce);color:#fff;font-size:14px;font-weight:800}
+.rl{display:grid;gap:6px;min-width:0}.rl>span{font-size:13.5px;font-weight:600;color:var(--mute)}
+.repform2 select,.repform2 input[type=date],.repform2 input[type=time],.repform2 input[name=whyNote],.repform2 input[name=gearNote],.repform2 textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;font-size:16px;color:var(--ink);box-sizing:border-box}
+.repform2 textarea{min-height:96px;resize:vertical;line-height:1.45}
+.rdt{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wpchips,.chipset{display:flex;flex-wrap:wrap;gap:8px}
+.wpc,.ck{position:relative;cursor:pointer}.wpc input,.ck input,.seg2 input{position:absolute;opacity:0;pointer-events:none}
+.wpc span,.ck span{display:inline-block;padding:8px 13px;border-radius:999px;background:var(--fill);font-size:14.5px;font-weight:500;color:var(--ink);border:1.5px solid transparent;transition:background .15s}
+.wpc input:checked+span,.ck input:checked+span{background:light-dark(rgba(0,113,227,.12),rgba(10,132,255,.22));border-color:var(--spruce);color:var(--spruce);font-weight:600}
+.ck input:checked+span:before{content:"\2713  "}
+.wpc input:focus-visible+span,.ck input:focus-visible+span,.seg2 input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--spruce) 50%,transparent);outline-offset:2px}
+.seg2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg2 label{cursor:pointer}.seg2 span{display:block;text-align:center;padding:12px;border-radius:12px;background:var(--fill);font-weight:600;color:var(--ink);border:1.5px solid transparent}
+.seg2 input:checked+span{background:light-dark(rgba(0,113,227,.12),rgba(10,132,255,.22));border-color:var(--spruce);color:var(--spruce)}
+.tbbox{display:grid;gap:12px;padding-top:4px;border-top:1px dashed var(--line)}
+.rerr{margin:0;padding:10px 14px;border-radius:12px;background:light-dark(rgba(255,59,48,.08),rgba(255,69,58,.16));color:light-dark(#c4161c,#ff6961);font-weight:600;font-size:15px}
+.repform2 .media{display:grid;gap:8px}
+.rephd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.repnote{font-size:15.5px;line-height:1.45;color:var(--ink);margin-bottom:6px}
+.replbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:6px 0 4px}
+.chip.ok{background:light-dark(rgba(52,199,89,.16),rgba(48,209,88,.22))}.chip.tb{background:light-dark(rgba(255,149,0,.16),rgba(255,159,10,.22))}
+.chip .ic{width:13px;height:13px;vertical-align:-2px}
+@media(max-width:600px){.rdt,.seg2{grid-template-columns:1fr}}
+</style>
 <script>
 {
 const PEAKS=[
@@ -1366,7 +1440,7 @@ async function select(id){
   cur=PEAKS.find(p=>p.id===id)||PEAKS[0];location.hash=cur.id;store.set('sc_last',cur.id);renderRail();
   $('pName').textContent=cur.n;
   $('pMeta').innerHTML=`<span>${ic('mtn')} Summit <strong>${cur.s[2].toLocaleString()} ft</strong></span><span>${ic('boot')} ${esc(cur.bn)} <strong>${cur.b[2].toLocaleString()} ft</strong></span><span>${ic('arrow','transform:rotate(-45deg)')} Gain <strong>${(cur.s[2]-cur.b[2]).toLocaleString()} ft</strong></span>`;
-  renderAvoid();last=null;nwsP=null;openFeeds.clear();openWps.clear();loadHero(cur);$('heroNow').innerHTML='';loadTrail(cur);renderSar();loadSocial(cur);
+  renderAvoid();last=null;nwsP=null;openFeeds.clear();openWps.clear();loadHero(cur);$('heroNow').innerHTML='';loadTrail(cur);renderSar();loadSocial(cur);setTimeout(loadSnowData,50);
   setVerdict(null);['alerts','avy','nws'].forEach(k=>$(k).textContent='Loading…');
   renderReports();renderLinks();
   const p=cur;
@@ -1925,7 +1999,7 @@ function sampleItems(t){const W=t.wp,n=W.length,a=W[Math.min(1,n-1)][0],b=W[Math
    {who:'Priya',at:new Date(now-1*h).toISOString(),wp:d,text:`Not safe to use microspikes past ${c}. Use crampons and carry an ice axe. Brutal wind at ${d}.`}].map(x=>Object.assign(x,{src:'Sample',sample:true}))}
 function journeyItems(){const t=curRoute(),win=12*3600e3,now=Date.now(),wps=t?t.wp.map(w=>w[0]):[];
   if(jSample&&t)return sampleItems(t);
-  const reps=store.get('sc_rep_'+cur.id,[]).map(r=>({who:'Summit Check hiker',at:r.at||r.date+'T12:00',wp:r.wp||null,text:[r.surface,r.gear,r.note].filter(Boolean).join('. '),src:'Hiker report'}));
+  const reps=store.get('sc_rep_'+cur.id,[]).map(r=>({who:'Summit Check hiker',at:r.at||r.date+'T12:00',wp:r.wp||null,text:repText(r),src:'Hiker report'}));
   const S=social[cur.id],posts=(S?S.posts:[]).map(x=>({who:x.who||x.acct,at:x.at,url:x.url,text:x.text,src:x.src||'Mastodon',wp:wps.find(n=>wpAliases(n).some(a=>a.length>3&&x.text.toLowerCase().includes(a)))||null}));
   return [...reps,...posts].filter(x=>now-new Date(x.at)<win&&now-new Date(x.at)>=0&&callOf(signals(x.text))>=0).sort((a,b)=>a.at.localeCompare(b.at))}
 const agoS=d=>{const m=Math.max(1,Math.round((Date.now()-new Date(d))/6e4));return m<60?m+' min ago':Math.round(m/60)+' h ago'};
@@ -1998,6 +2072,60 @@ function renderOverall(o){const el=$('overall');if(!el)return;
     chip('snowSec','snow','Snow & you',!o.needSnow?'No snow on route':o.ans==='yes'?'Experienced':o.ans==='no'?'First time in snow':'Answer below',sn)+`</div>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.sig[data-to]');if(!b)return;const t=$(b.dataset.to);if(t&&!t.hidden){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}});
+
+// ---------- Snow sensors (NRCS SNOTEL via AWDB, read live; CDEC linked) + satellite snow cover (NASA GIBS, VIIRS NOAA-20)
+const SENS={tallac:{snotel:[['463:CA:SNTL','Echo Peak',7650,7],['473:CA:SNTL','Fallen Leaf',6250,5]]},rainier:{snotel:[['679:WA:SNTL','Paradise',5150,8],['1085:WA:SNTL','Cayuse Pass',5260,17]]},hood:{snotel:[['651:OR:SNTL','Mt Hood Test Site',5380,6],['712:OR:SNTL','Red Hill',4410,10]]},helens:{snotel:[['1012:WA:SNTL','Swift Creek',4440,3],['748:WA:SNTL','Sheep Canyon',3990,4]]},whitney:{cdec:[['CBT','Crabtree Meadow',10600],['UTY','Upper Tyndall Creek',11500]]},halfdome:{cdec:[['STR','Ostrander Lake',8200],['TNY','Lake Tenaya',8070]]},shasta:{cdec:[['SDF','Sand Flat',6750]]}};
+let satShown=null,sensCache={},satCache={},satSnow={};
+const isoD=k=>new Date(Date.now()-k*864e5).toISOString().slice(0,10);
+const mdS=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
+async function loadSensors(p){const S=SENS[p.id]||{},box=$('sensors');if(!box)return;
+  const rows=[];
+  if(S.snotel){let data=sensCache[p.id];if(!data){try{const u=`https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=${S.snotel.map(x=>x[0]).join(',')}&elements=SNWD,TMAX,TMIN&duration=DAILY&beginDate=${isoD(9)}&endDate=${isoD(0)}`;const r=await fetch(u);if(!r.ok)throw 0;data=sensCache[p.id]=await r.json()}catch(e){data=null}}
+    if(p!==cur)return;
+    S.snotel.forEach(([t,n,el,km])=>{const st=(data||[]).find(x=>x.stationTriplet===t),E={};(st&&st.data||[]).forEach(d=>{E[d.stationElement.elementCode]=(d.values||[]).filter(v=>v.value!=null)});
+      const sd=E.SNWD||[],L=sd[sd.length-1],P=sd[sd.length-2],W=sd.length>7?sd[sd.length-8]:sd[0];const tx=(E.TMAX||[]).slice(-1)[0],tn=(E.TMIN||[]).slice(-1)[0];
+      let ft='';if(tx&&tn){ft=tx.value>32&&tn.value<32?`<span class="sdtag ice">${ic('freeze')} Thawed and refroze: expect a hard, icy crust</span>`:tx.value<=32?`<span class="sdtag">${ic('snow')} Stayed below freezing</span>`:`<span class="sdtag warm">${ic('sun')} Stayed above freezing: soft, wet snow</span>`}
+      const d1=L&&P?L.value-P.value:null,d7=L&&W?L.value-W.value:null;
+      rows.push(`<div class="sdrow"><div class="sdname"><a href="https://wcc.sc.egov.usda.gov/nwcc/site?sitenum=${t.split(':')[0]}" target="_blank" rel="noopener"><b>${esc(n)}</b></a><small>SNOTEL · ${el.toLocaleString()} ft · ${km} km away</small></div>${L?`<div class="sdval"><b>${L.value}<small> in</small></b><small>snow depth, ${mdS(L.date)}</small></div><div class="sdchg">${d1!=null?`<span>${d1>0?`+${d1} in new since the day before`:d1<0?`${d1} in since the day before (settling or melting)`:'No change since the day before'}</span>`:''}${d7!=null&&sd.length>7?`<span>${d7>=0?'+':''}${d7} in over 7 days</span>`:''}${ft}</div>`:`<div class="sdval mute">No reading right now</div>`}</div>`)})}
+  if(S.cdec)S.cdec.forEach(([id,n,el])=>rows.push(`<div class="sdrow"><div class="sdname"><b>${esc(n)}</b><small>CDEC · ${el.toLocaleString()} ft</small></div><div class="sdval"><a class="btn sm sdbtn" href="https://cdec.water.ca.gov/dynamicapp/QueryF?s=${id}" target="_blank" rel="noopener">Live reading on CDEC ${ic('arrow')}</a></div></div>`));
+  box.classList.remove('mute');
+  box.innerHTML=rows.length?rows.join('')+(S.cdec?`<p class="sdnote">California's CDEC doesn't let other websites read its sensors, so these open CDEC's own page with the hourly snow depth.</p>`:`<p class="sdnote">Sensor sites sit below the summit, so snow higher up is usually deeper and harder.</p>`)
+    :`<p class="sdnote">No automated snow sensor within 150 km of ${esc(cur.n.replace(/\s*\(.*\)/,''))}; the closest are in the Sierra Nevada. Use the satellite view, the forecast and climber reports instead.</p>`;
+}
+function ndsi(r,g,b,a){if(a<128)return null;if(r===255&&g===0&&b===0)return 100;if(r<230)return null;const B={240:0,210:20,180:40,150:60}[g];if(B!=null&&b>=128&&b<=147)return B+b-127;if(b<=130&&g>=118&&g<=140)return 81+Math.max(0,g-120);return 50}
+async function loadSat(p){const t=curRoute(),box=$('satSnow');if(!t||!box)return;const key=p.id+':'+t.rid;
+  const la=t.wp.map(w=>w[3]),lo=t.wp.map(w=>w[4]),pad=.03,S0=Math.min(...la)-pad,N0=Math.max(...la)+pad,W0=Math.min(...lo)-pad,E0=Math.max(...lo)+pad,res=.004,Wd=Math.max(60,Math.min(320,Math.ceil((E0-W0)/res))),Ht=Math.max(60,Math.min(320,Math.ceil((N0-S0)/res)));
+  let C=satCache[key];if(C&&!C.done)return;
+  if(!C){C={days:[]};satCache[key]=C;for(let k=1;k<=5;k++){const d=isoD(k);try{const u=`https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=VIIRS_NOAA20_NDSI_Snow_Cover&STYLES=&CRS=EPSG:4326&BBOX=${S0},${W0},${N0},${E0}&WIDTH=${Wd}&HEIGHT=${Ht}&FORMAT=image/png&TIME=${d}`;const b=await fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()});const bm=await createImageBitmap(b);const cv=document.createElement('canvas');cv.width=Wd;cv.height=Ht;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(bm,0,0,Wd,Ht);const px=x.getImageData(0,0,Wd,Ht).data;let any=0;for(let i=3;i<px.length;i+=4)if(px[i]>128){any++}
+      const at=(lat,lon)=>{const X=Math.round((lon-W0)/(E0-W0)*(Wd-1)),Y=Math.round((N0-lat)/(N0-S0)*(Ht-1));let m=null;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=X+dx,yy=Y+dy;if(xx<0||yy<0||xx>=Wd||yy>=Ht)continue;const i=(yy*Wd+xx)*4,v=ndsi(px[i],px[i+1],px[i+2],px[i+3]);if(v!=null&&(m==null||v>m))m=v}return m};
+      C.days.push({d,url:u,any,wp:t.wp.map(w=>at(w[3],w[4]))})}catch(e){C.days.push({d,err:1})}}
+    C.box=[S0,W0,N0,E0];C.done=true}
+  if(p!==cur||curRoute()!==t)return;
+  const ok=C.days.filter(x=>!x.err);
+  if(!ok.length){box.innerHTML=`<p class="sdnote">NASA's snow map didn't load. <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener">Open NASA Worldview</a></p>`;return}
+  const per=t.wp.map((w,i)=>{const hit=ok.find(x=>x.wp[i]!=null&&x.wp[i]>=10);return {w,hit}});
+  const recent=per.filter(o=>o.hit&&ok.indexOf(o.hit)<3),line=recent.length?recent.reduce((a,b)=>b.w[2]<a.w[2]?b:a):null;
+  const prev=satSnow[key];satSnow[key]=line?{wp:line.w[0],elev:line.w[2],date:line.hit.d}:null;
+  const show=ok.find(x=>x.any)||ok[0];
+  box.classList.remove('mute');
+  box.innerHTML=`<div class="satline">${line?`<b>Snow seen from about ${line.w[2].toLocaleString()} ft</b><span>Lowest milestone with snow: ${esc(line.w[0])}, ${mdS(line.hit.d)}</span>`:`<b>No snow seen on the route</b><span>In the last 3 clear passes. Clouds can hide snow, so this isn't proof the trail is bare.</span>`}</div>
+    <div class="satwrap"><canvas id="satCv" width="300" height="200" aria-label="Satellite snow cover map with the route"></canvas><span class="satdate">${mdS(show.d)}</span><span class="satkey"><i></i>Snow seen</span></div>
+    <ol class="satwp">${per.slice().reverse().map(o=>`<li class="${o.hit?'s':''}"><i></i><span>${esc(o.w[0])}</span><small>${o.w[2].toLocaleString()} ft · ${o.hit?`snow ${mdS(o.hit.d)}`:'no snow seen'}</small></li>`).join('')}</ol>
+    <p class="sdnote">Each pixel covers about 400 m, so a narrow snow gully or ice on a shaded trail can be missed. Imagery: Esri; snow: NASA. <a href="https://worldview.earthdata.nasa.gov/?v=${C.box[1]},${C.box[0]},${C.box[3]},${C.box[2]}&l=VIIRS_NOAA20_NDSI_Snow_Cover,VIIRS_NOAA20_CorrectedReflectance_TrueColor&t=${show.d}-T00%3A00%3A00Z" target="_blank" rel="noopener">See it on NASA Worldview</a></p>`;
+  drawSat(show.url,C.box,t);
+  if(JSON.stringify(prev)!==JSON.stringify(satSnow[key]))planResults();
+}
+function drawSat(url,[S0,W0,N0,E0],t){const cv=$('satCv');if(!cv)return;const x=cv.getContext('2d');cv.width=600;cv.height=Math.round(600*(N0-S0)/(E0-W0)/Math.cos((S0+N0)/2*Math.PI/180))||400;cv.height=Math.max(260,Math.min(520,cv.height));const W=cv.width,H=cv.height;
+  x.fillStyle='#d8dde3';x.fillRect(0,0,W,H);
+  const base=new Image();base.onload=async()=>{x.drawImage(base,0,0,W,H);x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,0,W,H);await snow();route()};base.onerror=async()=>{await snow();route()};
+  base.src=`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=${W0},${S0},${E0},${N0}&bboxSR=4326&imageSR=4326&size=${W},${H}&format=jpg&f=image`;
+  async function snow(){try{const bm=await createImageBitmap(await fetch(url).then(r=>r.blob()));const o=document.createElement('canvas');o.width=bm.width;o.height=bm.height;const ox=o.getContext('2d');ox.drawImage(bm,0,0);const d=ox.getImageData(0,0,o.width,o.height),px=d.data;
+      for(let i=0;i<px.length;i+=4){const v=ndsi(px[i],px[i+1],px[i+2],px[i+3]);if(v!=null&&v>=10){px[i]=235;px[i+1]=246;px[i+2]=255;px[i+3]=Math.round(110+v*1.3)}else px[i+3]=0}
+      ox.putImageData(d,0,0);x.imageSmoothingEnabled=false;x.drawImage(o,0,0,W,H);x.imageSmoothingEnabled=true}catch(e){}}
+  function route(){const P=w=>[(w[4]-W0)/(E0-W0)*W,(N0-w[3])/(N0-S0)*H];x.lineJoin='round';x.strokeStyle='rgba(0,0,0,.5)';x.lineWidth=6;x.beginPath();t.wp.forEach((w,i)=>{const[a,b]=P(w);i?x.lineTo(a,b):x.moveTo(a,b)});x.stroke();x.strokeStyle='#0a84ff';x.lineWidth=3.5;x.stroke();
+    t.wp.forEach((w,i)=>{const[a,b]=P(w),last=i===t.wp.length-1;x.fillStyle=last?'#ff3b30':'#fff';x.strokeStyle='#0a84ff';x.lineWidth=2.5;x.beginPath();x.arc(a,b,last?7:5,0,7);x.fill();x.stroke()})}}
+function loadSnowData(){if(!cur)return;loadSensors(cur);loadSat(cur)}
+function R0rid(){const t=curRoute();return t?t.rid:''}
 function syncDuo(){const l=$('verdict'),r=$('journey'),d=document.querySelector('.duo');if(!l||!r||!d)return;const sc=r.querySelector('.jscroll');
   const two=getComputedStyle(d).gridTemplateColumns.trim().split(/\s+/).length>1;
   if(two){l.style.minHeight='';const nat=l.offsetHeight;let chrome=0;if(sc){r.style.height=nat+'px';chrome=r.offsetHeight-sc.offsetHeight}
@@ -2067,10 +2195,12 @@ setInterval(()=>{camStamp=Date.now();document.querySelectorAll('img[data-cam]').
 const KW=[[/\b(ice|icy|iced|verglas)\b/i,'Ice','boot',2],[/micro ?spikes?|\bspikes\b/i,'Microspikes','boot',1],[/crampon/i,'Crampons','boot',2],[/ice ?axe/i,'Ice axe','boot',2],[/posthol/i,'Postholing','snow',1],[/\bsnow/i,'Snow','snow',1],[/\bwind|gust/i,'Windy','wind',1],[/whiteout|no visibility|\bfog/i,'Low visibility','eye',2],[/\bdry\b|no snow|clear trail/i,'Dry trail','sun',0],[/water (is )?(flowing|running)|\bfilter/i,'Water available','drop',0],[/frozen/i,'Frozen','freeze',1],[/turned (back|around)|\bbailed/i,'Turned back','ban',2],[/rock ?fall|falling rock/i,'Rockfall','alert',2],[/lightning|thunder/i,'Storms','storm',3]];
 const extract=t=>KW.filter(k=>k[0].test(t)).map(k=>({n:k[1],i:k[2],l:k[3]}));
 const kwChips=L=>L.map(k=>`<span class="kw">${ic(k.i,`color:${k.l===1?'#b38f00':LV[k.l][1]}`)}${esc(k.n)}</span>`).join('');
+const arr=v=>Array.isArray(v)?v:v?[v]:[];
+function repText(r){const g=arr(r.gear),w=arr(r.why),spk=r.summit==='no'&&w.includes('Ice')&&g.includes('Microspikes')&&!g.includes('Crampons');return [String(r.note||'').replace(/[.!\s]+$/,''),r.surface,spk?'Not safe with microspikes, crampons needed':'',r.summit==='no'?`Turned back${r.tbwp?' at '+r.tbwp:''}${w.length?' because of '+w.join(', ').toLowerCase():''}${r.whyNote?' ('+r.whyNote+')':''}`:r.summit==='yes'?'Reached the summit':'',g.length?'Wearing '+g.join(', ').toLowerCase():'',r.gearNote].filter(Boolean).join('. ')}
 const ageD=d=>Math.round((Date.now()-new Date(d+'T12:00'))/864e5);
 function groundFor(name){
   const R=store.get('sc_rep_'+cur.id,[]).filter(r=>r.wp===name).sort((a,b)=>b.date.localeCompare(a.date));
-  if(!R.length)return '';const r=R[0],a=ageD(r.date),k=extract(r.surface+' '+r.gear+' '+r.note);
+  if(!R.length)return '';const r=R[0],a=ageD(r.date),k=extract(repText(r));
   return `<div class="ground"><h5>${ic('chat')} Latest hiker report here · ${a<=0?'today':a===1?'yesterday':a+' days ago'}${a>3?' (may be out of date)':''}${R.length>1?` · ${R.length} reports`:''}</h5>${kwChips(k)}<div class="small">${esc(r.note)}</div></div>`;
 }
 
@@ -2103,7 +2233,7 @@ function wpAliases(name){const n=name.toLowerCase().replace(/\s*\(.*\)/,'').repl
 function feedFor(name){
   const S=social[cur.id]||{posts:[]},al=wpAliases(name),hit=t=>al.some(a=>a.length>3&&t.toLowerCase().includes(a));
   const posts=S.posts.filter(x=>hit(x.text));
-  const reps=store.get('sc_rep_'+cur.id,[]).filter(r=>r.wp===name).map(r=>({src:'Hiker report',who:'Summit Check user',at:r.date+'T12:00',text:[r.surface,r.gear,r.note].filter(Boolean).join(' · '),hr:true,media:r.media||[]}));
+  const reps=store.get('sc_rep_'+cur.id,[]).filter(r=>r.wp===name).map(r=>({src:'Hiker report',who:'Summit Check user',at:r.date+'T12:00',text:repText(r),hr:true,media:r.media||[]}));
   const all=[...reps,...posts].sort((a,b)=>b.at.localeCompare(a.at));
   const t0=dayKey(0),t1=dayKey(1),cT=all.filter(x=>localDay(x.at)===t0).length,cY=all.filter(x=>localDay(x.at)===t1).length;
   const recent=all.filter(x=>Date.now()-new Date(x.at)<2*864e5),older=all.filter(x=>Date.now()-new Date(x.at)>=2*864e5);
@@ -2138,6 +2268,7 @@ const YT={// Curated from YouTube search "<peak> rescue", newest first, on Dec 9
  helens:[['Zj4cwwtP6Hc','Search and rescue pilot recalls the 1980 eruption','KING 5','1 year ago'],['EoecgAr5PsY','Mount St. Helens rescue','Air Force Reserve','13 years ago']]
 };
 function planResults(){
+  if(cur&&curRoute()&&satShown!==cur.id+':'+curRoute().rid){satShown=cur.id+':'+curRoute().rid;setTimeout(()=>loadSat(cur),0)}
   if(!trCalc||trCalc.t!==curRoute())return;
   const out=$('planOut');if(!plan.go){out.hidden=true;return}out.hidden=false;
   const R=trCalc.rows,ex=R.filter(r=>r.w[5]),pool=ex.length?ex:R;
@@ -2182,13 +2313,14 @@ function planResults(){
   setTimeout(fitNeed,0);setTimeout(fitNeed,600);
   // snow question + tips
   const ccS=crowdCall(),repSnow=ccS?ccS.L.slice().reverse().find(o=>/snow|\bice\b|\bicy\b|glaz|spikes|crampon|posthol|verglas/i.test(o.x.text)):null;
-  const needSnow=icy.length||snowy.length||!!repSnow,ans=plan.snow||'';
+  const satS=satSnow[cur.id+':'+(R0rid())]||null;
+  const needSnow=icy.length||snowy.length||!!repSnow||!!satS,ans=plan.snow||'';
   $('snowSec').hidden=!needSnow;
   const smp=repSnow&&repSnow.x.sample?'<span class="smp">sample</span>':'';
-  const why=snowy.length?`${icy.length?'Snow and ice':'Snow'} from <strong>${esc(snowy[0].w[0])}</strong> up.`:`Climbers reported snow or ice${repSnow&&repSnow.x.wp?` at <strong>${esc(repSnow.x.wp)}</strong>`:''} ${repSnow?agoS(repSnow.x.at):''}. ${smp}`;
+  const why=snowy.length?`${icy.length?'Snow and ice':'Snow'} from <strong>${esc(snowy[0].w[0])}</strong> up.`:!repSnow&&satS?`Satellite saw snow from <strong>${esc(satS.wp)}</strong> up on ${mdS(satS.date)}.`:`Climbers reported snow or ice${repSnow&&repSnow.x.wp?` at <strong>${esc(repSnow.x.wp)}</strong>`:''} ${repSnow?agoS(repSnow.x.at):''}. ${smp}`;
   $('snowQ').innerHTML=needSnow?`<div class="snowhd">${ic('snow')}<div><h3>Snow on the trail today</h3><p>${why}</p></div></div><div class="q"><span>Hiked in snow before?</span><span class="snowbtns" id="snowAns"><button type="button" class="pill" data-a="yes" aria-pressed="${ans==='yes'}">Yes</button><button type="button" class="pill" data-a="no" aria-pressed="${ans==='no'}">No</button></span>${ans==='yes'?`<span class="snowok">${ic('flag')} Good. Check the ice notes on each milestone.</span>`:''}</div>`:'';
   const fl=last&&last[0]?toFt(last[0].hourly.freezing_level_height?.[idxNow(last[0])],last[0].hourly_units.freezing_level_height):null,flS=fl?(Math.round(fl/500)*500).toLocaleString()+' ft':null;
-  const rIdx=repSnow&&repSnow.x.wp?R.findIndex(r=>r.w[0]===repSnow.x.wp):-1,fIdx=R.findIndex(r=>r.v.sd>2),cut=[rIdx,fIdx].filter(i=>i>=0).reduce((a,b)=>Math.min(a,b),R.length-1);
+  const rIdx=repSnow&&repSnow.x.wp?R.findIndex(r=>r.w[0]===repSnow.x.wp):-1,fIdx=R.findIndex(r=>r.v.sd>2),sIdx=satS?R.findIndex(r=>r.w[0]===satS.wp):-1,cut=[rIdx,fIdx,sIdx].filter(i=>i>=0).reduce((a,b)=>Math.min(a,b),R.length-1);
   const clear=cut>0?R[cut-1]:null;
   $('snowTips').innerHTML=needSnow&&ans==='no'?`<p class="lbl">First time in snow? Do these 3 things.</p><ol class="tips tips3">
       <li class="tip3"><h4>Stay below the snow</h4><p>${clear?`On this route, turn back at <strong>${esc(clear.w[0])}</strong>.`:`Pick a peak that tops out below the snow line.`}${flS?` The freezing level today is about <strong>${flS}</strong>.`:''}</p></li>
@@ -2293,13 +2425,31 @@ $('mprev').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if
 document.addEventListener('click',e=>{const t=e.target.closest('.mt[data-src]');if(!t||e.target.closest('[data-rm]'))return;$('lbBody').innerHTML=t.dataset.t==='img'?`<img src="${t.dataset.src}" alt="Report photo">`:`<video src="${t.dataset.src}" controls autoplay playsinline></video>`;$('lightbox').classList.add('open')});
 $('lbClose').addEventListener('click',()=>{$('lightbox').classList.remove('open');$('lbBody').innerHTML=''});$('lightbox').addEventListener('click',e=>{if(e.target.id==='lightbox'){$('lightbox').classList.remove('open');$('lbBody').innerHTML=''}});
 
+function fillRepForm(){const f=$('repForm'),L=ROUTES[cur.id]||[],sel=f.route,keep=sel.value&&L.some(r=>r.rid===sel.value)?sel.value:(curRoute()||{}).rid||'';
+  sel.innerHTML=L.length?L.map(r=>`<option value="${esc(r.rid)}">${esc(r.route)}</option>`).join(''):'<option value="">Whole mountain</option>';sel.value=keep;fillRepWp()}
+function fillRepWp(){const f=$('repForm'),t=(ROUTES[cur.id]||[]).find(r=>r.rid===f.route.value),wps=t?t.wp.map(w=>w[0]):[];const prev=(f.querySelector('input[name=wp]:checked')||{}).value;
+  $('repWp').innerHTML=wps.length?wps.map((n,i)=>`<label class="wpc"><input type="radio" name="wp" value="${esc(n)}"${n===prev?' checked':''}><span>${esc(n)}</span></label>`).join(''):'<span class="mute small">No milestones for this peak. Your report applies to the whole mountain.</span>';
+  const tb=f.tbwp,pv=tb.value;tb.innerHTML='<option value="">Choose a milestone</option>'+wps.map(n=>`<option>${esc(n)}</option>`).join('');if(pv)tb.value=pv}
 function renderReports(){
-  const R=store.get('sc_rep_'+cur.id,[]);
-  const rt=curRoute(),sel=$('repForm').wp,prev=sel.value;sel.innerHTML='<option value="">Where? (whole mountain)</option>'+(rt?rt.wp.map(w=>`<option>${esc(w[0])}</option>`).join(''):'');if(prev)sel.value=prev;
-  $('reports').innerHTML=R.length?R.slice().reverse().map(r=>{const age=ageD(r.date);return `<div class="rep">${r.surface?`<span class="chip">${esc(r.surface)}</span>`:''}${r.gear?`<span class="chip">${esc(r.gear)}</span>`:''}${r.wp?`<span class="chip">${ic('pin')} ${esc(r.wp)}</span>`:''}<span class="small mute">${esc(r.date)}${age>3?` · ${age} days old, conditions may have changed`:''}</span><div>${esc(r.note)}</div>${(r.media||[]).length?`<div class="mgrid">${r.media.map(m=>mediaThumb(m)).join('')}</div>`:''}<div>${kwChips(extract(r.surface+' '+r.gear+' '+r.note))}</div></div>`}).join(''):'<p class="mute small">No reports yet for this peak. Been up recently? Post what you found.</p>';
+  const R=store.get('sc_rep_'+cur.id,[]);fillRepForm();
+  $('reports').innerHTML=R.length?R.slice().reverse().map(r=>{const age=ageD(r.date),g=arr(r.gear),w=arr(r.why);return `<div class="rep">
+    <div class="rephd">${r.routeName?`<span class="chip">${esc(r.routeName)}</span>`:''}${r.wp?`<span class="chip">${ic('pin')} ${esc(r.wp)}</span>`:''}${r.summit==='yes'?`<span class="chip ok">${ic('flag')} Summited</span>`:r.summit==='no'?`<span class="chip tb">${ic('ban')} Turned back${r.tbwp?' at '+esc(r.tbwp):''}</span>`:''}<span class="small mute">${esc(r.date)}${r.at?' · '+new Date(r.at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):''}${age>3?` · ${age} days old, conditions may have changed`:''}</span></div>
+    <div class="repnote">${esc(r.note)}</div>
+    ${w.length||r.whyNote?`<div class="replbl">Why they turned back</div><div>${w.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}${r.whyNote?`<span class="small"> ${esc(r.whyNote)}</span>`:''}</div>`:''}
+    ${g.length||r.gearNote||(r.gear&&!Array.isArray(r.gear))?`<div class="replbl">Gear</div><div>${g.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}${r.gearNote?`<span class="small"> ${esc(r.gearNote)}</span>`:''}</div>`:''}
+    ${(r.media||[]).length?`<div class="mgrid">${r.media.map(m=>mediaThumb(m)).join('')}</div>`:''}<div>${kwChips(extract(repText(r)))}</div></div>`}).join(''):'<p class="mute small">No reports yet for this peak. Been up recently? Post what you found.</p>';
   const d=new Date();$('repForm').time.value=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;$('repForm').date.value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
-$('repForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const R=store.get('sc_rep_'+cur.id,[]);R.push({date:f.date.value,at:f.time.value?new Date(f.date.value+'T'+f.time.value).toISOString():undefined,surface:f.surface.value,gear:f.gear.value,note:f.note.value.trim(),wp:f.wp.value,media:pendMedia});try{localStorage.setItem('sc_rep_'+cur.id,JSON.stringify(R))}catch(err){R[R.length-1].media=pendMedia.filter(m=>m.t==='vid');try{localStorage.setItem('sc_rep_'+cur.id,JSON.stringify(R))}catch(e2){}}pendMedia=[];renderPend();f.note.value='';renderReports();renderTrail()});
+$('repForm').addEventListener('change',e=>{const f=$('repForm');if(e.target.name==='route')fillRepWp();if(e.target.name==='summit'){$('tbBox').hidden=f.summit.value!=='no';if(f.summit.value==='no'&&!f.tbwp.value){const w=(f.querySelector('input[name=wp]:checked')||{}).value;if(w)f.tbwp.value=w}}});
+$('repForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,err=$('repErr'),wp=(f.querySelector('input[name=wp]:checked')||{}).value||'';
+  const L=ROUTES[cur.id]||[],rt=L.find(r=>r.rid===f.route.value);
+  const miss=[];if(rt&&!wp)miss.push('pick the milestone you are reporting from');if(!f.note.value.trim())miss.push('describe the trail in a sentence or two');if(f.summit.value==='no'&&!f.tbwp.value)miss.push('say where you turned back');
+  if(miss.length){err.hidden=false;err.textContent='Almost there: please '+miss.join(', and ')+'.';err.scrollIntoView({block:'center',behavior:'smooth'});return}err.hidden=true;
+  const vals=n=>[...f.querySelectorAll(`input[name=${n}]:checked`)].map(x=>x.value);
+  const R=store.get('sc_rep_'+cur.id,[]);R.push({date:f.date.value,at:f.time.value?new Date(f.date.value+'T'+f.time.value).toISOString():undefined,route:rt?rt.rid:'',routeName:rt?rt.route:'',wp,note:f.note.value.trim(),summit:f.summit.value,tbwp:f.summit.value==='no'?f.tbwp.value:'',why:f.summit.value==='no'?vals('why'):[],whyNote:f.summit.value==='no'?f.whyNote.value.trim():'',gear:vals('gear'),gearNote:f.gearNote.value.trim(),media:pendMedia});
+  try{localStorage.setItem('sc_rep_'+cur.id,JSON.stringify(R))}catch(err2){R[R.length-1].media=pendMedia.filter(m=>m.t==='vid');try{localStorage.setItem('sc_rep_'+cur.id,JSON.stringify(R))}catch(e2){}}
+  pendMedia=[];renderPend();f.note.value='';f.whyNote.value='';f.gearNote.value='';f.querySelectorAll('input[type=checkbox]').forEach(x=>x.checked=false);f.summit.value='yes';$('tbBox').hidden=true;
+  renderReports();renderTrail();planResults();const ok=$('reports').firstElementChild;if(ok){ok.classList.add('flash');ok.scrollIntoView({block:'center',behavior:'smooth'})}});
 
 function renderLinks(){
   const p=cur,L=[...(p.links||[]),['NWS point forecast (summit)',`https://forecast.weather.gov/MapClick.php?lat=${p.s[0]}&lon=${p.s[1]}`],['Recent trip reports on Peakbagger','https://www.peakbagger.com/'],['Mountain Project (routes & comments)','https://www.mountainproject.com/']];
