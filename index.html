@@ -1247,6 +1247,26 @@ main{gap:28px!important}
 .chip .ic{width:13px;height:13px;vertical-align:-2px}
 @media(max-width:600px){.rdt,.seg2{grid-template-columns:1fr}}
 </style>
+<style id="p12">
+.rep2{border-radius:16px;padding:16px 18px;margin-bottom:14px;background:light-dark(#fff,rgba(255,255,255,.05));box-shadow:inset 0 0 0 1px var(--line),0 1px 3px rgba(0,0,0,.04);border-left:5px solid var(--rock)}
+.rep2.no{border-left-color:#ff9500}.rep2.yes{border-left-color:#34c759}
+.rout{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.rbadge{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--fill)}.rbadge .ic{width:22px;height:22px}
+.rep2.no .rbadge{background:light-dark(rgba(255,149,0,.15),rgba(255,159,10,.22));color:#c93400}.rep2.yes .rbadge{background:light-dark(rgba(52,199,89,.15),rgba(48,209,88,.22));color:light-dark(#1b7f3b,#30d158)}
+.rout h4{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.rep2.no .rout h4{color:light-dark(#b24d00,#ffb340)}.rep2.yes .rout h4{color:light-dark(#1b7f3b,#30d158)}
+.rout p{margin:2px 0 0;font-size:14px;color:var(--mute)}.rout em{font-style:normal;color:#c93400}
+.rdl{margin:0;display:grid;gap:0}
+.rrow{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
+.rrow dt{font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.rrow dd{margin:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:16px;color:var(--ink)}
+.rrow dd b{font-size:17px}
+.chip.why{background:light-dark(rgba(255,149,0,.14),rgba(255,159,10,.2))}.chip.gear{background:light-dark(rgba(0,113,227,.1),rgba(10,132,255,.2))}
+.rtxt{flex-basis:100%;font-size:15px;color:var(--ink)}
+.rq2{display:block;flex-basis:100%;font-size:16px;line-height:1.5;quotes:"\201C" "\201D"}
+.rfrom{display:inline-flex;gap:4px;align-items:center;font-size:13px;color:var(--mute)}.rfrom .ic{width:13px;height:13px}
+@media(max-width:600px){.rrow{grid-template-columns:1fr;gap:4px}}
+</style>
 <script>
 {
 const PEAKS=[
@@ -1835,7 +1855,7 @@ async function loadTrail(p){
   const t=ROUTES[p.id]?curRoute():null;trData=null;trCalc=null;
   const RS=ROUTES[p.id]||[];$('trRoute').innerHTML=RS.map((r,k)=>`<option value="${r.rid}">${k+1}) ${esc(r.route)}</option>`).join('')||'<option>Standard route</option>';$('trRoute').disabled=RS.length<2;if(t)$('trRoute').value=t.rid;
   $('trName').textContent=t?t.route:p.n;renderFit();renderMap();renderRouteCards();goSummary();if(t){renderCams();renderReports()}else $('trCams').innerHTML='';
-  if(!t){$('trMeta').textContent='';$('trSum').innerHTML='';$('trFig').innerHTML='';$('planOut').hidden=true;$('trList').innerHTML='<li class="mute">Waypoint plans are available for the 10 built-in peaks. Plans for peaks you add are next on the list.</li>';renderSar();return}
+  if(!t){$('trMeta').textContent='';$('trSum').innerHTML='';$('trFig').innerHTML='';$('planOut').dataset.off='1';$('planOut').hidden=true;$('trList').innerHTML='<li class="mute">Waypoint plans are available for the 10 built-in peaks. Plans for peaks you add are next on the list.</li>';renderSar();return}
   $('trMeta').textContent=`${t.wp.length} waypoints · ${t.wp[t.wp.length-1][1]} miles one way · ${(t.wp[t.wp.length-1][2]-t.wp[0][2]).toLocaleString()} ft gain · ${t.permit}`;
   $('trList').innerHTML='<li class="mute small">Loading the forecast for each waypoint…</li>';
   const q=k=>t.wp.map(w=>k==='e'?ftm(w[2]):w[k]).join(',');
@@ -2270,7 +2290,7 @@ const YT={// Curated from YouTube search "<peak> rescue", newest first, on Dec 9
 function planResults(){
   if(cur&&curRoute()&&satShown!==cur.id+':'+curRoute().rid){satShown=cur.id+':'+curRoute().rid;setTimeout(()=>loadSat(cur),0)}
   if(!trCalc||trCalc.t!==curRoute())return;
-  const out=$('planOut');if(!plan.go){out.hidden=true;return}out.hidden=false;
+  const out=$('planOut');if(!plan.go){out.dataset.off='1';out.hidden=true;return}out.dataset.off='';out.hidden=tab!=='trail';
   const R=trCalc.rows,ex=R.filter(r=>r.w[5]),pool=ex.length?ex:R;
   const icy=R.filter(r=>r.v.sd!=null&&r.v.sd>2&&r.v.t<=34),snowy=R.filter(r=>r.v.sd!=null&&r.v.sd>2);
   const maxG=Math.max(...pool.map(r=>r.v.g||0)),minA=Math.min(...R.map(r=>r.v.a)),maxT=Math.max(...R.map(r=>r.v.t));
@@ -2399,7 +2419,7 @@ function goSummary(){const r=curRoute();const who=({casual:'first-timer',mid:'re
 
 // ---------- Section tabs
 let tab=store.get('sc_tab','trail');
-function setTab(t,scroll){tab=t;store.set('sc_tab',t);document.querySelectorAll('[data-tab]').forEach(el=>{if(el.getAttribute('role')==='tab')return;el.hidden=el.dataset.tab!==t});
+function setTab(t,scroll){tab=t;store.set('sc_tab',t);document.querySelectorAll('[data-tab]').forEach(el=>{if(el.getAttribute('role')==='tab')return;el.hidden=el.dataset.tab!==t||el.dataset.off==='1'});
   document.querySelectorAll('.sn-tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
   $('hero').classList.toggle('compact',t!=='trail');if(map3d&&t==='trail')setTimeout(()=>map3d.resize(),30);
   if(scroll){const y=$('hero').getBoundingClientRect().top+scrollY-($('topbar').offsetHeight+$('subnav').offsetHeight);window.scrollTo({top:t==='trail'?0:Math.max(0,y+($('hero').offsetHeight-140)),behavior:'smooth'})}}
@@ -2432,12 +2452,19 @@ function fillRepWp(){const f=$('repForm'),t=(ROUTES[cur.id]||[]).find(r=>r.rid==
   const tb=f.tbwp,pv=tb.value;tb.innerHTML='<option value="">Choose a milestone</option>'+wps.map(n=>`<option>${esc(n)}</option>`).join('');if(pv)tb.value=pv}
 function renderReports(){
   const R=store.get('sc_rep_'+cur.id,[]);fillRepForm();
-  $('reports').innerHTML=R.length?R.slice().reverse().map(r=>{const age=ageD(r.date),g=arr(r.gear),w=arr(r.why);return `<div class="rep">
-    <div class="rephd">${r.routeName?`<span class="chip">${esc(r.routeName)}</span>`:''}${r.wp?`<span class="chip">${ic('pin')} ${esc(r.wp)}</span>`:''}${r.summit==='yes'?`<span class="chip ok">${ic('flag')} Summited</span>`:r.summit==='no'?`<span class="chip tb">${ic('ban')} Turned back${r.tbwp?' at '+esc(r.tbwp):''}</span>`:''}<span class="small mute">${esc(r.date)}${r.at?' · '+new Date(r.at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):''}${age>3?` · ${age} days old, conditions may have changed`:''}</span></div>
-    <div class="repnote">${esc(r.note)}</div>
-    ${w.length||r.whyNote?`<div class="replbl">Why they turned back</div><div>${w.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}${r.whyNote?`<span class="small"> ${esc(r.whyNote)}</span>`:''}</div>`:''}
-    ${g.length||r.gearNote||(r.gear&&!Array.isArray(r.gear))?`<div class="replbl">Gear</div><div>${g.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}${r.gearNote?`<span class="small"> ${esc(r.gearNote)}</span>`:''}</div>`:''}
-    ${(r.media||[]).length?`<div class="mgrid">${r.media.map(m=>mediaThumb(m)).join('')}</div>`:''}<div>${kwChips(extract(repText(r)))}</div></div>`}).join(''):'<p class="mute small">No reports yet for this peak. Been up recently? Post what you found.</p>';
+  $('reports').innerHTML=R.length?R.slice().reverse().sort((x,y)=>String(y.at||y.date).localeCompare(String(x.at||x.date))).map(r=>{const age=ageD(r.date),g=arr(r.gear),w=arr(r.why),no=r.summit==='no',yes=r.summit==='yes';
+    const when=`${new Date(r.date+'T12:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}${r.at?' · '+new Date(r.at).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):''}`;
+    const row=(k,v)=>`<div class="rrow"><dt>${k}</dt><dd>${v}</dd></div>`;
+    return `<article class="rep2 ${no?'no':yes?'yes':''}">
+    <header class="rout"><span class="rbadge">${ic(no?'ban':yes?'flag':'chat')}</span><div><h4>${no?'Did not summit: turned back':yes?'Reached the summit':'Trail report'}</h4><p>${r.routeName?esc(r.routeName)+' · ':''}${when}${age>3?` · <em>${age} days old, conditions may have changed</em>`:''}</p></div></header>
+    <dl class="rdl">
+      ${no?row('Turned back at',`<b>${esc(r.tbwp||'Not given')}</b>`):''}
+      ${no?row('Why',w.length||r.whyNote?`${w.map(x=>`<span class="chip why">${esc(x)}</span>`).join('')}${r.whyNote?`<span class="rtxt">${esc(r.whyNote)}</span>`:''}`:'<span class="mute">Not given</span>'):''}
+      ${row('Gear',g.length||r.gearNote||(r.gear&&!Array.isArray(r.gear))?`${g.map(x=>`<span class="chip gear">${esc(x)}</span>`).join('')}${!Array.isArray(r.gear)&&r.gear?`<span class="chip gear">${esc(r.gear)}</span>`:''}${r.gearNote?`<span class="rtxt">${esc(r.gearNote)}</span>`:''}`:'<span class="mute">Not given</span>')}
+      ${row('In their words',`<q class="rq2">${esc(r.note||'')}</q>${r.wp?`<span class="rfrom">${ic('pin')} Reported from ${esc(r.wp)}</span>`:''}`)}
+    </dl>
+    ${(r.media||[]).length?`<div class="mgrid">${r.media.map(m=>mediaThumb(m)).join('')}</div>`:''}
+    </article>`}).join(''):'<p class="mute small">No reports yet for this peak. Been up recently? Post what you found.</p>';
   const d=new Date();$('repForm').time.value=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;$('repForm').date.value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
 $('repForm').addEventListener('change',e=>{const f=$('repForm');if(e.target.name==='route')fillRepWp();if(e.target.name==='summit'){$('tbBox').hidden=f.summit.value!=='no';if(f.summit.value==='no'&&!f.tbwp.value){const w=(f.querySelector('input[name=wp]:checked')||{}).value;if(w)f.tbwp.value=w}}});
