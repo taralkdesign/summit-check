@@ -646,7 +646,7 @@ main{margin:0 auto}
       <p class="rerr" id="repErr" role="alert" hidden></p>
       <button class="btn">Post report</button>
     </form></div>
-    <div class="panel"><h3 class="h"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg> Recent reports for <span id="repPeak"></span></h3><div id="reports"></div></div>
+    <div class="panel"><h3 class="h"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg> Recent reports for <span id="repPeak"></span></h3><div class="rlist" id="repList"><div class="jlisthd"><span>Newest first</span><span class="jnav"><span id="rPos"></span><button type="button" class="jarr rarr" data-rn="-1" aria-label="Newer report">▲</button><button type="button" class="jarr rarr" data-rn="1" aria-label="Older report">▼</button></span></div><div class="rscroll" id="reports" tabindex="0" aria-label="Recent reports, newest first"></div><button type="button" class="jnext" id="rNext" hidden></button></div></div>
   </div>
 </section>
 
@@ -1266,6 +1266,40 @@ main{gap:28px!important}
 .rq2{display:block;flex-basis:100%;font-size:16px;line-height:1.5;quotes:"\201C" "\201D"}
 .rfrom{display:inline-flex;gap:4px;align-items:center;font-size:13px;color:var(--mute)}.rfrom .ic{width:13px;height:13px}
 @media(max-width:600px){.rrow{grid-template-columns:1fr;gap:4px}}
+</style>
+<style id="p13">
+.mlarge{display:grid;gap:10px;margin-top:12px}
+.mlg{display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--fill)}
+.mlg img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover}
+.mlgv{display:block;width:100%;max-height:420px;border-radius:14px;background:#000}
+.mgone{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute)}
+.rlist{position:relative;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.03))}
+.rlist:not(.many) .jlisthd .jarr{display:none}
+.rscroll{max-height:min(760px,78vh);overflow-y:auto;padding:14px 14px 56px;scrollbar-width:auto;scrollbar-color:light-dark(rgba(0,0,0,.35),rgba(255,255,255,.4)) transparent;overscroll-behavior:contain}
+.rlist:not(.many) .rscroll{padding-bottom:2px}
+.rscroll::-webkit-scrollbar{width:10px}.rscroll::-webkit-scrollbar-thumb{background:light-dark(rgba(0,0,0,.3),rgba(255,255,255,.35));border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+.rscroll:focus-visible{outline:3px solid color-mix(in srgb,var(--spruce) 50%,transparent);outline-offset:-3px}
+.rlist:after{content:"";position:absolute;left:0;right:12px;bottom:0;height:80px;pointer-events:none;background:linear-gradient(transparent,light-dark(#fff,#1c1c1e) 85%);opacity:0;transition:opacity .2s}
+.rlist:has(.rscroll.more):after{opacity:1}
+.rlist:before{content:"";position:absolute;left:0;right:12px;top:43px;height:36px;z-index:1;pointer-events:none;background:linear-gradient(light-dark(#fff,#1c1c1e),transparent);opacity:0;transition:opacity .2s}
+.rlist:has(.rscroll.topfade):before{opacity:1}
+#rNext{--cc:var(--spruce)}
+.rscroll .rep2:last-child{margin-bottom:0}
+/* Climbers say: structured hiker report inside the timeline */
+.jrep{margin-top:6px;padding:12px 14px;border-radius:14px;background:light-dark(#fff,rgba(255,255,255,.05));box-shadow:inset 0 0 0 1px var(--line);border-left:4px solid var(--rock)}
+.jrep.no{border-left-color:#ff9500}.jrep.yes{border-left-color:#34c759}
+.jout{display:flex;gap:8px;align-items:center;margin:0 0 4px;font-size:17px;font-weight:700}.jout .ic{width:18px;height:18px}
+.jrep.no .jout{color:light-dark(#b24d00,#ffb340)}.jrep.yes .jout{color:light-dark(#1b7f3b,#30d158)}
+.jrep .rrow{grid-template-columns:124px minmax(0,1fr);padding:8px 0}.jrep .rrow dt{white-space:nowrap}
+.jrep .rrow dt{font-size:11.5px}.jrep .rrow dd{font-size:15px}.jrep .rq2{font-size:15px}
+.jrep .mlg img{max-height:320px}
+@media(max-width:600px){.jrep .rrow{grid-template-columns:1fr;gap:3px}}
+</style>
+<style id="p14">
+.mt.mlg{width:100%;height:auto;display:block;border-radius:14px;background:var(--fill);place-items:unset}
+.mt.mlg img{width:auto;height:auto;max-width:100%;max-height:560px;object-fit:contain;margin:0 auto;display:block}
+.jrep .mt.mlg img{max-height:440px}
+.mlgv{height:auto;max-height:560px;object-fit:contain}
 </style>
 <script>
 {
@@ -2019,11 +2053,11 @@ function sampleItems(t){const W=t.wp,n=W.length,a=W[Math.min(1,n-1)][0],b=W[Math
    {who:'Priya',at:new Date(now-1*h).toISOString(),wp:d,text:`Not safe to use microspikes past ${c}. Use crampons and carry an ice axe. Brutal wind at ${d}.`}].map(x=>Object.assign(x,{src:'Sample',sample:true}))}
 function journeyItems(){const t=curRoute(),win=12*3600e3,now=Date.now(),wps=t?t.wp.map(w=>w[0]):[];
   if(jSample&&t)return sampleItems(t);
-  const reps=store.get('sc_rep_'+cur.id,[]).map(r=>({who:'Summit Check hiker',at:r.at||r.date+'T12:00',wp:r.wp||null,text:repText(r),src:'Hiker report'}));
+  const reps=store.get('sc_rep_'+cur.id,[]).map(r=>({who:'Summit Check hiker',at:(a=>new Date(a)>Date.now()&&new Date(a)-Date.now()<864e5?new Date().toISOString():a)(r.at||r.date+'T12:00'),wp:r.wp||null,text:repText(r),src:'Hiker report',rep:r}));
   const S=social[cur.id],posts=(S?S.posts:[]).map(x=>({who:x.who||x.acct,at:x.at,url:x.url,text:x.text,src:x.src||'Mastodon',wp:wps.find(n=>wpAliases(n).some(a=>a.length>3&&x.text.toLowerCase().includes(a)))||null}));
-  return [...reps,...posts].filter(x=>now-new Date(x.at)<win&&now-new Date(x.at)>=0&&callOf(signals(x.text))>=0).sort((a,b)=>a.at.localeCompare(b.at))}
+  return [...reps,...posts].filter(x=>now-new Date(x.at)<win&&now-new Date(x.at)>=-6e4&&(x.rep||callOf(signals(x.text))>=0)).sort((a,b)=>a.at.localeCompare(b.at))}
 const agoS=d=>{const m=Math.max(1,Math.round((Date.now()-new Date(d))/6e4));return m<60?m+' min ago':Math.round(m/60)+' h ago'};
-function crowdCall(){const it=journeyItems();if(!it.length)return null;const L=it.map(x=>({x,l:callOf(signals(x.text))}));const last=L[L.length-1],recent=L.filter(o=>Date.now()-new Date(o.x.at)<4*3600e3);const top=(recent.length?recent:[last]).reduce((a,b)=>b.l>=a.l?b:a);
+function crowdCall(){const it=journeyItems();if(!it.length)return null;const L=it.map(x=>({x,l:callOf(signals(x.text))}));const Lc=L.filter(o=>o.l>=0);if(!Lc.length)return null;const last=Lc[Lc.length-1],recent=Lc.filter(o=>Date.now()-new Date(o.x.at)<4*3600e3);const top=(recent.length?recent:[last]).reduce((a,b)=>b.l>=a.l?b:a);
   return {lvl:top.l,item:top.x,ago:agoS(top.x.at),sample:!!top.x.sample,first:L[0],L}}
 function srcLine(){const S=social[cur.id];const live=(S&&S.srcs&&S.srcs.length?S.srcs:['Mastodon','Bluesky']);return live.map(x=>`<b>${x}</b>`).join(', ')+' and Summit Check hiker reports'}
 function elseLinks(){const pk=cur.n.replace(/\s*\(.*\)/,''),q=encodeURIComponent(pk+' conditions');const tag=(TAGS[cur.id]||[pk.replace(/\W/g,'').toLowerCase()])[0];
@@ -2038,9 +2072,9 @@ function renderJourney(){
   const notSpikes=lv>=3&&L.some(o=>signals(o.x.text).some(z=>z.g==='spikes'&&z.st==='no'));
   const shift=lv>first?`Raised from ${esc(LADDER[first][0].toLowerCase())} (${agoS(L[0].x.at)}) to ${esc(LADDER[lv][0].toLowerCase())} (${cc.ago}).`:`Steady since ${agoS(L[0].x.at)}.`;
   const RL=L.slice().reverse(),SHOW=RL;
-  const items=SHOW.map((o,i)=>{const c=LADDER[Math.max(0,o.l)],older=RL[i+1],up=older&&o.l>older.l,sig=signals(o.x.text);
+  const items=SHOW.map((o,i)=>{const c=o.l<0?['Hiker report','chat','var(--rock)']:LADDER[Math.max(0,o.l)],older=RL[i+1],up=older&&o.l>older.l,sig=signals(o.x.text);
     const chips=[...sig.filter(z=>z.g==='spikes').slice(0,1).map(z=>`<span class="jc ${z.st}">${z.st==='no'?'✕':z.st==='warn'?'!':'✓'} Spikes</span>`),...sig.filter(z=>z.g==='crampons'&&z.st==='ok').slice(0,1).map(()=>`<span class="jc ok">✓ Crampons</span>`),...sig.filter(z=>z.g==='axe').slice(0,1).map(()=>`<span class="jc ok">✓ Axe</span>`),...sig.filter(z=>z.g==='turn').slice(0,1).map(()=>`<span class="jc no">Turned back</span>`)].join('');
-    return `<li class="${up?'up':''}" style="--c:${c[2]}"><span class="jtime">${agoS(o.x.at).replace(' ago','')}<small>ago</small></span><span class="jrail"><i></i></span><div class="jbody">${up?'<span class="jraise">↑ Call raised</span>':''}<p class="jcall"><b>${esc(c[0])}</b>${o.x.wp?` · ${esc(o.x.wp)}`:''}</p><q>${esc(o.x.text)}</q><div class="jfoot">${chips}<span class="jwho">${esc(o.x.who)}${o.x.sample?' · <em>sample</em>':' · '+esc(o.x.src)}${o.x.url?` · <a href="${esc(o.x.url)}" target="_blank" rel="noopener">post</a>`:''}</span></div></div></li>`}).join('');
+    return `<li class="${up?'up':''}" style="--c:${c[2]}"><span class="jtime">${agoS(o.x.at).replace(' ago','')}<small>ago</small></span><span class="jrail"><i></i></span><div class="jbody">${up?'<span class="jraise">↑ Call raised</span>':''}<p class="jcall"><b>${esc(c[0])}</b>${o.x.wp?` · ${esc(o.x.wp)}`:''}</p>${o.x.rep?`<div class="jrep ${o.x.rep.summit==='no'?'no':o.x.rep.summit==='yes'?'yes':''}"><p class="jout">${ic(o.x.rep.summit==='no'?'ban':o.x.rep.summit==='yes'?'flag':'chat')} ${repOutcome(o.x.rep)}</p>${repBody(o.x.rep)}</div>`:`<q>${esc(o.x.text)}</q>`}<div class="jfoot">${o.x.rep?'':chips}<span class="jwho">${esc(o.x.who)}${o.x.sample?' · <em>sample</em>':' · '+esc(o.x.src)}${o.x.url?` · <a href="${esc(o.x.url)}" target="_blank" rel="noopener">post</a>`:''}</span></div></div></li>`}).join('');
   el.innerHTML=head+(cc.sample?`<p class="jbanner">${ic('alert')}<span><strong>Sample</strong> · made-up reports, not real conditions on ${esc(pk)}</span></p>`:'')+
    `<div class="ccall"><span class="cc-ic">${ic(LADDER[lv][1])}</span><div><b>${esc(LADDER[lv][0])}${notSpikes?', not microspikes':''}</b><p>${cc.item.wp?`From ${esc(cc.item.wp)} up. `:''}${shift}</p></div></div>`+
    `<div class="jlist"><div class="jlisthd"><span>Reports, newest first</span><span class="jnav"><span id="jPos"></span><button type="button" class="jarr" data-jn="-1" aria-label="Newer report">▲</button><button type="button" class="jarr" data-jn="1" aria-label="Older report">▼</button></span></div><div class="jscroll" tabindex="0" aria-label="Reports, newest first"><ol class="jv">${items}</ol></div><button type="button" class="jnext" id="jNext" hidden></button></div><p class="jnote">${cc.sample?`${L.length} sample reports`:`${L.length} report${L.length>1?'s':''} in the last 12 hours from ${srcLine()}`} · calls read from the words people use · your gear list follows the latest call</p>`;
@@ -2149,17 +2183,17 @@ function R0rid(){const t=curRoute();return t?t.rid:''}
 function syncDuo(){const l=$('verdict'),r=$('journey'),d=document.querySelector('.duo');if(!l||!r||!d)return;const sc=r.querySelector('.jscroll');
   const two=getComputedStyle(d).gridTemplateColumns.trim().split(/\s+/).length>1;
   if(two){l.style.minHeight='';const nat=l.offsetHeight;let chrome=0;if(sc){r.style.height=nat+'px';chrome=r.offsetHeight-sc.offsetHeight}
-    const L2=[...(sc?sc.querySelectorAll('.jv>li'):[])].slice(0,2).reduce((a,x)=>a+x.offsetHeight+14,40);const H=Math.max(nat,chrome+(sc?Math.min(sc.scrollHeight,Math.max(380,L2)):0));r.style.height=H+'px';r.style.maxHeight='';l.style.minHeight=H+'px'}
+    const L2=[...(sc?sc.querySelectorAll('.jv>li'):[])].slice(0,2).reduce((a,x)=>a+x.offsetHeight+14,40);const H=Math.max(nat,chrome+(sc?Math.min(sc.scrollHeight,Math.min(560,Math.max(380,L2))):0));r.style.height=H+'px';r.style.maxHeight='';l.style.minHeight=H+'px'}
   else{l.style.minHeight='';r.style.height='';r.style.maxHeight=''}r.classList.toggle('flow',!two);
   if(!sc)return;const lis=[...sc.querySelectorAll('.jv>li')],top=sc.scrollTop,bot=top+sc.clientHeight,st=sc.getBoundingClientRect().top-sc.scrollTop*0;
   const vis=lis.filter(li=>li.offsetTop-sc.offsetTop<bot-24),below=Math.max(1,lis.filter(li=>li.offsetTop-sc.offsetTop+li.offsetHeight>bot-40).length),atEnd=top+sc.clientHeight>=sc.scrollHeight-4,over=sc.scrollHeight>sc.clientHeight+4;
   sc.classList.toggle('more',over&&!atEnd);
   const first=lis.findIndex(li=>li.offsetTop-sc.offsetTop+li.offsetHeight>top+8)+1;
   $('jPos').textContent=over?`${first}–${vis.length} of ${lis.length}`:`${lis.length} report${lis.length>1?'s':''}`;
-  r.querySelectorAll('.jarr').forEach(a=>{a.hidden=!over;a.disabled=+a.dataset.jn<0?top<=2:atEnd});sc.classList.toggle('topfade',over&&top>2);
+  r.querySelectorAll('.jarr:not(.rarr)').forEach(a=>{a.hidden=!over;a.disabled=+a.dataset.jn<0?top<=2:atEnd});sc.classList.toggle('topfade',over&&top>2);
   const b=$('jNext');b.hidden=!over;if(over)b.innerHTML=atEnd?'↑ Back to newest':`↓ ${below} more report${below>1?'s':''}`;
 }
-document.addEventListener('click',e=>{const a=e.target.closest('.jarr');if(!a)return;const sc=document.querySelector('#journey .jscroll');const lis=[...sc.querySelectorAll('.jv>li')],t=sc.scrollTop,o=x=>x.offsetTop-sc.offsetTop-6;let tgt;if(+a.dataset.jn>0){tgt=lis.find(x=>o(x)>t+4)}else{tgt=[...lis].reverse().find(x=>o(x)<t-4)}sc.scrollTo({top:tgt?Math.max(0,o(tgt)):(+a.dataset.jn>0?sc.scrollHeight:0),behavior:'smooth'})});
+document.addEventListener('click',e=>{const a=e.target.closest('.jarr');if(!a||a.classList.contains('rarr'))return;const sc=document.querySelector('#journey .jscroll');const lis=[...sc.querySelectorAll('.jv>li')],t=sc.scrollTop,o=x=>x.offsetTop-sc.offsetTop-6;let tgt;if(+a.dataset.jn>0){tgt=lis.find(x=>o(x)>t+24)}else{tgt=[...lis].reverse().find(x=>o(x)<t-24)}sc.scrollTo({top:tgt?Math.max(0,o(tgt)):(+a.dataset.jn>0?sc.scrollHeight:0),behavior:'smooth'})});
 document.addEventListener('click',e=>{if(!e.target.closest('#jNext'))return;const sc=document.querySelector('#journey .jscroll');if(!sc)return;
   if(sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4){sc.scrollTo({top:0,behavior:'smooth'});return}
   const li=[...sc.querySelectorAll('.jv>li')].find(x=>x.offsetTop-sc.offsetTop+x.offsetHeight>sc.scrollTop+sc.clientHeight-4);sc.scrollTo({top:li?li.offsetTop-sc.offsetTop-4:sc.scrollHeight,behavior:'smooth'})});
@@ -2262,7 +2296,7 @@ function feedFor(name){
   const head=`${cT} today · ${cY} yesterday${older.length?` · ${older.length} older`:''}`;
   const sum=recent.length?`<strong>${recent.length} post${recent.length>1?'s':''} in the last 48 hours</strong> ${recent.length>1?'mention':'mentions'} ${esc(name)}. ${T.length?'They talk about: '+T.map(k=>`<span class="kw">${ic(k.i,`color:${k.l===1?'#b38f00':LV[k.l][1]}`)}${esc(k.n)}${k.c>1?' ×'+k.c:''}</span>`).join(''):'No condition keywords found.'}`
     :all.length?`<strong>Nothing in the last 48 hours.</strong> The newest mention was ${ago(all[0].at)}, so it may not reflect current conditions.`:`<strong>No posts mention ${esc(name)} yet.</strong>`;
-  const card=x=>{const old=Date.now()-new Date(x.at)>=2*864e5;return `<div class="post"><div class="who"><span class="src${x.hr?' hr':''}">${esc(x.src)}</span><b>${esc(x.who)}</b>${x.acct?`<span>@${esc(x.acct)}</span>`:''}<span class="${old?'old':''}">${x.hr?esc(x.at.slice(0,10)):ago(x.at)}${old?' (older)':''}</span></div><p>${esc(x.text.length>240?x.text.slice(0,237)+'…':x.text)}</p>${(x.media||[]).length?`<div class="mgrid">${x.media.map(m=>mediaThumb(m)).join('')}</div>`:''}${extract(x.text).length?`<div>${kwChips(extract(x.text))}</div>`:''}${x.url?`<a class="small" href="${esc(x.url)}" target="_blank" rel="noopener">View original post</a>`:''}</div>`};
+  const card=x=>{const old=Date.now()-new Date(x.at)>=2*864e5;return `<div class="post"><div class="who"><span class="src${x.hr?' hr':''}">${esc(x.src)}</span><b>${esc(x.who)}</b>${x.acct?`<span>@${esc(x.acct)}</span>`:''}<span class="${old?'old':''}">${x.hr?esc(x.at.slice(0,10)):ago(x.at)}${old?' (older)':''}</span></div><p>${esc(x.text.length>240?x.text.slice(0,237)+'…':x.text)}</p>${(x.media||[]).length?`<div class="mlarge">${x.media.map(mediaLarge).join('')}</div>`:''}${extract(x.text).length?`<div>${kwChips(extract(x.text))}</div>`:''}${x.url?`<a class="small" href="${esc(x.url)}" target="_blank" rel="noopener">View original post</a>`:''}</div>`};
   const shown=[...recent.slice(0,5),...older.slice(0,Math.max(0,3-recent.length))];
   return `<details class="feed" data-wp="${esc(name)}"${openFeeds.has(name)?' open':''}><summary><span class="cnt">${recent.length}</span><span class="small">${sum}<br><span class="mute">${head} · Mastodon, Bluesky + hiker reports</span></span><span class="tap">${all.length?'Tap for posts':'Tap'}</span></summary>
    <div class="posts">${shown.length?shown.map(card).join(''):'<p class="small mute">Be the first: post a hiker report for this milestone below.</p>'}
@@ -2440,6 +2474,15 @@ let pendMedia=[];const sessVid={};
 $('repMedia').addEventListener('change',async e=>{for(const f of [...e.target.files].slice(0,6)){if(f.type.startsWith('image/')){pendMedia.push({t:'img',src:await shrink(f)})}else if(f.type.startsWith('video/')){const id='v'+Date.now()+Math.random().toString(36).slice(2,6);sessVid[id]=URL.createObjectURL(f);pendMedia.push({t:'vid',id})}}e.target.value='';renderPend()});
 function shrink(f){return new Promise(res=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const m=1024,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.78))};img.onerror=()=>res(null);img.src=u})}
 const mediaThumb=(m,i,rm)=>m.t==='img'?(m.src?`<button type="button" class="mt" data-src="${esc(m.src)}" data-t="img"><img src="${esc(m.src)}" alt="Report photo">${rm?`<span class="rm" data-rm="${i}">×</span>`:''}</button>`:''):(sessVid[m.id]?`<button type="button" class="mt vid" data-src="${esc(sessVid[m.id])}" data-t="vid"><video src="${esc(sessVid[m.id])}" muted preload="metadata"></video><span class="pl">${ic('video')}</span>${rm?`<span class="rm" data-rm="${i}">×</span>`:''}</button>`:`<span class="mt gone">${ic('video')}<small>Video not saved</small></span>`);
+const mediaLarge=m=>m.t==='img'?(m.src?`<button type="button" class="mt mlg" data-src="${esc(m.src)}" data-t="img" aria-label="Open photo full size"><img src="${esc(m.src)}" alt="Trail photo from the hiker" loading="lazy"></button>`:''):(sessVid[m.id]?`<video class="mlgv" src="${esc(sessVid[m.id])}" controls playsinline preload="metadata"></video>`:`<span class="mgone">${ic('video')} Video not saved in this prototype</span>`);
+function repBody(r){const g=arr(r.gear),w=arr(r.why),no=r.summit==='no',yes=r.summit==='yes';const row=(k,v)=>`<div class="rrow"><dt>${k}</dt><dd>${v}</dd></div>`;
+  return `<dl class="rdl">
+      ${no?row('Turned back at',`<b>${esc(r.tbwp||'Not given')}</b>`):''}
+      ${no?row('Why',w.length||r.whyNote?`${w.map(x=>`<span class="chip why">${esc(x)}</span>`).join('')}${r.whyNote?`<span class="rtxt">${esc(r.whyNote)}</span>`:''}`:'<span class="mute">Not given</span>'):''}
+      ${row('Gear',g.length||r.gearNote||(r.gear&&!Array.isArray(r.gear))?`${g.map(x=>`<span class="chip gear">${esc(x)}</span>`).join('')}${!Array.isArray(r.gear)&&r.gear?`<span class="chip gear">${esc(r.gear)}</span>`:''}${r.gearNote?`<span class="rtxt">${esc(r.gearNote)}</span>`:''}`:'<span class="mute">Not given</span>')}
+      ${row('In their words',`<q class="rq2">${esc(r.note||'')}</q>${r.wp?`<span class="rfrom">${ic('pin')} Reported from ${esc(r.wp)}</span>`:''}`)}
+    </dl>${(r.media||[]).length?`<div class="mlarge">${r.media.map(mediaLarge).join('')}</div>`:''}`}
+const repOutcome=r=>r.summit==='no'?'Did not summit: turned back':r.summit==='yes'?'Reached the summit':'Trail report';
 function renderPend(){$('mprev').innerHTML=pendMedia.map((m,i)=>mediaThumb(m,i,true)).join('')}
 $('mprev').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){e.stopPropagation();pendMedia.splice(+r.dataset.rm,1);renderPend()}});
 document.addEventListener('click',e=>{const t=e.target.closest('.mt[data-src]');if(!t||e.target.closest('[data-rm]'))return;$('lbBody').innerHTML=t.dataset.t==='img'?`<img src="${t.dataset.src}" alt="Report photo">`:`<video src="${t.dataset.src}" controls autoplay playsinline></video>`;$('lightbox').classList.add('open')});
@@ -2457,20 +2500,26 @@ function renderReports(){
     const row=(k,v)=>`<div class="rrow"><dt>${k}</dt><dd>${v}</dd></div>`;
     return `<article class="rep2 ${no?'no':yes?'yes':''}">
     <header class="rout"><span class="rbadge">${ic(no?'ban':yes?'flag':'chat')}</span><div><h4>${no?'Did not summit: turned back':yes?'Reached the summit':'Trail report'}</h4><p>${r.routeName?esc(r.routeName)+' · ':''}${when}${age>3?` · <em>${age} days old, conditions may have changed</em>`:''}</p></div></header>
-    <dl class="rdl">
-      ${no?row('Turned back at',`<b>${esc(r.tbwp||'Not given')}</b>`):''}
-      ${no?row('Why',w.length||r.whyNote?`${w.map(x=>`<span class="chip why">${esc(x)}</span>`).join('')}${r.whyNote?`<span class="rtxt">${esc(r.whyNote)}</span>`:''}`:'<span class="mute">Not given</span>'):''}
-      ${row('Gear',g.length||r.gearNote||(r.gear&&!Array.isArray(r.gear))?`${g.map(x=>`<span class="chip gear">${esc(x)}</span>`).join('')}${!Array.isArray(r.gear)&&r.gear?`<span class="chip gear">${esc(r.gear)}</span>`:''}${r.gearNote?`<span class="rtxt">${esc(r.gearNote)}</span>`:''}`:'<span class="mute">Not given</span>')}
-      ${row('In their words',`<q class="rq2">${esc(r.note||'')}</q>${r.wp?`<span class="rfrom">${ic('pin')} Reported from ${esc(r.wp)}</span>`:''}`)}
-    </dl>
-    ${(r.media||[]).length?`<div class="mgrid">${r.media.map(m=>mediaThumb(m)).join('')}</div>`:''}
+    ${repBody(r)}
     </article>`}).join(''):'<p class="mute small">No reports yet for this peak. Been up recently? Post what you found.</p>';
+  setTimeout(syncRep,0);
   const d=new Date();$('repForm').time.value=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;$('repForm').date.value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
+function syncRep(){const sc=$('reports'),L=$('repList');if(!sc||!L)return;const cards=[...sc.querySelectorAll('.rep2')],over=sc.scrollHeight>sc.clientHeight+4,top=sc.scrollTop,bot=top+sc.clientHeight,atEnd=top+sc.clientHeight>=sc.scrollHeight-4;
+  L.classList.toggle('many',over);sc.classList.toggle('more',over&&!atEnd);sc.classList.toggle('topfade',over&&top>2);
+  const first=cards.findIndex(c=>c.offsetTop-sc.offsetTop+c.offsetHeight>top+8)+1,last=cards.filter(c=>c.offsetTop-sc.offsetTop<bot-24).length,below=cards.filter(c=>c.offsetTop-sc.offsetTop+c.offsetHeight>bot-40).length;
+  $('rPos').textContent=cards.length?(over?`${first}–${last} of ${cards.length}`:`${cards.length} report${cards.length>1?'s':''}`):'';
+  L.querySelectorAll('.rarr').forEach(a=>{a.hidden=!over;a.disabled=+a.dataset.rn<0?top<=2:atEnd});
+  const b=$('rNext');b.hidden=!over;if(over)b.textContent=atEnd?'↑ Back to newest':`↓ ${Math.max(1,below)} more report${below>1?'s':''}`}
+$('reports').addEventListener('scroll',syncRep);window.addEventListener('resize',syncRep);
+document.addEventListener('click',e=>{const sc=$('reports');const a=e.target.closest('.rarr'),n=e.target.closest('#rNext');if(!a&&!n)return;const cards=[...sc.querySelectorAll('.rep2')],t=sc.scrollTop,o=c=>c.offsetTop-sc.offsetTop-6;
+  if(n&&sc.scrollTop+sc.clientHeight>=sc.scrollHeight-4){sc.scrollTo({top:0,behavior:'smooth'});return}
+  const dir=a?+a.dataset.rn:1,tg=dir>0?cards.find(c=>o(c)>t+24):[...cards].reverse().find(c=>o(c)<t-24);sc.scrollTo({top:tg?Math.max(0,o(tg)):(dir>0?sc.scrollHeight:0),behavior:'smooth'})});
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG'&&e.target.closest('#reports'))syncRep();if(e.target.tagName==='IMG'&&e.target.closest('#journey'))syncDuo()},true);
 $('repForm').addEventListener('change',e=>{const f=$('repForm');if(e.target.name==='route')fillRepWp();if(e.target.name==='summit'){$('tbBox').hidden=f.summit.value!=='no';if(f.summit.value==='no'&&!f.tbwp.value){const w=(f.querySelector('input[name=wp]:checked')||{}).value;if(w)f.tbwp.value=w}}});
 $('repForm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,err=$('repErr'),wp=(f.querySelector('input[name=wp]:checked')||{}).value||'';
   const L=ROUTES[cur.id]||[],rt=L.find(r=>r.rid===f.route.value);
-  const miss=[];if(rt&&!wp)miss.push('pick the milestone you are reporting from');if(!f.note.value.trim())miss.push('describe the trail in a sentence or two');if(f.summit.value==='no'&&!f.tbwp.value)miss.push('say where you turned back');
+  const miss=[];if(rt&&!wp)miss.push('pick the milestone you are reporting from');if(!f.note.value.trim())miss.push('describe the trail in a sentence or two');if(f.summit.value==='no'&&!f.tbwp.value)miss.push('say where you turned back');if(f.date.value&&new Date(f.date.value+'T'+(f.time.value||'00:00'))-Date.now()>5*6e4)miss.push('use a time that has already happened');
   if(miss.length){err.hidden=false;err.textContent='Almost there: please '+miss.join(', and ')+'.';err.scrollIntoView({block:'center',behavior:'smooth'});return}err.hidden=true;
   const vals=n=>[...f.querySelectorAll(`input[name=${n}]:checked`)].map(x=>x.value);
   const R=store.get('sc_rep_'+cur.id,[]);R.push({date:f.date.value,at:f.time.value?new Date(f.date.value+'T'+f.time.value).toISOString():undefined,route:rt?rt.rid:'',routeName:rt?rt.route:'',wp,note:f.note.value.trim(),summit:f.summit.value,tbwp:f.summit.value==='no'?f.tbwp.value:'',why:f.summit.value==='no'?vals('why'):[],whyNote:f.summit.value==='no'?f.whyNote.value.trim():'',gear:vals('gear'),gearNote:f.gearNote.value.trim(),media:pendMedia});
