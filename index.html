@@ -358,7 +358,6 @@ main{margin:0 auto}
     </article>
     <article class="say csay journey" id="journey" aria-live="polite"></article>
   </div>
-  <section class="snowsec" id="snowSec" hidden aria-label="Snow on the trail"><div id="snowQ"></div><div id="snowTips"></div></section>
   <p class="saynote"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>This is a read, not a go/no-go. The forecast and reports can’t see ice in a chute, a washed-out trail or rockfall. Turn around when your gut says so.</span></p>
 </section>
 
@@ -462,7 +461,7 @@ main{margin:0 auto}
   .soc{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;margin-top:8px;align-items:center;color:var(--mute)}
   @media(max-width:600px){.wpcam{grid-template-columns:1fr}}
   </style>
-  <div class="sum" id="trSum"></div>
+  <h3 class="tsub" id="mapH"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> Route on the map</h3>
   <div class="map3d" id="map3dWrap">
     <div id="map3d" role="region" aria-label="3D terrain map of the route"><div class="mapwait" id="mapWait"><svg class="ic" aria-hidden="true"><use href="#i-mtn"/></svg><span>Loading 3D terrain…</span></div></div>
     <div class="mapui"><button type="button" id="mapReset"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg> Fit route</button><button type="button" id="mapSpin" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg> Orbit</button><button type="button" id="mapTilt"><svg class="ic" aria-hidden="true"><use href="#i-mtn"/></svg> 2D</button></div>
@@ -472,7 +471,12 @@ main{margin:0 auto}
       <span class="note" style="flex:1;min-width:220px">Drag to pan, right-drag or two-finger drag to tilt and turn. The blue line joins the route's waypoints. It is not an exact GPS track.</span>
     </div>
   </div>
-  <div class="tfig"><svg id="trFig" role="img" aria-label="Trail elevation profile with waypoints coloured by conditions at arrival time"></svg></div>
+  <div class="sum" id="trSum"></div>
+  <div class="tbrief" id="trBrief" aria-live="polite"></div>
+  <section class="snowsec snow2" id="snowSec" hidden aria-label="Snow on the trail"><div id="snowQ"></div><div id="snowTips"></div></section>
+  <div class="wayup" id="wayUp" aria-live="polite"></div>
+  <div class="tfig" hidden><svg id="trFig" role="img" aria-label="Trail elevation profile with waypoints coloured by conditions at arrival time"></svg></div>
+  <h3 class="tsub" id="listH"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> Each milestone in detail</h3>
   <ol class="wps" id="trList"><li class="mute small">Loading the forecast for each waypoint…</li></ol>
   <p class="note">Arrival times use the pace for your hiker level (casual 2.1 mph + 1,300 ft/hr, mid-level 2.8 mph + 2,000 ft/hr, veteran 3.2 mph + 2,500 ft/hr) plus 10% for breaks, and they slow down above 11,000 ft for altitude. Forecasts are model values for each waypoint's elevation at the hour you arrive. Waypoint positions and mileages are approximate, so carry a real map.</p>
 </section>
@@ -490,7 +494,7 @@ main{margin:0 auto}
 </style>
 <section data-tab="trail" class="card avoid" aria-labelledby="avH">
   <h2 class="h" id="avH"><svg class="ic" aria-hidden="true"><use href="#i-ban"/></svg> Avoid on <span id="avName">this mountain</span></h2>
-  <p class="note" style="margin:4px 0 0">Specific spots where people get hurt on this peak. Cards outlined in red apply in the current season. Ask the ranger station what's changed before you go.</p>
+  <p class="note" style="margin:4px 0 0">Specific spots where people get hurt on this peak. Cards tagged “Now” apply in the current season. Ask the ranger station what's changed before you go.</p>
   <div class="avgrid" id="avoid"></div>
 </section>
 
@@ -1301,6 +1305,240 @@ main{gap:28px!important}
 .jrep .mt.mlg img{max-height:440px}
 .mlgv{height:auto;max-height:560px;object-fit:contain}
 </style>
+<style id="p15">
+:root{--wu0:light-dark(#eaf6ee,#1d2a22);--wu1:light-dark(#fff6dc,#2c2716);--wu2:light-dark(#ffeede,#2d2219);--wu3:light-dark(#ffe9e7,#2e1d1c)}
+.wayup{margin:18px 0 6px}
+.wuhd h3{display:flex;gap:8px;align-items:center;margin:0;font-size:22px}.wuhd h3 .ic{width:22px;height:22px;color:var(--spruce)}
+.wuhd p{margin:4px 0 12px;font-size:15px;color:var(--mute)}
+.wurow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;position:relative}
+.wu{position:relative;display:flex;flex-direction:column;border-radius:20px;background:var(--wuBg);overflow:visible;box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.05),rgba(255,255,255,.06))}
+.wu+.wu:before{content:"";position:absolute;left:-14px;top:92px;width:14px;height:2px;background:var(--line)}
+.wu header{padding:16px 18px 0;display:grid;gap:2px}
+.wulbl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--wuInk)}
+.wu header b{font-size:19px;line-height:1.2;color:var(--ink)}.wu header small{font-size:14px;color:var(--mute)}.wu header strong{color:var(--ink)}
+.wuart{position:relative;height:150px;margin-top:6px;display:flex;align-items:flex-end;justify-content:center}
+.wugear{width:118px;height:84px;color:light-dark(#1d1d1f,#f5f5f7);position:relative;z-index:1;margin-bottom:var(--lift,34px)}
+.wuground{position:absolute;left:0;right:0;bottom:0;height:34px;background:light-dark(#d9cfc4,#4a3f35);display:flex;flex-direction:column;justify-content:flex-start}
+.wuground i{display:block;position:absolute;left:0;right:0;bottom:34px}
+.wuground i.ice{background:repeating-linear-gradient(160deg,light-dark(#cfe6f7,#5b7a91) 0 10px,light-dark(#e9f4fc,#7895ab) 10px 20px);border-top:2px solid light-dark(#8fbfe0,#9cc7e6)}
+.wuground i.wet{background:light-dark(#f2f6f9,#8a98a3);border-top:2px solid light-dark(#c9d6df,#aab8c2)}
+.wudepth{position:absolute;left:14px;bottom:40px;z-index:2;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:light-dark(#fff,#1c1c1e);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.wuwind{position:absolute;right:12px;top:4px;display:flex;gap:4px;align-items:center;font-size:13px;font-weight:700;color:var(--wuInk)}.wuwind .ic{width:16px;height:16px}
+.wubody{padding:14px 18px 16px;display:grid;gap:4px;align-content:start;flex:1}
+.wuwho{font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.wubody h4{margin:0;font-size:20px;line-height:1.2;color:var(--wuInk)}
+.wugeartxt{margin:2px 0 0;display:flex;gap:6px;align-items:center;font-size:15px;font-weight:600;color:var(--ink)}.wugeartxt .ic{width:16px;height:16px}
+.wuwx{margin:0;font-size:14px;color:var(--mute)}
+.wufit{margin:8px 0 0;display:flex;gap:6px;align-items:center;font-size:14px;font-weight:700}.wufit .ic{width:15px;height:15px}
+.wufit.ok{color:light-dark(#1b7f3b,#30d158)}.wufit.no{color:light-dark(#c4161c,#ff6961)}
+.wusrc{margin:6px 0 0;font-size:12px;color:var(--mute);display:flex;gap:4px;flex-wrap:wrap;align-items:center}.wusrc span{padding:1px 7px;border-radius:999px;background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.08))}
+.wu.t0{--wuInk:light-dark(#1b7f3b,#30d158)}.wu.t1{--wuInk:light-dark(#8a6a00,#ffd60a)}.wu.t2{--wuInk:light-dark(#b24d00,#ffb340)}.wu.t3{--wuInk:light-dark(#c4161c,#ff6961)}
+.wu.over{box-shadow:inset 0 0 0 2px light-dark(rgba(196,22,28,.35),rgba(255,105,97,.4))}
+@media(max-width:860px){.wurow{grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}.wu{scroll-snap-align:start}}
+</style>
+<style id="p16">
+.wustrip{overflow-x:auto;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);scrollbar-width:auto;scrollbar-color:light-dark(rgba(0,0,0,.3),rgba(255,255,255,.35)) transparent}
+.wustrip svg{display:block;min-width:100%;height:auto}
+.wustrip::-webkit-scrollbar{height:10px}.wustrip::-webkit-scrollbar-thumb{background:light-dark(rgba(0,0,0,.25),rgba(255,255,255,.3));border-radius:8px}
+.wpm{cursor:default;outline:none}.wpm:focus-visible circle{stroke-width:5}
+.wukey{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin-top:10px;font-size:13.5px;color:var(--ink)}
+.wukey>span{display:inline-flex;gap:4px;align-items:center}
+.wukeysrc{flex-basis:100%;color:var(--mute)!important;font-size:13px}
+</style>
+<style id="p17">
+.wukeydot,.wukeysnow{display:inline-flex!important;gap:5px;align-items:center;color:var(--ink)}
+.wukeydot i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.wukeysnow b{display:inline-block;width:26px;height:10px;border-radius:3px;margin-left:8px}.wukeysnow b:first-child{margin-left:0}
+.wukeysnow b.m{background:repeating-linear-gradient(-25deg,light-dark(#cfe6f7,#5b7a91) 0 4px,light-dark(#e9f4fc,#7895ab) 4px 9px);border:1px solid light-dark(#8fbfe0,#9cc7e6)}
+.wukeysnow b.u{background:radial-gradient(light-dark(#9cc3df,#a9c6dc) 1px,transparent 1.4px) 0 0/6px 6px,light-dark(#f4f9fd,#6d8496);border:1px dashed light-dark(#8fbfe0,#9cc7e6)}
+.tfig[hidden]{display:none!important}
+</style>
+<style id="p18">
+.wuhd h3{display:flex;gap:8px;align-items:center;margin:0;font-size:22px}
+.wuroute{margin:4px 0 0!important;font-size:17px!important;color:var(--ink)!important}.wuroute b{font-weight:700}
+.wuchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.wuchips span{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:999px;background:var(--fill);font-size:14px;font-weight:600;color:var(--ink)}.wuchips .ic{width:15px;height:15px}
+.wutb{display:flex;gap:12px;align-items:flex-start;margin:14px 0 0;padding:14px 16px;border-radius:16px;background:light-dark(#ffe9e7,#3a1f1d);box-shadow:inset 0 0 0 1.5px light-dark(rgba(196,22,28,.35),rgba(255,105,97,.4))}
+.wutb>.ic{width:26px;height:26px;flex:none;color:light-dark(#c4161c,#ff6961)}
+.wutb b{font-size:18px;color:light-dark(#c4161c,#ff6961)}.wutb span{font-size:14px;color:var(--mute)}.wutb p{margin:3px 0 0;font-size:15px;color:var(--ink)}
+.wutb.ok{background:light-dark(#e6f6ea,#1d3324);box-shadow:inset 0 0 0 1.5px light-dark(rgba(27,127,59,.3),rgba(48,209,88,.35))}.wutb.ok>.ic,.wutb.ok b{color:light-dark(#1b7f3b,#30d158)}
+.wulegend{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px 20px;margin:14px 0 10px;padding:14px 16px;border-radius:16px;background:var(--fill)}
+.wulegend h5{margin:0 0 8px;font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.wulegend>div{display:flex;flex-wrap:wrap;gap:6px 8px;align-content:flex-start}.wulegend h5{flex-basis:100%}
+.lg{display:inline-flex;gap:6px;align-items:center;padding:4px 10px 4px 7px;border-radius:999px;background:var(--gb);color:var(--gc);box-shadow:inset 0 0 0 1.2px var(--gc);font-size:14px;font-weight:700}
+.gico{width:22px;height:21px;flex:none}
+.ld,.ls{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:600;color:var(--ink);margin-right:6px}.ld i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px var(--card)}
+.ls b{display:inline-block;width:30px;height:12px;border-radius:3px}
+.ls b.m{background:repeating-linear-gradient(-25deg,light-dark(#cfe6f7,#5b7a91) 0 4px,light-dark(#e9f4fc,#7895ab) 4px 9px);border:1px solid light-dark(#7fb3d9,#9cc7e6)}
+.ls b.u{background:radial-gradient(light-dark(#9cc3df,#a9c6dc) 1px,transparent 1.4px) 0 0/6px 6px,light-dark(#f4f9fd,#6d8496);border:1px dashed light-dark(#7fb3d9,#9cc7e6)}
+.ls b.no{background:repeating-linear-gradient(45deg,light-dark(rgba(255,59,48,.08),rgba(255,69,58,.12)) 0 5px,light-dark(rgba(255,59,48,.25),rgba(255,69,58,.3)) 5px 7px);border:1px solid light-dark(rgba(196,22,28,.4),rgba(255,105,97,.5))}
+.wusum{margin:0 0 10px;font-size:15.5px;color:var(--ink)}
+.wustrip{border-radius:18px;box-shadow:inset 0 0 0 1px var(--line)}
+.wpm.past{opacity:.55}.wpm.past:hover,.wpm.past:focus{opacity:1}
+.wunote{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.wukey{display:none!important}
+@media(max-width:900px){.wulegend{grid-template-columns:1fr}}
+</style>
+<style id="p19">
+.wukit{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}
+.wukit>span{font-size:15px;font-weight:700;color:var(--ink);margin-right:4px}
+.wukit button,.snowbtns button[data-kit]{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.wukit button[aria-pressed=true],.snowbtns button[data-kit][aria-pressed=true]{background:light-dark(rgba(0,113,227,.12),rgba(10,132,255,.22));border-color:var(--spruce);color:var(--spruce)}
+.wuassume{display:flex;gap:6px;align-items:center;margin:10px 0 0;font-size:14px;color:light-dark(#8a5a00,#ffcc66)}.wuassume .ic{width:15px;height:15px}
+.wutb.maybe{background:light-dark(#fff3e0,#3a2a16);box-shadow:inset 0 0 0 1.5px light-dark(rgba(255,149,0,.45),rgba(255,159,10,.45))}.wutb.maybe>.ic,.wutb.maybe b{color:light-dark(#b24d00,#ffb340)}
+.wutb em{font-style:normal;font-weight:700}
+.wuwhy{margin-top:12px;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line);background:var(--card);overflow:hidden}
+.wuwhy summary{cursor:pointer;padding:12px 16px;font-size:16px;font-weight:700;color:var(--ink);list-style:none}.wuwhy summary span{font-weight:500;color:var(--mute)}
+.wuwhy summary::-webkit-details-marker{display:none}.wuwhy summary:before{content:"\25B8  ";color:var(--mute)}.wuwhy[open] summary:before{content:"\25BE  "}
+.wuwhy table{width:100%;border-collapse:collapse;font-size:14px}
+.wuwhy th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding:8px 10px;border-top:1px solid var(--line)}
+.wuwhy td{padding:10px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink)}
+.wuwhy td:first-child i{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-style:normal;font-weight:800;font-size:12px}
+.wuwhy td b{display:block}.wuwhy td small{color:var(--mute)}
+.wuwhy tr.past td{opacity:.55}
+.cf{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:12.5px}
+.cf.high{background:light-dark(#dff3e5,#1f3a28);color:light-dark(#1b7f3b,#30d158)}.cf.medium{background:light-dark(#fff1c2,#3a3216);color:light-dark(#7a5d00,#ffd60a)}.cf.low{background:light-dark(#ffe0c7,#3d2a18);color:light-dark(#b24d00,#ffb340)}
+.wuwhy .lg{white-space:nowrap}
+.wucfnote{margin:0;padding:10px 16px 14px;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+@media(max-width:700px){.wuwhy table,.wuwhy tbody,.wuwhy tr,.wuwhy td{display:block}.wuwhy thead{display:none}.wuwhy tr{border-top:1px solid var(--line);padding:8px 6px}.wuwhy td{border:0;padding:3px 8px}}
+</style>
+<style id="p20">
+/* calmer trail plan: one message box, neutral tiles */
+#trFit{display:none!important}
+#trSum>div.warn[style*="grid-column"]{display:none!important}
+#trSum>div{box-shadow:none!important;border:1px solid var(--line)!important;background:var(--card)!important}
+#trSum>div.warn{border-color:var(--line)!important}
+#trSum>div.warn b{color:light-dark(#b24d00,#ffb340)}
+#trSum>div.warn span{color:var(--mute)}
+.tbrief{margin-top:14px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.tbrief:empty{display:none}
+.bh{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border-left:5px solid var(--l0)}
+.bh>.ic{width:24px;height:24px;flex:none;margin-top:1px}
+.bh b{font-size:19px;letter-spacing:-.01em}.bh span{font-size:14px;color:var(--mute);margin-left:4px}.bh p{margin:4px 0 0;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.bh.stop{border-left-color:var(--l3)}.bh.stop>.ic,.bh.stop b{color:light-dark(#c4161c,#ff6961)}
+.bh.maybe{border-left-color:#ff9500}.bh.maybe>.ic,.bh.maybe b{color:light-dark(#b24d00,#ffb340)}
+.bh.ok{border-left-color:var(--l0)}.bh.ok>.ic,.bh.ok b{color:light-dark(#1b7f3b,#30d158)}
+.bsub{display:grid;border-top:1px solid var(--line)}.bsub:empty{display:none}
+.bsub>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:11px 18px 11px 23px;align-items:baseline}
+.bsub>div+div{border-top:1px solid var(--line)}
+.bsub>div>span{display:flex;gap:6px;align-items:center;font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}.bsub>div>span .ic{width:14px;height:14px}
+.bsub p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.bgrade>div small{display:block;margin-top:3px;font-size:13.5px;color:var(--mute)}
+.gbadge{display:inline-block;font-size:12px!important;font-weight:700;text-transform:none!important;letter-spacing:0!important;padding:2px 9px;border-radius:999px;background:var(--fill);color:var(--ink)!important;margin-right:4px}
+.bgrade>div{font-size:14.5px;line-height:1.45;color:var(--ink)}
+.bgrade>div :is(.tag,.badge,.grade,[class*=pill]){display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--fill);margin-right:6px;color:var(--ink)}
+.bgrade>div p,.bgrade>div div{display:inline;margin:0}
+/* snow: a quiet sub-section of the plan */
+.snowsec.snow2{margin:18px 0 0!important;padding:18px 0 0!important;background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.snow2 .snowhd h3{font-size:20px!important}.snow2 .snowhd>.ic{width:22px!important;height:22px!important;color:var(--spruce)}
+.snow2 .q{margin:12px 0 0 36px!important;font-size:15px!important}
+.snow2 .snowok{flex-basis:100%;font-size:14.5px}.snow2 .snowok:empty{display:none}.snow2 .snowok.good{color:light-dark(#1b7f3b,#30d158)}.snow2 .snowok.short{color:light-dark(#b24d00,#ffb340)}
+.tipsd{margin:14px 0 0 36px}.tipsd summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--ink);list-style:none}.tipsd summary::-webkit-details-marker{display:none}.tipsd summary:before{content:"\25B8  ";color:var(--mute)}.tipsd[open] summary:before{content:"\25BE  "}
+.snow2 .tips3{margin:10px 0 0!important}.snow2 .tips3 .tip3{background:var(--fill)!important;box-shadow:none!important}
+/* chart header and legend: quieter */
+.wayup{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.wuhd h3{font-size:20px!important}
+.wulegend{background:none!important;box-shadow:inset 0 0 0 1px var(--line);padding:12px 14px!important}
+@media(max-width:700px){.bsub>div{grid-template-columns:1fr;gap:4px}.snow2 .q,.tipsd{margin-left:0!important}}
+</style>
+<style id="p21">
+/* ===== Callout hierarchy =====
+   1 Answer   : .overall          strongest (outline + tint + large headline), one per page
+   2 Evidence : .msay .sug, .csay white cards, status shown by headline colour and a light tint
+   3 Action   : .bh (trail plan)  left stripe + coloured headline
+   4 Notes    : .saynote, .av     muted or neutral, small colour accents only            */
+/* 1. Answer */
+.overall{padding:24px 28px!important;border-radius:22px!important;background:color-mix(in srgb,var(--ov) 15%,var(--card))!important;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ov) 60%,transparent),0 12px 32px color-mix(in srgb,var(--ov) 16%,transparent)!important}
+.ovk{font-size:13.5px!important;color:var(--ink)!important;opacity:.75}
+.ovmain b{font-size:clamp(32px,3.6vw,44px)!important;line-height:1.05!important}
+.ovmain p{font-size:17px!important}
+.sig{background:var(--card)!important}
+/* 2. Evidence: mountain says */
+.msay .sug{background:color-mix(in srgb,var(--lvl) 13%,var(--card))!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lvl) 45%,transparent)!important;border-radius:16px!important}
+.msay .sug .ico .ic{background:var(--lvl);color:var(--lvlink);border-radius:50%;padding:10px!important;width:22px!important;height:22px!important}
+.msay .sug .tx b{color:color-mix(in srgb,var(--lvl) 70%,light-dark(#000,#fff))!important;font-size:clamp(28px,2.8vw,36px)!important;text-transform:none}
+.msay .sug .tx p{color:var(--ink)!important;font-size:16px!important}
+.msay .sug .tx .sm{color:var(--ink)!important}
+.vturn{background:var(--card)!important;box-shadow:inset 0 0 0 1px var(--line)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--ink)}
+.vturn span{color:var(--mute)!important;font-size:13px!important}
+.vturn strong{font-size:clamp(28px,2.8vw,34px)!important;color:var(--ink)}
+/* 2. Evidence: climbers say */
+.csay{border:0!important;background:var(--card)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
+/* 3. Action */
+.bh.calm{border-left-color:var(--mute)}.bh.calm>.ic{color:var(--mute)}.bh.calm b{color:var(--ink)}
+/* 4. Notes */
+.saynote{background:none!important;box-shadow:none!important;padding:12px 2px 0!important;margin:4px 0 0!important;max-width:none!important;justify-content:flex-start!important;border-top:1px solid var(--line);border-radius:0!important;font-size:14.5px!important;color:var(--mute)!important}
+.saynote .ic{width:17px!important;height:17px!important;color:light-dark(#b24d00,#ffb340)!important}
+/* 4. Reference: avoid cards */
+.avoid{border-top:0!important}
+.av,.av.now{background:var(--card)!important;border:1px solid var(--line)!important;border-left:4px solid var(--l3)!important;border-radius:14px!important;box-shadow:none!important}
+.av.now .tag.season{background:light-dark(#ffe9e7,#3e1f1d)!important;color:light-dark(#c4161c,#ff6961)!important;font-weight:700}
+.av h4{font-size:19px!important}
+</style>
+<style id="p22">
+/* ===== Trail plan typography + rhythm ===== */
+.card.trail{--tH:20px;--tHead:17px;--tBody:15px;--tLabel:12px;--tMeta:13px}
+/* subsection headings */
+.card.trail .tsub{display:flex;gap:10px;align-items:center;margin:0 0 6px;font-size:var(--tH);font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+.card.trail .tsub .ic{box-sizing:content-box!important;width:16px!important;height:16px!important;min-width:16px;padding:7px!important;border-radius:9px;background:light-dark(rgba(0,113,227,.1),rgba(10,132,255,.18));color:var(--spruce);flex:none}
+.card.trail .tlead{margin:0 0 14px;font-size:var(--tBody);line-height:1.5;color:var(--mute)}
+/* subsection rhythm: divider + space above each block */
+.card.trail .snow2,.card.trail .wayup,.card.trail #mapH,.card.trail #listH{margin-top:32px!important;padding-top:24px!important;border-top:1px solid var(--line)!important}
+.card.trail #mapH+.map3d{margin-top:12px}
+.card.trail #listH+.wps{margin-top:8px}
+/* summary message */
+.card.trail .tbrief{margin-top:16px}
+.card.trail .bh{padding:16px 20px}
+.card.trail .bh>.ic{width:20px;height:20px;margin-top:2px}
+.card.trail .bh b{font-size:var(--tHead)}
+.card.trail .bh span{font-size:var(--tMeta)}
+.card.trail .bh p{font-size:var(--tBody);line-height:1.5;margin-top:4px}
+.card.trail .bsub>div{grid-template-columns:132px minmax(0,1fr);padding:12px 20px 12px 25px}
+.card.trail .bsub>div>span{font-size:var(--tLabel);letter-spacing:.05em}
+.card.trail .bsub p,.card.trail .bgrade>div{font-size:var(--tBody);line-height:1.5}
+.card.trail .bgrade>div small{font-size:var(--tMeta);margin-top:4px}
+.card.trail .gbadge{font-size:var(--tLabel)!important}
+/* snow on the trail */
+.card.trail .snow2 .q{margin:0!important;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:var(--tBody)!important;font-weight:600}
+.card.trail .snow2 .q>span:first-child{flex-basis:100%;font-size:var(--tLabel);font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.card.trail .snow2 .snowbtns button{font-size:14px!important;padding:8px 14px!important}
+.card.trail .snow2 .snowok{font-size:14px!important;font-weight:600;margin-top:2px}
+.card.trail .tipsd{margin:20px 0 0!important}
+.card.trail .tipsd summary{font-size:var(--tBody);font-weight:700}
+.card.trail .snow2 .tips3{margin:12px 0 0!important;gap:12px}
+.card.trail .snow2 .tips3 .tip3{background:var(--card)!important;box-shadow:inset 0 0 0 1px var(--line)!important;border-radius:14px!important;padding:16px 16px 16px 52px!important}
+.card.trail .snow2 .tips3 .tip3:before{width:24px;height:24px;font-size:13px;left:16px;top:16px}
+.card.trail .snow2 .tips3 h4{font-size:16px;margin:2px 0 6px}
+.card.trail .snow2 .tips3 p{font-size:14.5px;line-height:1.5;color:var(--ink)}
+.card.trail .snow2 .tips3 a{font-size:14px}
+/* milestone chart block */
+.card.trail .wuhd{display:none}
+.card.trail .wusum{font-size:var(--tBody);color:var(--mute);margin:0 0 12px}
+.card.trail .wulegend h5{font-size:var(--tLabel)}
+.card.trail .wulegend .lg,.card.trail .wulegend .ld,.card.trail .wulegend .ls{font-size:13.5px}
+.card.trail .wunote,.card.trail>.note{font-size:var(--tMeta)}
+.card.trail .wuwhy summary{font-size:var(--tBody)}
+@media(max-width:700px){.card.trail .bsub>div{grid-template-columns:1fr}}
+</style>
+<style id="p23">
+/* map first: no divider above it */
+.card.trail #mapH{margin-top:20px!important;padding-top:0!important;border-top:0!important}
+.card.trail #mapH+.map3d{margin-bottom:16px}
+.card.trail .sum{margin-top:0}
+/* "Why each milestone" — prominent collapsed card */
+.card.trail .wuwhy{margin-top:16px;border-radius:16px;background:light-dark(rgba(0,113,227,.06),rgba(10,132,255,.12));box-shadow:inset 0 0 0 1.5px light-dark(rgba(0,113,227,.35),rgba(10,132,255,.45))}
+.card.trail .wuwhy summary{display:flex;gap:14px;align-items:center;padding:16px 18px;cursor:pointer}
+.card.trail .wuwhy summary:before{display:none}
+.wwico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--spruce);color:#fff}.wwico .ic{width:20px;height:20px}
+.wwtx{flex:1;display:grid;gap:2px}.wwtx b{font-size:17px;color:var(--ink)}.wwtx small{font-size:14px;color:var(--mute);font-weight:400}
+.wwgo{flex:none;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:var(--spruce);color:#fff;font-size:14px;font-weight:700}
+.card.trail .wuwhy summary .wwgo,.card.trail .wuwhy summary .wwico{color:#fff!important;font-weight:700}.card.trail .wuwhy summary .wwico .ic{color:#fff!important}.card.trail .wuwhy summary .wwtx small{color:var(--mute)!important}.card.trail .wuwhy summary .wwtx b{color:var(--ink)!important}
+.wwgo:after{content:"";width:8px;height:8px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.wuwhy[open] .wwgo:after{transform:rotate(-135deg) translate(-2px,-1px)}
+.card.trail .wuwhy summary:hover .wwgo{filter:brightness(1.08)}
+.card.trail .wuwhy summary:focus-visible{outline:3px solid color-mix(in srgb,var(--spruce) 50%,transparent);outline-offset:2px;border-radius:16px}
+.card.trail .wuwhy table{background:var(--card)}
+@media(max-width:600px){.wwgo{display:none}.wwtx small{font-size:13px}}
+</style>
 <script>
 {
 const PEAKS=[
@@ -1308,6 +1546,8 @@ const PEAKS=[
   links:[['Mt. San Jacinto State Park','https://www.parks.ca.gov/?page_id=636'],['San Bernardino NF alerts','https://www.fs.usda.gov/alerts/sbnf/alerts-notices']]},
  {id:'baldy',r:'Southern California',n:'Mount Baldy (San Antonio)',s:[34.2889,-117.6464,10064],b:[34.2656,-117.6283,6160],bn:'Manker Flats',
   links:[['Angeles NF alerts','https://www.fs.usda.gov/alerts/angeles/alerts-notices']]},
+ {id:'cucamonga',r:'Southern California',n:'Cucamonga Peak',s:[34.2226,-117.5853,8859],b:[34.2501,-117.6359,4920],bn:'Icehouse Canyon',
+  links:[['San Bernardino NF alerts','https://www.fs.usda.gov/alerts/sbnf/alerts-notices'],['Angeles NF alerts','https://www.fs.usda.gov/alerts/angeles/alerts-notices']]},
  {id:'gorgonio',r:'Southern California',n:'San Gorgonio Mountain',s:[34.0992,-116.8250,11503],b:[34.0768,-116.8912,6080],bn:'Vivian Creek',
   links:[['San Bernardino NF alerts','https://www.fs.usda.gov/alerts/sbnf/alerts-notices']]},
  {id:'whitney',r:'Sierra Nevada',n:'Mount Whitney',s:[36.5785,-118.2923,14505],b:[36.5868,-118.2402,8374],bn:'Whitney Portal',
@@ -1340,6 +1580,11 @@ let cur=null,avyCache=null;
 
 // Mountain-specific places to avoid. s: 'winter' (roughly Nov–May snow season), 'summer' (Jun–Oct) or 'all'.
 const AVOID={
+ cucamonga:[
+  {w:'North-facing switchbacks below the summit',s:'winter',why:"The last stretch climbs north-facing switchbacks that hold snow and ice long after other peaks melt out. A hiker without traction slipped here on the way down and fell about 200 ft.",i:"Bring traction every winter visit. If the switchbacks are hard ice, turn back at Cucamonga Saddle unless you have crampons, an axe and self-arrest skills."},
+  {w:'Icy traverse around Bighorn Peak (about 7,600 ft)',s:'winter',why:"Between Icehouse Saddle and Cucamonga Saddle the trail contours across steep slopes. Hikers have slid on ice here, and a slip off the narrow tread is hard to stop.",i:"If the traverse is icy, the saddle is a good high point for the day."},
+  {w:'Steep slopes above Icehouse Canyon',s:'winter',why:"A hiker slid more than 300 yards down Icehouse Canyon on ice, and another slid 100 ft down an ice chute nearby on Ontario Peak.",i:"Stay on the trail and keep traction on until you are back in the canyon bottom."},
+  {w:'The five-way junction at Icehouse Saddle',s:'all',why:"Five trails meet at the saddle, and it is easy to head off on the wrong one, especially on the way down or in fog.",i:"Look for the Cucamonga Peak Trail sign, and check your downloaded map before leaving the saddle."}],
  baldy:[
   {w:"Devil's Backbone",s:'winter',why:"A narrow, exposed ridge between Baldy Notch and the summit, with steep drops on both sides. When it's icy, a slip often can't be stopped. There have been fatal falls into the chutes off Mt. Harwood's north side, even by hikers wearing crampons.",i:"Without crampons, an ice axe and practiced self-arrest, turn around at Baldy Notch."},
   {w:'Baldy Bowl & the Ski Hut Trail above the hut',s:'winter',why:"Slopes near 50° that freeze, thaw and refreeze into hard ice. Several hikers have slid 500 to 700 ft to their deaths here.",i:"Treat the Bowl as a mountaineering route, not a hike. If the snow is boilerplate, go home."},
@@ -1418,7 +1663,7 @@ $('cK').addEventListener('input',e=>{const x=num(e.target.value);$('cM').value=x
 syncUnits();
 
 
-const ALIAS={baldy:'mt baldy mount san antonio old baldy',sanjac:'mt san jacinto tram idyllwild',gorgonio:'old greyback mt san gorgonio',whitney:'mt whitney lone pine',halfdome:'yosemite',tallac:'lake tahoe desolation',rainier:'mt rainier tahoma paradise',hood:'mt hood timberline',shasta:'mt shasta',helens:'mt st helens saint helens'};
+const ALIAS={baldy:'mt baldy mount san antonio old baldy',cucamonga:'cucamonga peak mt cucamonga icehouse canyon rancho cucamonga',sanjac:'mt san jacinto tram idyllwild',gorgonio:'old greyback mt san gorgonio',whitney:'mt whitney lone pine',halfdome:'yosemite',tallac:'lake tahoe desolation',rainier:'mt rainier tahoma paradise',hood:'mt hood timberline',shasta:'mt shasta',helens:'mt st helens saint helens'};
 const miniPeak=h=>`<svg viewBox="0 0 30 22" aria-hidden="true"><path d="M0 22 L${10-h*2} ${12-h*3} L15 15 L${21-h} ${4-h*1.5} L30 22Z" style="fill:light-dark(#8fa3b8,#5b7290)"/><path d="M${21-h} ${4-h*1.5} L${23-h} ${7-h} L${19.5-h} ${7.4-h}Z" fill="#fff"/></svg>`;
 function renderRail(){
   document.querySelectorAll('#menu .mbtn').forEach(btn=>{const g=btn.dataset.g,drop=btn.nextElementSibling;
@@ -1578,8 +1823,12 @@ function drawProfile(sn,bn){
     // shadow plane
     o+=`<path d="M${sx} ${y(p.s[2])} L${W*0.78} ${y(p.s[2]-(p.s[2]-p.b[2])*0.4)} L${W} ${y(p.b[2]+200)} L${W} ${base} L${sx+20} ${base} Z" fill="#000" opacity=".14"/>`;
     // snow cap: approximated from freezing level or snow depth
-    const snowLine=sn.sd>2?(bn&&bn.sd>2?bot:Math.min(sn.fl??p.s[2],p.s[2]-(p.s[2]-p.b[2])*0.3)):(sn.fl!=null&&sn.fl<p.s[2]&&sn.t<=32?sn.fl+500:null);
-    if(snowLine!=null&&snowLine<p.s[2])o+=`<g clip-path="url(#mclip)"><rect x="0" y="0" width="${W}" height="${y(snowLine)}" fill="var(--snow)" opacity=".92"/></g>`;
+    const fcLine=sn.sd>0.5?(bn&&bn.sd>0.5?bot:Math.min(sn.fl??p.s[2],p.s[2]-(p.s[2]-p.b[2])*0.3)):(sn.fl!=null&&sn.fl<p.s[2]&&sn.t<=32?sn.fl+500:null);
+    const sats=Object.entries(satSnow).filter(([k,v])=>k.startsWith(p.id+':')&&v).map(([k,v])=>v),sat=sats.length?sats.reduce((a,b)=>b.elev<a.elev?b:a):null;
+    const useSat=sat&&(fcLine==null||sat.elev<fcLine),snowLine=useSat?Math.max(bot,sat.elev-150):fcLine;
+    if(snowLine!=null&&snowLine<p.s[2]){const sy=y(snowLine);o+=`<g clip-path="url(#mclip)"><rect x="0" y="0" width="${W}" height="${sy}" fill="var(--snow)" opacity=".92"/>${useSat?`<line x1="0" x2="${W}" y1="${sy}" y2="${sy}" stroke="light-dark(#7fb3d9,#9cc7e6)" stroke-width="2" stroke-dasharray="3 4"/>`:''}</g>`;
+      const lab=useSat?`Snow seen by satellite from ~${(Math.round(sat.elev/100)*100).toLocaleString()} ft · ${mdS(sat.date)}`:`Snow from ~${(Math.round(snowLine/100)*100).toLocaleString()} ft · forecast`;
+      o+=`<g transform="translate(10 ${Math.min(H-40,sy+8)})"><rect width="${Math.round(lab.length*6.6+24)}" height="26" rx="13" fill="var(--card)" stroke="${useSat?'light-dark(#7fb3d9,#9cc7e6)':'var(--line)'}"/><text x="12" y="17.5" font-size="12.5" font-weight="600" fill="var(--ink)">${esc(lab)}</text></g>`}
     if(sn.fl!=null&&sn.fl>bot&&sn.fl<top){const fy=y(sn.fl);o+=`<line x1="0" x2="${W}" y1="${fy}" y2="${fy}" stroke="#3a7bd5" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-8}" y="${W<520?fy+18:fy-6}" text-anchor="end" font-size="13" fill="#3a7bd5" font-weight="600">Freezing level ${Math.round(sn.fl/100)*100} ft</text>`}
     const pin=(x,ft,label,t,w,right)=>{const py=y(ft),tx=right?x+12:x+12;return `<circle cx="${x}" cy="${py}" r="6" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/><g transform="translate(${tx},${py-62})"><rect width="${narrow?150:170}" height="54" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="10" y="20" font-size="13" fill="var(--mute)">${esc(label)} · ${ft.toLocaleString()} ft</text><text x="10" y="44" font-size="22" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" fill="var(--ink)">${t}  ·  ${w}</text></g>`};
     const narrow=W<420;
@@ -1681,6 +1930,15 @@ function renderNws(){
 
 // ---------- Trail plans: [name, mile, ft, lat, lon, exposed, note, climbersOnly]
 const TRAILS={
+ cucamonga:{route:'Icehouse Canyon to Cucamonga Peak',permit:'A free Cucamonga Wilderness permit is required, even for day hikes: fill one out at the trailhead or get it at the Mt. Baldy Visitor Center. Parking needs a Forest Service pass.',wp:[
+  ['Icehouse Canyon',0,4920,34.2501,-117.6359,0,'Large lot that fills early on weekends. The trail starts at the far end of the parking area.'],
+  ['Chapman Trail junction',1.1,5640,34.2521,-117.6224,0,'The Chapman Trail branches left toward Cedar Glen. Stay in the canyon for the direct route.'],
+  ['Columbine Spring',2.7,6500,34.2547,-117.6058,0,'Last reliable water is in the canyon below. The second half of the hike is dry.'],
+  ['Icehouse Saddle',3.6,7580,34.2547,-117.5964,0,'Five trails meet here. Follow the Cucamonga Peak Trail sign, heading south.'],
+  ['Bighorn Peak traverse',4.4,7650,34.2468,-117.5900,1,'The trail contours across steep slopes. Hikers have slid on ice here.'],
+  ['Cucamonga Saddle',5,7650,34.2385,-117.5880,1,'Often windy. The north-facing switchbacks start here: in hard ice, this is the place to turn around.'],
+  ['North-facing switchbacks',5.4,8300,34.2290,-117.5860,1,'Holds snow and ice late into spring. A slip here can mean a long fall.'],
+  ['Summit',5.8,8859,34.2226,-117.5853,1,'Big views of the Inland Empire. Exposed to wind with little shelter.']]},
  whitney:{route:'Main Mount Whitney Trail',permit:'A Whitney Zone permit is required year-round.',wp:[
   ['Whitney Portal',0,8360,36.5868,-118.2402,0,'Trailhead. The road can be gated in winter, which adds miles. Start early: this is a 12–16 hour day for most people.'],
   ['Lone Pine Lake',2.8,9970,36.5776,-118.2626,0,'Short spur to the lake. Stream crossings before it can be icy at dawn.'],
@@ -1760,6 +2018,7 @@ const TRAILS={
   ['Crater rim',6,8300,46.1914,-122.1956,1,'Cornices overhang the crater. Stay well back from the edge.']]}
 };
 const SAR={
+ cucamonga:{county:'San Bernardino County Sheriff',teams:["San Bernardino County Sheriff's Search & Rescue","West Valley Search & Rescue"]},
  baldy:{county:'San Bernardino County Sheriff',teams:["San Bernardino County Sheriff's Search & Rescue","West Valley Search & Rescue","Sierra Madre Search & Rescue (LA County)"]},
  sanjac:{county:'Riverside County Sheriff',teams:[["Riverside Mountain Rescue Unit (RMRU)","https://www.rmru.org/"]]},
  gorgonio:{county:'San Bernardino County Sheriff',teams:["San Bernardino County Sheriff's Search & Rescue"]},
@@ -1774,6 +2033,7 @@ const SAR={
 
 // ---------- Routes per mountain. diff/wdiff: 1 trail hike, 2 strenuous hike, 3 mountaineering (snow, ice or exposure), 4 technical (glacier or climbing skills)
 const MAINMETA={
+ cucamonga:{rid:'icehouse',diff:2,wdiff:3,why:'About 11.6 miles round trip with 4,300 ft of gain. Non-technical in summer, but the north-facing switchbacks below the summit stay icy late into the season.'},
  whitney:{rid:'main',diff:2,wdiff:3,why:'The standard 22-mile round trip. It is non-technical in summer, but snow and ice turn the upper switchbacks into winter mountaineering.'},
  baldy:{rid:'skihut',diff:2,wdiff:3,why:'The most direct route, about 9 miles round trip, and steep. In winter the Bowl is mountaineering terrain with a history of fatal slides.'},
  sanjac:{rid:'devils',diff:2,wdiff:3,why:'A steady, well-graded trail from Idyllwild. The steep upper traverses ice over in winter.'},
@@ -1786,6 +2046,15 @@ const MAINMETA={
  helens:{rid:'worm',diff:3,wdiff:3,why:'The winter route. Long, open snow slopes up to a corniced crater rim.'}
 };
 const ALT={
+ cucamonga:[
+  {rid:'chapman',route:'Chapman Trail via Cedar Glen',diff:2,wdiff:3,permit:'A free Cucamonga Wilderness permit is required, even for day hikes. Parking needs a Forest Service pass.',why:"A longer, gentler start through Cedar Glen that rejoins Icehouse Canyon below the saddle. Same icy finish as the direct route.",wp:[
+   ['Icehouse Canyon',0,4920,34.2501,-117.6359,0,'Start up Icehouse Canyon.'],
+   ['Chapman Trail junction',1.1,5640,34.2521,-117.6224,0,'Turn left onto the Chapman Trail.'],
+   ['Cedar Glen',3,6350,34.2595,-117.6168,0,'A shaded trail camp. Switchbacks continue up to rejoin the canyon trail.'],
+   ['Rejoin Icehouse Canyon Trail',4.4,7100,34.2560,-117.6010,0,'Turn right, uphill, toward Icehouse Saddle.'],
+   ['Icehouse Saddle',5.1,7580,34.2547,-117.5964,0,'Five trails meet here. Follow the Cucamonga Peak Trail sign, heading south.'],
+   ['Cucamonga Saddle',6.5,7650,34.2385,-117.5880,1,'Often windy. In hard ice, turn around here.'],
+   ['Summit',7.3,8859,34.2226,-117.5853,1,'Exposed to wind with little shelter.']]}],
  baldy:[
   {rid:'backbone',route:"Devil's Backbone via Baldy Notch",diff:2,wdiff:3,permit:'No permit required for day hikes. When the ski lift is running, it can take you to Baldy Notch.',why:"A gentler grade, but the Backbone is a narrow, exposed ridge. Easy in dry summer conditions, and deadly when icy.",wp:[
    ['Manker Flats',0,6160,34.2656,-117.6283,0,'Start up the paved fire road toward San Antonio Falls.'],
@@ -1871,7 +2140,7 @@ function renderFit(){
   f.innerHTML=`<span class="d">${DIFF[d]}${winterNow()&&r.wdiff>r.diff?' (winter)':''}</span><p>${msg}</p><p class="why">${esc(r.why)}</p>`;
 }
 
-let plan=Object.assign({di:0,start:'06:00',level:'mid',routes:{}},store.get('sc_plan',{}));if(!plan.routes)plan.routes={};if(!LEVELS[plan.level])plan.level='mid';plan.go=true;
+let plan=Object.assign({di:0,start:'06:00',level:'mid',routes:{},kit:''},store.get('sc_plan',{}));if(!plan.kit&&plan.snow==='no')plan.kit='none';if(!plan.routes)plan.routes={};if(!LEVELS[plan.level])plan.level='mid';plan.go=true;
 let trData=null,trFor=null,trCalc=null;
 $('trStart').value=plan.start;$('trLevel').value=plan.level;{const [hh,mm]=String(plan.start).split(':').map(Number);$('startRange').value=Math.min(900,Math.max(120,hh*60+(mm||0)))}
 const syncPersona=()=>{const so=$('snowQ');document.querySelectorAll('#persona button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===plan.level));const hp=$('hdrPersona');if(hp)hp.textContent=({casual:'1st time',mid:'Climbed multiple times',vet:'Veteran'})[plan.level]};
@@ -2102,17 +2371,17 @@ window.addEventListener('resize',()=>{clearTimeout(fitNeed.t);fitNeed.t=setTimeo
 
 function renderOverall(o){const el=$('overall');if(!el)return;
   const cc=crowdCall(),cl=cc?[0,1,2,2,3][Math.max(0,cc.lvl)]:-1;
-  const sn=!o.needSnow?0:o.ans==='yes'?1:o.ans==='no'?((o.icy||(cc&&cc.lvl>=3))?3:2):-1;
-  let all=Math.max(o.m,cl,sn);if(plan.level==='casual'&&cc&&cc.lvl>=3)all=3;
+  const WS=window.wayState||{maxTl:0},need=WS.maxTl,kt=plan.kit?KIT[plan.kit]:null;const sn=!o.needSnow?0:kt==null?-1:kt>=need?1:(need>=2?3:2);
+  let all=Math.max(o.m,cl,sn);
   const pending=o.needSnow&&!o.ans&&all<3;
   const why=[];if(o.m===all&&o.m>0)why.push(['the forecast',['looks fine','has some hazards','is risky','says reconsider'][o.m]]);
   if(cl===all&&cl>0)why.push([`${cc.sample?'sample ':''}climbers`,`call for ${LADDER[cc.lvl][0].toLowerCase()}`]);
-  if(sn===all&&sn>=2)why.push(['you','haven’t hiked in snow before']);
+  if(sn===all&&sn>=2)why.push(['your gear',`doesn\u2019t cover the ${GEARS[need].toLowerCase()} this route needs`]);
   const whyS=why.map(([a,b])=>`${a} ${b}`);const join=whyS.length>1?whyS.slice(0,-1).join(', ')+' and '+whyS.slice(-1):whyS[0]||'';
-  const T=pending?'Depends on your snow experience':['Good to go','OK, with care','Experienced hikers only',(sn===3||(plan.level==='casual'&&cc&&cc.lvl>=3)?'Not safe for you today':'Not safe today')][all];
+  const T=pending?'Depends on your gear':['Good to go','OK, with care','Experienced hikers only',(sn===3?'Not safe for you today':'Not safe today')][all];
   const cls=pending?1:all;
   const gear=cc&&cc.lvl>=1?LADDER[cc.lvl][0].toLowerCase():o.needSnow?'microspikes':'';
-  let msg=pending?`There's snow on the route. Answer the snow question below to finish this read.`:
+  let msg=pending?`There's snow on the route. Tell us what gear you can use, in the Trail plan below, to finish this read.`:
     all===3?`${join?join.charAt(0).toUpperCase()+join.slice(1)+'.':''} ${o.clear?`Hike to <strong>${esc(o.clear)}</strong> and turn back, or pick another day.`:'Pick another day or a lower peak.'}`:
     all===2?`${join?join.charAt(0).toUpperCase()+join.slice(1)+'.':''} Go only if you have ${gear||'the right gear'} and know how to use them. Turn around by <strong>${fmtM(o.turn)}</strong>.`:
     all===1?`Bring ${gear||'warm layers'} and turn around by <strong>${fmtM(o.turn)}</strong>.`:
@@ -2123,13 +2392,13 @@ function renderOverall(o){const el=$('overall');if(!el)return;
   el.innerHTML=`<div class="ovmain"><span class="ovk">Is it safe to hike today?</span><b>${T}</b><p>${msg}</p></div><div class="sigs"><span class="sigk">Based on</span>`+
     chip('verdict','mtn','The mountain',['Looks good','Heads up','Be careful','Reconsider'][o.m],o.m)+
     chip('journey','chat','Climbers',cc?LADDER[cc.lvl][0]+(cc.sample?' <em>sample</em>':''):'No reports yet',cl)+
-    chip('snowSec','snow','Snow & you',!o.needSnow?'No snow on route':o.ans==='yes'?'Experienced':o.ans==='no'?'First time in snow':'Answer below',sn)+`</div>`;
+    chip('snowSec','boot','Your gear',!o.needSnow?'No snow on route':kt==null?'Tell us below':kt>=need?`${KITN[plan.kit].split(',')[0]} covers it`:`Needs ${GEARS[need].toLowerCase()}`,sn)+`</div>`;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.sig[data-to]');if(!b)return;const t=$(b.dataset.to);if(t&&!t.hidden){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}});
 
 // ---------- Snow sensors (NRCS SNOTEL via AWDB, read live; CDEC linked) + satellite snow cover (NASA GIBS, VIIRS NOAA-20)
 const SENS={tallac:{snotel:[['463:CA:SNTL','Echo Peak',7650,7],['473:CA:SNTL','Fallen Leaf',6250,5]]},rainier:{snotel:[['679:WA:SNTL','Paradise',5150,8],['1085:WA:SNTL','Cayuse Pass',5260,17]]},hood:{snotel:[['651:OR:SNTL','Mt Hood Test Site',5380,6],['712:OR:SNTL','Red Hill',4410,10]]},helens:{snotel:[['1012:WA:SNTL','Swift Creek',4440,3],['748:WA:SNTL','Sheep Canyon',3990,4]]},whitney:{cdec:[['CBT','Crabtree Meadow',10600],['UTY','Upper Tyndall Creek',11500]]},halfdome:{cdec:[['STR','Ostrander Lake',8200],['TNY','Lake Tenaya',8070]]},shasta:{cdec:[['SDF','Sand Flat',6750]]}};
-let satShown=null,sensCache={},satCache={},satSnow={};
+let satHits={},satShown=null,sensCache={},satCache={},satSnow={};
 const isoD=k=>new Date(Date.now()-k*864e5).toISOString().slice(0,10);
 const mdS=d=>new Date(d+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'});
 async function loadSensors(p){const S=SENS[p.id]||{},box=$('sensors');if(!box)return;
@@ -2159,7 +2428,7 @@ async function loadSat(p){const t=curRoute(),box=$('satSnow');if(!t||!box)return
   if(!ok.length){box.innerHTML=`<p class="sdnote">NASA's snow map didn't load. <a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener">Open NASA Worldview</a></p>`;return}
   const per=t.wp.map((w,i)=>{const hit=ok.find(x=>x.wp[i]!=null&&x.wp[i]>=10);return {w,hit}});
   const recent=per.filter(o=>o.hit&&ok.indexOf(o.hit)<3),line=recent.length?recent.reduce((a,b)=>b.w[2]<a.w[2]?b:a):null;
-  const prev=satSnow[key];satSnow[key]=line?{wp:line.w[0],elev:line.w[2],date:line.hit.d}:null;
+  const prev=satSnow[key];satSnow[key]=line?{wp:line.w[0],elev:line.w[2],date:line.hit.d}:null;{const pf=$('profile');if(pf&&pf._go)pf._go()}const ph=JSON.stringify(satHits[key]||null);satHits[key]=per.map(o=>!!(o.hit&&ok.indexOf(o.hit)<3));if(ph!==JSON.stringify(satHits[key]))setTimeout(renderWayUp,0);
   const show=ok.find(x=>x.any)||ok[0];
   box.classList.remove('mute');
   box.innerHTML=`<div class="satline">${line?`<b>Snow seen from about ${line.w[2].toLocaleString()} ft</b><span>Lowest milestone with snow: ${esc(line.w[0])}, ${mdS(line.hit.d)}</span>`:`<b>No snow seen on the route</b><span>In the last 3 clear passes. Clouds can hide snow, so this isn't proof the trail is bare.</span>`}</div>
@@ -2180,6 +2449,93 @@ function drawSat(url,[S0,W0,N0,E0],t){const cv=$('satCv');if(!cv)return;const x=
     t.wp.forEach((w,i)=>{const[a,b]=P(w),last=i===t.wp.length-1;x.fillStyle=last?'#ff3b30':'#fff';x.strokeStyle='#0a84ff';x.lineWidth=2.5;x.beginPath();x.arc(a,b,last?7:5,0,7);x.fill();x.stroke()})}}
 function loadSnowData(){if(!cur)return;loadSensors(cur);loadSat(cur)}
 function R0rid(){const t=curRoute();return t?t.rid:''}
+
+// ---------- "On the way up": key stages at your arrival time, your gear, your fit
+const TL=[{k:'Dry trail',g:'Trail shoes or boots',who:'Everyone'},{k:'Patchy snow or ice',g:'Microspikes',who:'Hikers with microspikes'},{k:'Firm, icy snow',g:'Crampons',who:'Winter-skilled hikers'},{k:'Ice and hard snow',g:'Crampons + ice axe',who:'Mountaineers only'}];
+function gearSvg(tl){const ink='currentColor';
+  const boot=`<path d="M41 10h19a3 3 0 0 1 3 3v27l16 6c8 3 11 7 11 13v5H41a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="${ink}"/><rect x="37" y="10" width="26" height="6" rx="3" fill="${ink}"/><path d="M45 23l10 3M45 30l10 3M45 37l10 3" stroke="var(--wuBg)" stroke-width="2.4" stroke-linecap="round"/><path d="M35 64h57a2 2 0 0 1 2 2v3a4 4 0 0 1-4 4H39a4 4 0 0 1-4-4z" fill="${ink}"/><path d="M45 73v-3M55 73v-3M65 73v-3M75 73v-3M85 73v-3" stroke="var(--wuBg)" stroke-width="2"/>`;
+  const spikes=tl===1?`<path d="M40 73l3 6 3-6M52 73l3 6 3-6M64 73l3 6 3-6M76 73l3 6 3-6" fill="none" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/><path d="M40 60q8 6 16 0t16 0" fill="none" stroke="${ink}" stroke-width="2" stroke-dasharray="3 2"/>`:'';
+  const teeth=tl>=2?`<path d="M38 73l4 11 4-11M50 73l4 11 4-11M66 73l4 11 4-11M78 73l4 11 4-11M88 70l9 6-9 1" fill="${ink}"/>`:'';
+  const axe=tl===3?`<g transform="rotate(14 104 44)"><rect x="102" y="12" width="5" height="62" rx="2.5" fill="${ink}"/><path d="M90 14q14-6 30 2l-2 4q-12-3-26 0z" fill="${ink}"/></g>`:'';
+  return `<svg viewBox="0 0 130 92" class="wugear" aria-hidden="true">${boot}${spikes}${teeth}${axe}</svg>`}
+const KIT={none:0,spikes:1,crampons:2,axe:3},KITN={none:'Nothing yet',spikes:'Microspikes',crampons:'Crampons',axe:'Crampons + ice axe, can self-arrest'};
+function wayTl(R,i,cc,ci,ccTl,sat,hits){const r=R[i],sd=Math.max(0,Math.round(r.v.sd||0)),cold=r.v.t!=null&&r.v.t<=34;
+  let tl=sd<=0.5?0:sd<=3?1:cold?((r.w[5]||sd>6)?3:2):1,k=TL[tl].k;if(tl===1&&sd>3&&!cold)k='Soft, wet snow';const src=['forecast'],why=[];
+  if(sd>0.5){why.push(`${sd} in of snow in the forecast`);if(cold)why.push('at or below freezing, so likely icy');else why.push('above freezing, so soft or wet');if(r.w[5])why.push('steep or exposed section')}
+  const seen=hits?!!hits[i]:!!(sat&&r.w[2]>=sat.elev),rep=!!(cc&&ci>=0&&i>=ci&&ccTl>=1);
+  let dis=false;if(cc&&ci>=0&&i>=ci){const m0=tl;if(ccTl>tl){tl=ccTl;k=TL[tl].k}src.push('climbers');dis=ccTl<m0;why.push(`${cc.sample?'sample ':''}climbers called ${LADDER[cc.lvl][0].toLowerCase()} from ${cc.item.wp} up, ${cc.ago}${dis?' (less than the forecast suggests, so we show the safer call)':ccTl>m0?' (more than the forecast suggests)':''}`)}
+  if(seen){if(tl===0){tl=1;k='Snow seen from space'}src.push('satellite');why.push('snow seen by satellite, depth unknown')}
+  const snow=sd>0.5?'depth':seen?'seen':rep?'reported':'none';
+  if(snow==='none')why.push('no snow in the forecast, reports or satellite');
+  const conf=dis?'Medium':snow==='depth'&&(rep||seen)?'High':snow==='depth'||snow==='reported'||snow==='none'?'Medium':'Low';
+  return {tl,k,sd,cold,src,snow,why,conf}}
+const GEARS=['Boots','Microspikes','Crampons','Crampons + axe'];
+function gearIco(tl){const B='<path d="M7.5 3.5h5.5v8.2l5.2 2.4c1.5.7 2.3 1.8 2.3 3.2v1.7H5.5V5.5a2 2 0 0 1 2-2z" fill="currentColor"/><path d="M4.5 19.4h16.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 7.5h2.5M8.5 10.5h2.5" stroke="var(--gbg,#fff)" stroke-width="1.4" stroke-linecap="round"/>';
+  const add=tl===1?'<path d="M6 21.6l1.1 1.3 1.1-1.3 1.1 1.3 1.1-1.3 1.1 1.3 1.1-1.3 1.1 1.3 1.1-1.3 1.1 1.3 1.1-1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>':tl>=2?'<path d="M6 20.4l1 3 1-3M10 20.4l1 3 1-3M14 20.4l1 3 1-3M18 20.4l1 3 1-3M20.8 18.6l2.4 1.6-2.4.6" fill="currentColor" stroke="currentColor" stroke-width=".6" stroke-linejoin="round"/>':'';
+  const axe=tl===3?'<g transform="translate(17.5 0)"><path d="M3.2 2.2v14.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M-.3 3.4c1.9-1.5 5.2-1.6 7.3.2l-.6.9c-1.9-.9-4-.8-6.2 0z" fill="currentColor"/></g>':'';
+  return `<svg viewBox="0 0 ${tl===3?28:25} 24" class="gico" aria-hidden="true">${B}${add}${axe}</svg>`}
+window.addEventListener('resize',()=>{clearTimeout(renderWayUp.t);renderWayUp.t=setTimeout(()=>{if(tab==='trail')renderWayUp()},150)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-kit]');if(!b)return;plan.kit=plan.kit===b.dataset.kit?'':b.dataset.kit;plan.snow=plan.kit===''?'':plan.kit==='none'?'no':'yes';store.set('sc_plan',plan);const y=b.getBoundingClientRect().top,inSnow=!!b.closest('#snowQ');planResults();if(inSnow&&plan.kit==='none'){goTips();return}const nb=document.querySelector(`[data-kit="${b.dataset.kit}"]`);if(nb)window.scrollBy(0,nb.getBoundingClientRect().top-y)});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('wuwhy')){const g=d.querySelector('.wwgo');if(g)g.textContent=d.open?'Hide reasons':'Show reasons'}},true);
+function renderWayUp(){const el=$('wayUp');if(!el||!trCalc)return;const R=trCalc.rows,t=curRoute();if(!R||R.length<2||!t){el.innerHTML='';return}
+  const n=R.length,cc=crowdCall(),ci=cc&&cc.item.wp?R.findIndex(r=>r.w[0]===cc.item.wp):-1,ccTl=cc?[0,1,1,2,3][Math.max(0,cc.lvl)]:0;
+  const sat=satSnow[cur.id+':'+R0rid()]||null,maxFor={casual:1,mid:2,vet:3}[plan.level]??2;
+  const hits=satHits[cur.id+':'+R0rid()]||null,S=R.map((r,i)=>wayTl(R,i,cc,ci,ccTl,sat,hits));
+  for(let i=1;i<n;i++){if(R[i].w[2]>=R[i-1].w[2]-100&&S[i-1].snow!=='none'){if(S[i].snow==='none'){S[i].snow='likely';S[i].src.push('carried up');S[i].why=['higher than snow seen lower down, so snow is likely'];S[i].conf='Low'}if(S[i].tl<S[i-1].tl){S[i].tl=S[i-1].tl;S[i].k=S[i-1].k;S[i].why.push(`needs at least what ${R[i-1].w[0]} needs`);if(S[i].conf==='High')S[i].conf='Medium'}}}
+  // turn-back: first milestone beyond your level, or past your turnaround time
+  const kitTl=plan.kit?KIT[plan.kit]:null,canTl=kitTl??maxFor,assumed=kitTl==null;
+  const lvI=S.findIndex(x=>x.tl>canTl),tmI=R.findIndex(r=>r.m>trCalc.turn);
+  const cand=[lvI,tmI].filter(i=>i>=0),tb=cand.length?Math.min(...cand):-1;
+  const why=[];if(tb>=0&&lvI===tb)why.push(`it needs ${GEARS[S[tb].tl].toLowerCase()}${assumed?`, more than a ${({casual:'first-time',mid:'repeat',vet:'veteran'})[plan.level]} hiker usually carries`:', more than you can use'}`);if(tb>=0&&tmI===tb)why.push(`you'd pass your ${fmtM(trCalc.turn)} turnaround time`);
+  const firm=tb>=0&&tmI===tb,lowc=tb>=0&&!firm&&S[tb].conf==='Low';
+  window.wayState={maxTl:Math.max(...S.map(x=>x.tl)),kitTl,assumed};
+  const lvlName={casual:'First-time hiker',mid:'Repeat hiker',vet:'Veteran'}[plan.level]||'';
+  // geometry
+  const avail=Math.max(320,(el.clientWidth||900)-2),colW=Math.max(104,Math.min(170,avail/n)),W=Math.max(Math.round(colW*n),Math.min(avail,720)),H=380,padX=colW/2,slim=colW<150,X=i=>padX+i*(W-2*padX)/(n-1);
+  const e0=Math.min(...R.map(r=>r.w[2])),e1=Math.max(...R.map(r=>r.w[2])),Yg=i=>338-((R[i].w[2]-e0)/Math.max(1,e1-e0))*140;
+  const th=i=>S[i].snow==='depth'?Math.min(48,10+Math.min(36,S[i].sd)*1.5):S[i].snow==='none'?0:12;
+  const pts=R.map((r,i)=>[X(i),Yg(i)]),top=R.map((r,i)=>[X(i),Yg(i)-th(i)]);
+  const ground=`M0 ${pts[0][1]}${pts.map(p=>`L${p[0]} ${p[1]}`).join('')}L${W} ${pts[n-1][1]}L${W} ${H}L0 ${H}Z`;
+  let snowSegs='';for(let i=0;i<n-1;i++){if(!th(i)&&!th(i+1))continue;const unk=(S[i].snow!=='depth'&&S[i+1].snow!=='depth');snowSegs+=`<path d="M${pts[i][0]} ${pts[i][1]}L${top[i][0]} ${top[i][1]}L${top[i+1][0]} ${top[i+1][1]}L${pts[i+1][0]} ${pts[i+1][1]}Z" fill="url(#${unk?'wuSeen':'wuIce'})" stroke="light-dark(#7fb3d9,#9cc7e6)" stroke-width="1.3" ${unk?'stroke-dasharray="4 3"':''}/>`}
+  const ink=['light-dark(#1b7f3b,#30d158)','light-dark(#7a5d00,#ffd60a)','light-dark(#b24d00,#ffb340)','light-dark(#c4161c,#ff6961)'],chipBg=['light-dark(#dff3e5,#1f3a28)','light-dark(#fff1c2,#3a3216)','light-dark(#ffe0c7,#3d2a18)','light-dark(#ffd9d6,#3e1f1d)'];
+  // gear zones: thin coloured rail under the names + divider at each change
+  let zones='';for(let i=0;i<n;i++){const x0=i?(X(i-1)+X(i))/2:0,x1=i<n-1?(X(i)+X(i+1))/2:W;zones+=`<rect x="${x0}" y="0" width="${x1-x0}" height="6" fill="${ink[S[i].tl]}"/>`;if(i&&S[i].tl!==S[i-1].tl)zones+=`<line x1="${x0}" x2="${x0}" y1="6" y2="${H}" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 5"/>`}
+  const wrap=s0=>{const w=String(s0).split(' '),L=[''],mx=Math.floor((colW-14)/8.2);w.forEach(x=>{if((L[L.length-1]+' '+x).trim().length>mx&&L[L.length-1])L.push(x);else L[L.length-1]=(L[L.length-1]+' '+x).trim()});return L.slice(0,2)};
+  const tc=lowc?'light-dark(#b24d00,#ffb340)':'light-dark(#c4161c,#ff6961)';const turnSvg=tb>0?(()=>{const x=(X(tb-1)+X(tb))/2;return `<rect x="${x}" y="6" width="${W-x}" height="${H-6}" fill="url(#${lowc?'wuMaybe':'wuNo'})"/><line x1="${x}" x2="${x}" y1="6" y2="${H}" stroke="${tc}" stroke-width="3" ${lowc?'stroke-dasharray="8 6"':''}/><g transform="translate(${x} 104)"><path d="M0 0v34" stroke="${tc}" stroke-width="3"/><path d="M0 0h20l-5 6 5 6H0z" fill="${tc}"/></g>`})():tb===0?`<rect x="0" y="6" width="${W}" height="${H-6}" fill="url(#wuNo)"/>`:'';
+  let marks='';R.forEach((r,i)=>{const x=X(i),yg=Yg(i)-th(i),nm=wrap(r.w[0]),tl=S[i].tl,past=tb>=0&&i>=tb;
+    const lab=GEARS[tl],cw=slim?(tl===3?40:34):Math.round(lab.length*7.4+(tl===3?44:40)),cy=yg-58;
+    marks+=`<g class="wpm${past?' past':''}" tabindex="0"><title>${i+1}. ${esc(r.w[0])}: ${esc(S[i].k)}. ${esc(lab)}. Arrive ${fmtM(r.m)}, feels like ${fT(r.v.a)}${(r.v.g||0)>=20?', gusts '+fW(r.v.g):''}. Why: ${esc(S[i].why.join('; '))}. Confidence: ${S[i].conf}.</title>
+      <text x="${x}" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">${nm.map((l,k)=>`<tspan x="${x}" dy="${k?16:0}">${esc(l)}</tspan>`).join('')}</text>
+      ${colW<140?`<text x="${x}" y="${34+nm.length*16+2}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">${fmtM(r.m)}</text><text x="${x}" y="${34+nm.length*16+17}" text-anchor="middle" font-size="12" fill="var(--mute)">${r.w[2].toLocaleString()} ft</text>`:`<text x="${x}" y="${34+nm.length*16+2}" text-anchor="middle" font-size="12.5" fill="var(--mute)"><tspan font-weight="700" fill="var(--ink)">${fmtM(r.m)}</tspan> · ${r.w[2].toLocaleString()} ft</text>`}
+      <line x1="${x}" x2="${x}" y1="${cy+14}" y2="${yg-13}" stroke="${ink[tl]}" stroke-width="1.5"/>
+      <g transform="translate(${x-cw/2} ${cy-14})" style="--gbg:${chipBg[tl]}"><rect width="${cw}" height="28" rx="14" fill="${chipBg[tl]}" stroke="${ink[tl]}" stroke-width="1.2" ${S[i].conf==='Low'?'stroke-dasharray="3 2"':''}/><g transform="translate(${slim?(tl===3?6:5):9} 3) scale(.92)" style="color:${ink[tl]}">${gearIco(tl).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>${slim?'':`<text x="${tl===3?37:34}" y="18.5" font-size="12.5" font-weight="700" fill="${ink[tl]}">${esc(lab)}</text>`}</g>
+      <circle cx="${x}" cy="${yg}" r="13" fill="${LV[r.lvl][1]}" stroke="var(--card)" stroke-width="3"/><text x="${x}" y="${yg+4.5}" text-anchor="middle" font-size="13" font-weight="800" fill="${LV[r.lvl][2]}">${i+1}</text>
+      ${S[i].snow==='depth'?`<text x="${x}" y="${Yg(i)+22}" text-anchor="middle" font-size="13" font-weight="800" fill="light-dark(#3d332a,#efe4d8)">${S[i].sd} in</text><text x="${x}" y="${Yg(i)+37}" text-anchor="middle" font-size="12" fill="light-dark(#5a4d40,#d3c5b6)">${S[i].cold?'icy snow':'wet snow'}</text>`:S[i].snow==='none'?`<text x="${x}" y="${Yg(i)+24}" text-anchor="middle" font-size="12" fill="light-dark(#5a4d40,#d3c5b6)">No snow</text>`:`<text x="${x}" y="${Yg(i)+22}" text-anchor="middle" font-size="12.5" font-weight="700" fill="light-dark(#3d332a,#efe4d8)">Snow ${S[i].snow==='seen'?'seen':S[i].snow==='likely'?'likely':'reported'}</text><text x="${x}" y="${Yg(i)+37}" text-anchor="middle" font-size="12" fill="light-dark(#5a4d40,#d3c5b6)">depth unknown</text>`}</g>`});
+  const snowStart=S.findIndex(x=>x.snow!=='none'),maxSd=Math.max(...S.map(x=>x.sd));
+  const sum=snowStart<0?'No snow on this route today.':`Snow from <b>${esc(R[snowStart].w[0])}</b> (${R[snowStart].w[2].toLocaleString()} ft)${S[snowStart].snow==='seen'?', seen by satellite':S[snowStart].snow==='reported'?', reported by climbers':''}${maxSd>0.5?`${S[snowStart].snow!=='depth'?',':''} up to <b>${maxSd} in</b> higher up`:''}.`;
+  const lvlW=({casual:'first-time',mid:'repeat',vet:'veteran'})[plan.level];const maxTl=Math.max(...S.map(x=>x.tl));
+  const head=tb>0?`<div class="bh ${lowc?'maybe':'stop'}">${ic(lowc?'alert':'flag')}<div><b>${lowc?'Be ready to turn back at':'Turn back at'} ${esc(R[tb-1].w[0])}</b> <span>around ${fmtM(R[tb-1].m)}</span><p>Beyond it, ${why.join(', and ')}.${lowc?' Low confidence: snow was seen there but there’s no depth or surface data, so look at it yourself.':''}${!firm&&lvI===tb?` With ${GEARS[S[tb].tl].toLowerCase()}${S[tb].tl===3?' and self-arrest skills':''}, the summit is possible.`:''}</p></div></div>`
+    :tb===0?`<div class="bh stop">${ic('ban')}<div><b>Not a go for you today</b><p>From the start, ${why.join(', and ')}.</p></div></div>`
+    :(()=>{const sev=Math.max(...R.map(r=>r.lvl));return sev>=2?`<div class="bh calm">${ic('pin')}<div><b>No turn-back point before the summit</b><p>Your gear and time allow it, but conditions are ${LV[sev][0].toLowerCase()}: see Today on the mountain above. Turn around by ${fmtM(trCalc.turn)} if you're running late.</p></div></div>`:`<div class="bh ok">${ic('flag')}<div><b>${kitTl!=null&&maxTl>=2?'Summit possible with your gear':'Summit within reach'}</b><p>Turn around by ${fmtM(trCalc.turn)} if you're running late.</p></div></div>`})();
+  const gf=$('trFit'),gOn=gf&&gf.style.display!=='none'&&gf.innerHTML.trim(),gD=gOn&&gf.querySelector('.d'),gP=gOn?[...gf.querySelectorAll('p')]:[];const gradeHTML=gOn?`${gD?`<span class="gbadge">${esc(gD.textContent)}</span> `:''}${gP[0]?gP[0].innerHTML:''}${gP[1]?`<small>${gP[1].innerHTML}</small>`:''}`:'',timeEl=document.querySelector('#trSum>div.warn[style*="grid-column"] p'),timeHTML=timeEl?timeEl.innerHTML:'';
+  $('trBrief').innerHTML=`${head}<div class="bsub">${timeHTML?`<div><span>${ic('clock')} Timing</span><p>${timeHTML}</p></div>`:''}${gradeHTML?`<div class="bgrade"><span>${ic('mtn')} Route grade</span><div>${gradeHTML}</div></div>`:''}${assumed&&maxTl>=1?`<div><span>${ic('boot')} Gear</span><p>Advice assumes what a ${lvlW} hiker usually carries. Tell us what you can use in Snow on the trail, below.</p></div>`:''}</div>`;
+  const kf=$('kitFit');if(kf)kf.innerHTML=plan.kit?`${ic(KIT[plan.kit]>=maxTl?'flag':'alert')} ${KIT[plan.kit]>=maxTl?'That covers what this route needs today.':`This route needs ${GEARS[maxTl].toLowerCase()} higher up. Your turn-back point is in the plan above.`}`:'';
+  if(kf)kf.className='snowok '+(plan.kit?(KIT[plan.kit]>=maxTl?'good':'short'):'');
+  const tbBox='',kitNote='',kitBtns='';
+  el.innerHTML=`<h3 class="tsub">${ic('mtn')} Milestone by milestone</h3>
+    ${tbBox}${kitNote}${kitBtns}
+    <div class="wulegend" aria-label="How to read this chart">
+      <div><h5>Gear you need</h5>${GEARS.map((g,k)=>`<span class="lg" style="--gc:${ink[k]};--gb:${chipBg[k]};--gbg:${chipBg[k]}">${gearIco(k)}${g}</span>`).join('')}</div>
+      <div><h5>Numbered dots: conditions when you arrive</h5>${LV.map(l=>`<span class="ld"><i style="background:${l[1]}"></i>${l[0]}</span>`).join('')}</div>
+      <div><h5>Snow on the ground</h5><span class="ls"><b class="m"></b>Forecast depth</span><span class="ls"><b class="u"></b>Seen, reported or likely (depth unknown)</span>${tb>=0?`<span class="ls"><b class="no"></b>Past your turn-back point</span>`:''}</div>
+    </div>
+    <p class="wusum">${sum}</p>
+    <div class="wustrip" tabindex="0" aria-label="Snow and gear at every milestone on ${esc(t.route)}"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(t.route)}: snow, gear and conditions at each milestone">
+      <defs><pattern id="wuIce" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)"><rect width="14" height="14" fill="light-dark(#e9f4fc,#7895ab)"/><rect width="6" height="14" fill="light-dark(#cfe6f7,#5b7a91)"/></pattern><pattern id="wuSeen" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="light-dark(#f4f9fd,#6d8496)"/><circle cx="2" cy="2" r="1.3" fill="light-dark(#9cc3df,#a9c6dc)"/></pattern><pattern id="wuMaybe" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="light-dark(rgba(255,149,0,.05),rgba(255,159,10,.07))"/><rect width="2" height="12" fill="light-dark(rgba(255,149,0,.16),rgba(255,159,10,.2))"/></pattern><pattern id="wuNo" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="light-dark(rgba(255,59,48,.05),rgba(255,69,58,.08))"/><rect width="2" height="12" fill="light-dark(rgba(255,59,48,.12),rgba(255,69,58,.16))"/></pattern></defs>
+      <rect width="${W}" height="${H}" fill="light-dark(#fbfbfd,#1c1c1e)"/>${zones}${turnSvg}<path d="${ground}" fill="light-dark(#e3d9ce,#4a3f35)"/><path d="M0 ${pts[0][1]}${pts.map(p=>`L${p[0]} ${p[1]}`).join('')}L${W} ${pts[n-1][1]}" fill="none" stroke="light-dark(#b9aa9a,#6b5c4d)" stroke-width="1.5"/>${snowSegs}${marks}</svg></div>
+    <p class="wunote">Milestones are evenly spaced so every name fits; the times show your real pace. ${slim?'Gear is shown as icons; see the legend above. ':''}Tap a milestone for details.</p>
+    <details class="wuwhy"><summary><span class="wwico">${ic('chat')}</span><span class="wwtx"><b>Why each milestone gets its gear</b><small>The evidence behind every call, and how sure we are (High, Medium, Low)</small></span><span class="wwgo">Show reasons</span></summary><table><thead><tr><th>#</th><th>Milestone</th><th>Gear</th><th>Why</th><th>Confidence</th></tr></thead><tbody>${R.map((r,i)=>`<tr class="${tb>=0&&i>=tb?'past':''}"><td><i style="background:${LV[r.lvl][1]};color:${LV[r.lvl][2]}">${i+1}</i></td><td><b>${esc(r.w[0])}</b><small>${fmtM(r.m)}</small></td><td><span class="lg" style="--gc:${ink[S[i].tl]};--gb:${chipBg[S[i].tl]};--gbg:${chipBg[S[i].tl]}">${gearIco(S[i].tl)}${GEARS[S[i].tl]}</span></td><td>${esc(S[i].why.join('; '))}</td><td><span class="cf ${S[i].conf.toLowerCase()}">${S[i].conf}</span></td></tr>`).join('')}</tbody></table><p class="wucfnote"><b>High:</b> forecast depth and climbers or satellite agree. <b>Medium:</b> one source, or sources disagree (we show the safer call). <b>Low:</b> snow seen or likely, but no depth or surface data. The time-based turnaround is always firm.</p></details>`;
+}
 function syncDuo(){const l=$('verdict'),r=$('journey'),d=document.querySelector('.duo');if(!l||!r||!d)return;const sc=r.querySelector('.jscroll');
   const two=getComputedStyle(d).gridTemplateColumns.trim().split(/\s+/).length>1;
   if(two){l.style.minHeight='';const nat=l.offsetHeight;let chrome=0;if(sc){r.style.height=nat+'px';chrome=r.offsetHeight-sc.offsetHeight}
@@ -2232,7 +2588,7 @@ const CAMS={
  helens:[{n:'Johnston Ridge VolcanoCam (USGS)',img:'https://volcanoes.usgs.gov/vsc/captures/st_helens/jro-webcam.jpg',link:'https://www.usgs.gov/volcanoes/mount-st.-helens',wp:'Crater rim',note:'Looks into the crater from the north, the opposite side from the climbing routes. Shows summit cloud and wind.'}],
  shasta:[{n:'Mount Shasta webcams (USGS list)',link:'https://www.usgs.gov/volcanoes/mount-shasta/webcams',wp:null,note:'Several community and highway cams, including one that usually looks up Avalanche Gulch.'}]
 };
-const SOC={whitney:['Mount Whitney','mountwhitney',[['Whitney Portal Store message board','https://www.mountwhitneyforum.com/']]],baldy:['Mt Baldy','mtbaldy',[]],sanjac:['San Jacinto','sanjacinto',[]],gorgonio:['San Gorgonio','sangorgonio',[]],halfdome:['Half Dome','halfdome',[]],tallac:['Mount Tallac','mounttallac',[]],
+const SOC={cucamonga:['Cucamonga Peak','cucamongapeak',[]],whitney:['Mount Whitney','mountwhitney',[['Whitney Portal Store message board','https://www.mountwhitneyforum.com/']]],baldy:['Mt Baldy','mtbaldy',[]],sanjac:['San Jacinto','sanjacinto',[]],gorgonio:['San Gorgonio','sangorgonio',[]],halfdome:['Half Dome','halfdome',[]],tallac:['Mount Tallac','mounttallac',[]],
  rainier:['Mount Rainier','mountrainier',[['WTA trip reports','https://www.wta.org/go-outside/trip-reports']]],hood:['Mount Hood','mounthood',[]],shasta:['Mount Shasta','mountshasta',[['Shasta climbing advisory','https://www.shastaavalanche.org/']]],helens:['Mount St. Helens','mountsthelens',[['WTA trip reports','https://www.wta.org/go-outside/trip-reports']]]};
 let camStamp=Date.now();
 const camSrc=u=>u+(u.includes('?')?'&':'?')+'t='+camStamp;
@@ -2260,8 +2616,8 @@ function groundFor(name){
 
 
 // ---------- Social feed: Mastodon public hashtag timelines (readable by a page, no sign-in) + hiker reports
-const TAGS={whitney:['mountwhitney','mtwhitney'],baldy:['mtbaldy','mountbaldy','mountsanantonio'],sanjac:['sanjacinto','mtsanjacinto','sanjacintopeak'],gorgonio:['sangorgonio','mountsangorgonio'],halfdome:['halfdome','yosemite'],tallac:['mounttallac','tallac'],rainier:['mountrainier','mtrainier','rainier'],hood:['mounthood','mthood'],shasta:['mountshasta','mtshasta'],helens:['mountsthelens','mtsthelens','sthelens']};
-const BSKY={whitney:['mount whitney','mt whitney'],baldy:['mt baldy','mount baldy','baldy bowl','devils backbone'],sanjac:['san jacinto','mt san jacinto'],gorgonio:['san gorgonio'],halfdome:['half dome'],tallac:['mount tallac','mt tallac'],rainier:['mount rainier','mt rainier','camp muir'],hood:['mount hood','mt hood','timberline lodge'],shasta:['mount shasta','mt shasta'],helens:['mount st helens','mt st helens']};
+const TAGS={whitney:['mountwhitney','mtwhitney'],cucamonga:['cucamongapeak'],baldy:['mtbaldy','mountbaldy','mountsanantonio'],sanjac:['sanjacinto','mtsanjacinto','sanjacintopeak'],gorgonio:['sangorgonio','mountsangorgonio'],halfdome:['halfdome','yosemite'],tallac:['mounttallac','tallac'],rainier:['mountrainier','mtrainier','rainier'],hood:['mounthood','mthood'],shasta:['mountshasta','mtshasta'],helens:['mountsthelens','mtsthelens','sthelens']};
+const BSKY={cucamonga:['cucamonga peak','icehouse canyon','icehouse saddle'],whitney:['mount whitney','mt whitney'],baldy:['mt baldy','mount baldy','baldy bowl','devils backbone'],sanjac:['san jacinto','mt san jacinto'],gorgonio:['san gorgonio'],halfdome:['half dome'],tallac:['mount tallac','mt tallac'],rainier:['mount rainier','mt rainier','camp muir'],hood:['mount hood','mt hood','timberline lodge'],shasta:['mount shasta','mt shasta'],helens:['mount st helens','mt st helens']};
 async function loadBsky(p){const qs=BSKY[p.id]||[];if(!qs.length)return {posts:[],ok:true};const since=new Date(Date.now()-72*3600e3).toISOString();
   const res=await Promise.allSettled(qs.map(q=>fetch(`https://api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=${encodeURIComponent('"'+q+'"')}&sort=latest&limit=50&since=${encodeURIComponent(since)}`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})));
   const posts=[];let ok=0;res.forEach(r=>{if(r.status!=='fulfilled')return;ok++;(r.value.posts||[]).forEach(x=>{const a=x.author||{},rk=String(x.uri||'').split('/').pop();posts.push({src:'Bluesky',id:x.uri,who:a.displayName||a.handle||'',acct:a.handle||'',at:(x.record&&x.record.createdAt)||x.indexedAt,text:String((x.record&&x.record.text)||'').replace(/\s+/g,' ').trim(),url:`https://bsky.app/profile/${a.handle||a.did}/post/${rk}`})})});
@@ -2368,37 +2724,39 @@ function planResults(){
   // snow question + tips
   const ccS=crowdCall(),repSnow=ccS?ccS.L.slice().reverse().find(o=>/snow|\bice\b|\bicy\b|glaz|spikes|crampon|posthol|verglas/i.test(o.x.text)):null;
   const satS=satSnow[cur.id+':'+(R0rid())]||null;
-  const needSnow=icy.length||snowy.length||!!repSnow||!!satS,ans=plan.snow||'';
+  const needSnow=icy.length||snowy.length||!!repSnow||!!satS,ans=plan.kit==='none'?'no':plan.kit?'yes':'';
   $('snowSec').hidden=!needSnow;
   const smp=repSnow&&repSnow.x.sample?'<span class="smp">sample</span>':'';
   const why=snowy.length?`${icy.length?'Snow and ice':'Snow'} from <strong>${esc(snowy[0].w[0])}</strong> up.`:!repSnow&&satS?`Satellite saw snow from <strong>${esc(satS.wp)}</strong> up on ${mdS(satS.date)}.`:`Climbers reported snow or ice${repSnow&&repSnow.x.wp?` at <strong>${esc(repSnow.x.wp)}</strong>`:''} ${repSnow?agoS(repSnow.x.at):''}. ${smp}`;
-  $('snowQ').innerHTML=needSnow?`<div class="snowhd">${ic('snow')}<div><h3>Snow on the trail today</h3><p>${why}</p></div></div><div class="q"><span>Hiked in snow before?</span><span class="snowbtns" id="snowAns"><button type="button" class="pill" data-a="yes" aria-pressed="${ans==='yes'}">Yes</button><button type="button" class="pill" data-a="no" aria-pressed="${ans==='no'}">No</button></span>${ans==='yes'?`<span class="snowok">${ic('flag')} Good. Check the ice notes on each milestone.</span>`:''}</div>`:'';
+  $('snowQ').innerHTML=needSnow?`<h3 class="tsub">${ic('snow')} Snow on the trail</h3><p class="tlead">${why}</p><div class="q"><span>What can you use on snow and ice?</span><span class="snowbtns" id="snowAns">${Object.keys(KIT).map(k=>`<button type="button" class="pill" data-kit="${k}" aria-pressed="${plan.kit===k}">${KITN[k]}</button>`).join('')}</span><span class="snowok" id="kitFit"></span></div>`:'';
   const fl=last&&last[0]?toFt(last[0].hourly.freezing_level_height?.[idxNow(last[0])],last[0].hourly_units.freezing_level_height):null,flS=fl?(Math.round(fl/500)*500).toLocaleString()+' ft':null;
   const rIdx=repSnow&&repSnow.x.wp?R.findIndex(r=>r.w[0]===repSnow.x.wp):-1,fIdx=R.findIndex(r=>r.v.sd>2),sIdx=satS?R.findIndex(r=>r.w[0]===satS.wp):-1,cut=[rIdx,fIdx,sIdx].filter(i=>i>=0).reduce((a,b)=>Math.min(a,b),R.length-1);
   const clear=cut>0?R[cut-1]:null;
-  $('snowTips').innerHTML=needSnow&&ans==='no'?`<p class="lbl">First time in snow? Do these 3 things.</p><ol class="tips tips3">
+  $('snowTips').innerHTML=needSnow&&ans==='no'?`<details class="tipsd" open><summary>First time in snow? Do these 3 things first</summary><ol class="tips tips3">
       <li class="tip3"><h4>Stay below the snow</h4><p>${clear?`On this route, turn back at <strong>${esc(clear.w[0])}</strong>.`:`Pick a peak that tops out below the snow line.`}${flS?` The freezing level today is about <strong>${flS}</strong>.`:''}</p></li>
       <li class="tip3"><h4>Learn to self-arrest</h4><p>Stopping a slide with an ice axe is a skill. Practice it on a safe slope or in a one-day course.</p><a class="small" target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent('ice axe self arrest course near '+(cur.r==='Pacific Northwest'?'Portland Seattle':'Los Angeles San Diego'))}">Find a course</a></li>
-      <li class="tip3"><h4>Read the snow</h4><p>Microspikes for packed trails, crampons for steep, hard snow. Snow is icy early and slushy by afternoon. Check the avalanche forecast.</p></li></ol>`:'';
+      <li class="tip3"><h4>Read the snow</h4><p>Microspikes for packed trails, crampons for steep, hard snow. Snow is icy early and slushy by afternoon. Check the avalanche forecast.</p></li></ol></details>`:'';
+  renderWayUp();
   renderOverall({m:lvl,needSnow:!!needSnow,icy:!!icy.length,ans,clear:clear?clear.w[0]:null,turn:trCalc.turn});
   // SAR thumbnails
   const pk=cur.n.replace(/\s*\(.*\)/,''),S=social[cur.id],resc=(S?S.posts:[]).filter(x=>/rescue|search and rescue|\bSAR\b|airlift|hoist|missing hiker|helicopter|closure/i.test(x.text)).slice(0,2);
   $('sarTitle').innerHTML=`${ic('cam')} Recent rescues on ${esc(pk)}, on video`;
   const play='<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg>';
-  $('sarVids').innerHTML=(YT[cur.id]||[]).map(([id,t,ch,age])=>`<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="scr"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><div class="play">${play}</div><span class="age">${esc(age)}</span></div><div class="cap"><b>${esc(t)}</b><span>${esc(ch)} · YouTube</span></div></a>`).join('')+
+  $('sarVids').innerHTML=(YT[cur.id]||[]).length?'':`<p class="small mute">No curated rescue videos for this peak yet. <a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(cur.n.replace(/\s*\(.*\)/,'')+' rescue')}">Search YouTube</a></p>`;
+  if((YT[cur.id]||[]).length)$('sarVids').innerHTML=(YT[cur.id]||[]).map(([id,t,ch,age])=>`<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener"><div class="scr"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><div class="play">${play}</div><span class="age">${esc(age)}</span></div><div class="cap"><b>${esc(t)}</b><span>${esc(ch)} · YouTube</span></div></a>`).join('')+
    resc.map(x=>`<a class="vid txt" href="${esc(x.url)}" target="_blank" rel="noopener"><div class="scr">${esc(x.text.length>200?x.text.slice(0,197)+'…':x.text)}</div><div class="cap"><b>${esc(x.who)} on ${esc(x.src||'Mastodon')}</b><span>${ago(x.at)}</span></div></a>`).join('')+
    `<a class="vid txt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(pk+' rescue')}&sp=CAI%253D" target="_blank" rel="noopener"><div class="scr"><div class="play" style="align-self:center;justify-self:center">${play}</div></div><div class="cap"><b>More rescue videos</b><span>YouTube, newest first</span></div></a>`;
   renderJourney();
   $('sarNote').textContent=`Videos picked from YouTube's newest results for "${pk} rescue" on Dec 9, 2026. Ages are as of that date. Some are older news reports about rescues and deaths. Tap one to watch on YouTube.`;
 }
 $('need').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let P=store.get('sc_pack_'+cur.id,[]);const n=b.dataset.g;P=P.includes(n)?P.filter(x=>x!==n):[...P,n];store.set('sc_pack_'+cur.id,P);planResults()});
-$('snowQ').addEventListener('click',e=>{if(e.target.closest('.snowgo')){goTips();return}const b=e.target.closest('#snowAns button');if(!b)return;const was=plan.snow;plan.snow=b.dataset.a;store.set('sc_plan',plan);planResults();if(plan.snow==='no'&&was!=='no')goTips()});
+$('snowQ').addEventListener('click',e=>{if(e.target.closest('.snowgo')){goTips();return}const b=e.target.closest('#snowAns button[data-a]');if(!b)return;const was=plan.snow;plan.snow=b.dataset.a;store.set('sc_plan',plan);planResults();if(plan.snow==='no'&&was!=='no')goTips()});
 function goTips(){const t=$('snowTips');if(!t.firstElementChild)return;t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}
 // ---------- Hero: mountain photo, live readout, visual pickers, fade as choices are made
 const touched=new Set();
 function heroFade(){const f=Math.min(3,['who','when','trail'].filter(k=>touched.has(k)).length)/3;$('hero').style.setProperty('--fade',f);$('hero').classList.toggle('go',touched.has('go'));
   ['who','when','trail'].forEach((k,i)=>$('st'+(i+1)).classList.toggle('done',touched.has(k)));goSummary()}
-const WIKI={whitney:'Mount_Whitney',baldy:'Mount_San_Antonio',sanjac:'San_Jacinto_Peak',gorgonio:'San_Gorgonio_Mountain',halfdome:'Half_Dome',tallac:'Mount_Tallac',rainier:'Mount_Rainier',hood:'Mount_Hood',shasta:'Mount_Shasta',helens:'Mount_St._Helens'};
+const WIKI={whitney:'Mount_Whitney',cucamonga:'Cucamonga_Peak',baldy:'Mount_San_Antonio',sanjac:'San_Jacinto_Peak',gorgonio:'San_Gorgonio_Mountain',halfdome:'Half_Dome',tallac:'Mount_Tallac',rainier:'Mount_Rainier',hood:'Mount_Hood',shasta:'Mount_Shasta',helens:'Mount_St._Helens'};
 const heroCache={};
 async function loadHero(p){
   const bg=$('heroBg');bg.style.backgroundImage='';$('heroCredit').textContent='';
@@ -2453,7 +2811,7 @@ function goSummary(){const r=curRoute();const who=({casual:'first-timer',mid:'re
 
 // ---------- Section tabs
 let tab=store.get('sc_tab','trail');
-function setTab(t,scroll){tab=t;store.set('sc_tab',t);document.querySelectorAll('[data-tab]').forEach(el=>{if(el.getAttribute('role')==='tab')return;el.hidden=el.dataset.tab!==t||el.dataset.off==='1'});
+function setTab(t,scroll){tab=t;store.set('sc_tab',t);if(t==='trail')setTimeout(()=>{try{renderWayUp()}catch(e){}},0);document.querySelectorAll('[data-tab]').forEach(el=>{if(el.getAttribute('role')==='tab')return;el.hidden=el.dataset.tab!==t||el.dataset.off==='1'});
   document.querySelectorAll('.sn-tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
   $('hero').classList.toggle('compact',t!=='trail');if(map3d&&t==='trail')setTimeout(()=>map3d.resize(),30);
   if(scroll){const y=$('hero').getBoundingClientRect().top+scrollY-($('topbar').offsetHeight+$('subnav').offsetHeight);window.scrollTo({top:t==='trail'?0:Math.max(0,y+($('hero').offsetHeight-140)),behavior:'smooth'})}}
