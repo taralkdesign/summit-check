@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Summit Check</title>
+<title>Summit Check: is it safe to climb today?</title>
 <meta name="description" content="Summit Check: live mountain conditions from trailhead to summit. Hour-by-hour trail plans, 3D route maps, hazards, webcams and Search & Rescue info for SoCal, Sierra Nevada and Pacific Northwest peaks. A design prototype by Taral.">
 <meta name="theme-color" content="#0a7cff">
 <link rel="canonical" href="https://summitcheck.paperprotos.com/">
@@ -269,6 +269,7 @@ main{margin:0 auto}
   <div class="bg" id="heroBg"></div><div class="shade"></div>
   <div class="in">
     <div class="bar">
+      <p class="purpose"><svg class="pic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 10 8l4 6 2-3 5 9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 8V3l4 1.5L10 6" fill="currentColor"/></svg><b>Is it safe to climb today?</b> <span>Live summit weather, snow and hazards, turned into a start time, the gear you need and when to turn back.</span></p>
       
       <div class="credit" id="heroCredit"></div>
     </div>
@@ -1608,6 +1609,14 @@ body[data-tab]:not([data-tab=trail]) .hero .bg{background-position:center 45%}
 #st2 #srMark{color:light-dark(#9a3f00,#ffb36b)!important;font-weight:700}
 @media(max-width:600px){#pMeta{gap:6px 22px!important}}
 </style>
+<style id="p30">
+.hero .purpose{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin:0;max-width:760px;font-size:15px;line-height:1.35;color:rgba(255,255,255,.86);text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.hero .purpose b{color:#fff;font-weight:700;font-size:16px;letter-spacing:-.01em;display:inline-flex;align-items:center}
+.hero .purpose .pic{width:20px;height:20px;color:#fff;flex:none}
+.hero .purpose span{flex:1 1 100%;padding-left:30px;max-width:620px}
+body[data-tab]:not([data-tab=trail]) .hero .purpose{display:none}
+@media(max-width:600px){.hero .purpose{font-size:14px}.hero .purpose span{padding-left:0}}
+</style>
 <script>
 {
 const PEAKS=[
@@ -1895,13 +1904,22 @@ function drawProfile(sn,bn){
     const fcLine=sn.sd>0.5?(bn&&bn.sd>0.5?bot:Math.min(sn.fl??p.s[2],p.s[2]-(p.s[2]-p.b[2])*0.3)):(sn.fl!=null&&sn.fl<p.s[2]&&sn.t<=32?sn.fl+500:null);
     const sats=Object.entries(satSnow).filter(([k,v])=>k.startsWith(p.id+':')&&v).map(([k,v])=>v),sat=sats.length?sats.reduce((a,b)=>b.elev<a.elev?b:a):null;
     const useSat=sat&&(fcLine==null||sat.elev<fcLine),snowLine=useSat?Math.max(bot,sat.elev-150):fcLine;
+    const tw=(t,f)=>{try{const c=(drawProfile._c||(drawProfile._c=document.createElement('canvas').getContext('2d')));c.font=f;return c.measureText(t).width}catch(e){return t.length*7.2}};
+    const nar=W<420,lw=nar?150:170,busy=[[Math.max(4,Math.min(W-lw-4,sx+12-(nar?92:0))),y(p.s[2])-62,lw,54],[sx-8,y(p.s[2])-8,16,16]];if(bn)busy.push([Math.max(4,Math.min(W-lw-4,bx+12)),y(p.b[2])-62,lw,54],[bx-8,y(p.b[2])-8,16,16]);
+    let FZ=null;if(sn.fl!=null&&sn.fl>bot&&sn.fl<top){const fy=y(sn.fl),ft=`Freezing level ${Math.round(sn.fl/100)*100} ft`,fw=Math.ceil(tw(ft,'600 13px -apple-system,system-ui,sans-serif'));
+      const fc=[[W-8-fw,fy-6],[W-8-fw,fy+18],[8,fy-6],[8,fy+18]];[30,42,54,66,78].forEach(d=>fc.push([W-8-fw,fy-d],[W-8-fw,fy+d+12]));for(let i=fc.length-1;i>=0;i--)if(fc[i][1]<16||fc[i][1]>H-6)fc.splice(i,1);const fh=(x,b)=>busy.some(k=>x<k[0]+k[2]+4&&x+fw+4>k[0]&&b-15<k[1]+k[3]+3&&b+5>k[1]);
+      const pick=fc.find(([x,b])=>!fh(x,b))||fc[W<520?1:0];FZ={fy,ft,x:pick[0],b:pick[1]};busy.push([pick[0],pick[1]-15,fw,20])}
     if(snowLine!=null&&snowLine<p.s[2]){const sy=y(snowLine);o+=`<g clip-path="url(#mclip)"><rect x="0" y="0" width="${W}" height="${sy}" fill="var(--snow)" opacity=".92"/>${useSat?`<line x1="0" x2="${W}" y1="${sy}" y2="${sy}" stroke="light-dark(#7fb3d9,#9cc7e6)" stroke-width="2" stroke-dasharray="3 4"/>`:''}</g>`;
       const lab=useSat?`Snow seen by satellite from ~${(Math.round(sat.elev/100)*100).toLocaleString()} ft · ${mdS(sat.date)}`:`Snow from ~${(Math.round(snowLine/100)*100).toLocaleString()} ft · forecast`;
-      o+=`<g transform="translate(10 ${Math.min(H-40,sy+8)})"><rect width="${Math.round(lab.length*6.6+24)}" height="26" rx="13" fill="var(--card)" stroke="${useSat?'light-dark(#7fb3d9,#9cc7e6)':'var(--line)'}"/><text x="12" y="17.5" font-size="12.5" font-weight="600" fill="var(--ink)">${esc(lab)}</text></g>`}
-    if(sn.fl!=null&&sn.fl>bot&&sn.fl<top){const fy=y(sn.fl);o+=`<line x1="0" x2="${W}" y1="${fy}" y2="${fy}" stroke="#3a7bd5" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-8}" y="${W<520?fy+18:fy-6}" text-anchor="end" font-size="13" fill="#3a7bd5" font-weight="600">Freezing level ${Math.round(sn.fl/100)*100} ft</text>`}
-    const pin=(x,ft,label,t,w,right)=>{const py=y(ft),tx=right?x+12:x+12;return `<circle cx="${x}" cy="${py}" r="6" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/><g transform="translate(${tx},${py-62})"><rect width="${narrow?150:170}" height="54" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="10" y="20" font-size="13" fill="var(--mute)">${esc(label)} · ${ft.toLocaleString()} ft</text><text x="10" y="44" font-size="22" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" fill="var(--ink)">${t}  ·  ${w}</text></g>`};
+      const pw=Math.ceil(tw(lab,'600 12.5px -apple-system,system-ui,sans-serif'))+26,ph=26;
+      const hit=(x,yy)=>busy.some(b=>x<b[0]+b[2]+6&&x+pw+6>b[0]&&yy<b[1]+b[3]+4&&yy+ph+4>b[1]);
+      const cands=[[W-pw-10,sy+8],[W-pw-10,sy-ph-8],[10,sy+8],[10,sy-ph-8],[W-pw-10,sy+44],[10,sy+44],[W-pw-10,H-ph-10],[10,H-ph-10]].map(([x,yy])=>[Math.max(6,x),Math.max(6,Math.min(H-ph-6,yy))]);
+      const [lx,ly]=cands.find(([x,yy])=>!hit(x,yy))||cands[0];
+      o+=`<g transform="translate(${lx} ${ly})"><rect width="${pw}" height="26" rx="13" fill="var(--card)" stroke="${useSat?'light-dark(#7fb3d9,#9cc7e6)':'var(--line)'}"/><text x="12" y="17.5" font-size="12.5" font-weight="600" fill="var(--ink)">${esc(lab)}</text></g>`}
+    if(FZ){o+=`<line x1="0" x2="${W}" y1="${FZ.fy}" y2="${FZ.fy}" stroke="#3a7bd5" stroke-width="2" stroke-dasharray="6 5"/><text x="${FZ.x}" y="${FZ.b}" font-size="13" fill="#3a7bd5" font-weight="600" paint-order="stroke" stroke="light-dark(rgba(255,255,255,.7),rgba(0,0,0,.4))" stroke-width="3">${FZ.ft}</text>`}
+    const pin=(x,ft,label,t,w,sh)=>{const py=y(ft),tx=Math.max(4,Math.min(W-(narrow?150:170)-4,x+12-(sh||0)));return `<circle cx="${x}" cy="${py}" r="6" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/><g transform="translate(${tx},${py-62})"><rect width="${narrow?150:170}" height="54" rx="8" fill="var(--card)" stroke="var(--line)"/><text x="10" y="20" font-size="13" fill="var(--mute)">${esc(label)} · ${ft.toLocaleString()} ft</text><text x="10" y="44" font-size="22" font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="700" fill="var(--ink)">${t}  ·  ${w}</text></g>`};
     const narrow=W<420;
-    o+=pin(sx-(narrow?80:0),p.s[2],'Summit',fT(sn.t),fW(Math.max(sn.g??0,sn.free??0)));
+    o+=pin(sx,p.s[2],'Summit',fT(sn.t),fW(Math.max(sn.g??0,sn.free??0)),narrow?92:0);
     if(bn)o+=pin(bx,p.b[2],'Trailhead',fT(bn.t),fW(bn.g));
     svg.innerHTML=o};
   go();if(!svg._ro){svg._ro=new ResizeObserver(()=>svg._go&&svg._go());svg._ro.observe(svg)}svg._go=go;
