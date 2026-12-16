@@ -201,10 +201,10 @@ main{margin:0 auto}
 <nav class="subnav" id="subnav" aria-label="Sections"><div class="sn-in">
   <span class="sn-peak" id="snPeak"></span>
   <div class="sn-tabs" role="tablist" aria-label="Sections">
-    <button role="tab" data-tab="trail" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Trail Info</button>
-    <button role="tab" data-tab="summit" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-mtn"/></svg>Summit Info</button>
-    <button role="tab" data-tab="sar" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-sar"/></svg>Search &amp; Rescue</button>
-    <button role="tab" data-tab="report" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Report</button>
+    <button role="tab" data-tab="trail" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span class="tl">Trail Info</span><span class="ts" aria-hidden="true">Trail</span></button>
+    <button role="tab" data-tab="summit" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-mtn"/></svg><span class="tl">Summit Info</span><span class="ts" aria-hidden="true">Summit</span></button>
+    <button role="tab" data-tab="sar" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-sar"/></svg><span class="tl">Search &amp; Rescue</span><span class="ts" aria-hidden="true">Rescue</span></button>
+    <button role="tab" data-tab="report" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span class="tl">Report</span><span class="ts" aria-hidden="true">Report</span></button>
   </div></div></nav>
 <div class="app">
 
@@ -361,15 +361,7 @@ main{margin:0 auto}
   <p class="saynote"><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg><span>This is a read, not a go/no-go. The forecast and reports can’t see ice in a chute, a washed-out trail or rockfall. Turn around when your gut says so.</span></p>
 </section>
 
-<section data-tab="trail" class="card prepframe" aria-labelledby="prepH">
-  <div class="framehd"><h2 id="prepH"><svg class="ic" aria-hidden="true"><use href="#i-boot"/></svg> Before you go</h2><p>Pack for what the mountain and the climbers are saying, and take a look at the cameras.</p></div>
-  <div class="cols cols2">
-    <div class="panel"><h3 class="h"><svg class="ic" aria-hidden="true"><use href="#i-boot"/></svg> You need</h3>
-      <div class="need" id="need"></div><div class="pack" id="pack"></div>
-    </div>
-    <div class="panel campanel" id="trCams"></div>
-  </div>
-</section>
+
 
 <style>
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:end}
@@ -492,6 +484,16 @@ main{margin:0 auto}
 .av.now .tag.season{background:var(--l3);color:#fff}
 .av p{margin:0}.av .instead{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px;color:var(--spruce);font-weight:600}.av .instead .ic{margin-top:3px}
 </style>
+<section data-tab="trail" class="card prepframe" aria-labelledby="prepH">
+  <div class="framehd"><h2 id="prepH"><svg class="ic" aria-hidden="true"><use href="#i-boot"/></svg> Before you go</h2><p>Pack for what the mountain and the climbers are saying, and take a look at the cameras.</p></div>
+  <div class="cols cols2">
+    <div class="panel"><h3 class="h"><svg class="ic" aria-hidden="true"><use href="#i-boot"/></svg> You need</h3>
+      <div class="need" id="need"></div><div class="pack" id="pack"></div>
+    </div>
+    <div class="panel campanel" id="trCams"></div>
+  </div>
+</section>
+
 <section data-tab="trail" class="card avoid" aria-labelledby="avH">
   <h2 class="h" id="avH"><svg class="ic" aria-hidden="true"><use href="#i-ban"/></svg> Avoid on <span id="avName">this mountain</span></h2>
   <p class="note" style="margin:4px 0 0">Specific spots where people get hurt on this peak. Cards tagged “Now” apply in the current season. Ask the ranger station what's changed before you go.</p>
@@ -1538,6 +1540,73 @@ main{gap:28px!important}
 .card.trail .wuwhy summary:focus-visible{outline:3px solid color-mix(in srgb,var(--spruce) 50%,transparent);outline-offset:2px;border-radius:16px}
 .card.trail .wuwhy table{background:var(--card)}
 @media(max-width:600px){.wwgo{display:none}.wwtx small{font-size:13px}}
+</style>
+<style id="p27">
+/* Phone layout pass */
+.sn-tabs [role=tab] .ts{display:none}
+#trH,#avH{display:block}
+#trH>.ic,#avH>.ic{display:inline-block;vertical-align:-0.12em;margin-right:8px}
+@media(max-width:600px){
+ .sn-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;overflow:visible;width:100%;margin:0}
+ .sn-tabs [role=tab]{flex-direction:column;gap:3px;justify-content:center;min-width:0;padding:7px 2px!important;font-size:12.5px!important;line-height:1.1;min-height:52px}
+ .sn-tabs [role=tab] .ic{display:block!important;width:18px;height:18px}
+ .sn-tabs [role=tab] .tl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .sn-tabs [role=tab]{position:relative}
+ .sn-tabs [role=tab] .ts{display:block;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .menu{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;overflow:visible!important}
+ .menu>div{min-width:0}
+ .menu .mbtn{width:100%;justify-content:center;white-space:normal;text-align:center;line-height:1.15;font-size:14px;padding:8px 4px;min-height:44px}
+ .menu .mbtn .chev{flex:none}
+ #pMeta{gap:6px 14px}
+ #pMeta span{white-space:nowrap}
+ .heronow{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .heronow span{white-space:normal!important;flex-wrap:wrap;justify-content:flex-start;border-radius:16px!important;padding:8px 12px!important;line-height:1.25;min-width:0}
+ .snowbtns{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+ .snowbtns button[data-kit]{white-space:normal;line-height:1.2;min-height:48px;border-radius:14px!important;padding:8px 10px!important;text-align:center}
+ .snowbtns button[data-kit=axe]{grid-column:1/-1}
+ .q{display:grid;gap:10px}
+ .wt{flex-direction:column;gap:2px!important;align-items:flex-start!important;min-width:0}
+ .wt b,.wt span{display:block!important;position:static!important;margin:0!important}
+ .wrow{gap:6px 12px!important}
+ .card{padding-left:16px;padding-right:16px}
+ .menu .mbtn{font-size:13.5px;gap:3px;padding:8px 2px}
+ .menu .mbtn .chev{width:10px;height:10px}
+ .dk{white-space:nowrap;margin-top:4px}
+ .sum{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:360px){.menu .mbtn{font-size:12px;padding:8px 1px}.menu .mbtn .chev{display:none}.wx>.ic{display:none}.wx b{font-size:20px!important}.wt b{font-size:15px!important}.wrow{gap:6px 8px!important;padding:10px 6px!important}.heronow{grid-template-columns:1fr}.sn-tabs [role=tab]{font-size:11.5px!important}}
+</style>
+<style id="p28">
+/* Compact hero on Summit Info, Search & Rescue and Report */
+body[data-tab]:not([data-tab=trail]) .hero .in{padding:16px clamp(18px,3vw,36px) 22px;gap:8px}
+body[data-tab]:not([data-tab=trail]) .hero .bar{position:absolute;top:10px;right:clamp(18px,3vw,36px);z-index:1}
+body[data-tab]:not([data-tab=trail]) .hero .credit{font-size:11px;opacity:.6}
+body[data-tab]:not([data-tab=trail]) .hero h2#pName{margin-top:22px;font-size:clamp(28px,3.6vw,40px);line-height:1.05}
+body[data-tab]:not([data-tab=trail]) .hero .meta{margin-top:4px;font-size:14px}
+body[data-tab]:not([data-tab=trail]) .hero .heronow{margin-top:8px}
+body[data-tab]:not([data-tab=trail]) .hero .heronow span{font-size:13px;padding:5px 12px}
+body[data-tab]:not([data-tab=trail]) .hero .heronow strong{font-size:15px}
+body[data-tab]:not([data-tab=trail]) #updated{display:none}
+body[data-tab]:not([data-tab=trail]) .hero .bg{background-position:center 45%}
+@media(max-width:600px){
+ body[data-tab]:not([data-tab=trail]) .hero .bar{position:static}
+ body[data-tab]:not([data-tab=trail]) .hero h2#pName{margin-top:6px;font-size:28px}
+ body[data-tab]:not([data-tab=trail]) .hero .heronow{display:flex!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin-right:calc(-1*clamp(18px,3vw,36px));padding-right:18px}
+ body[data-tab]:not([data-tab=trail]) .hero .heronow::-webkit-scrollbar{display:none}
+ body[data-tab]:not([data-tab=trail]) .hero .heronow span{flex:none;white-space:nowrap!important;border-radius:99px!important;padding:5px 11px!important}
+}
+</style>
+<style id="p29">
+/* Hero stats spacing */
+#pMeta{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 32px!important}
+#pMeta span{display:inline-flex;align-items:center}
+#pMeta span{gap:7px}
+#pMeta strong{margin-left:2px}
+/* Start-time contrast on the glass card */
+#st2 .clock span{color:light-dark(#2c2c2e,#ececf0)!important;font-size:15px;font-weight:600}
+#st2 .dl .ticks{color:light-dark(#2c2c2e,#ececf0)!important;font-size:13px;font-weight:600}
+#st2 #srMark{color:light-dark(#9a3f00,#ffb36b)!important;font-weight:700}
+@media(max-width:600px){#pMeta{gap:6px 22px!important}}
 </style>
 <script>
 {
@@ -2811,7 +2880,7 @@ function goSummary(){const r=curRoute();const who=({casual:'first-timer',mid:'re
 
 // ---------- Section tabs
 let tab=store.get('sc_tab','trail');
-function setTab(t,scroll){tab=t;store.set('sc_tab',t);if(t==='trail')setTimeout(()=>{try{renderWayUp()}catch(e){}},0);document.querySelectorAll('[data-tab]').forEach(el=>{if(el.getAttribute('role')==='tab')return;el.hidden=el.dataset.tab!==t||el.dataset.off==='1'});
+function setTab(t,scroll){tab=t;document.body.dataset.tab=t;store.set('sc_tab',t);if(t==='trail')setTimeout(()=>{try{renderWayUp()}catch(e){}},0);document.querySelectorAll('[data-tab]').forEach(el=>{if(el.getAttribute('role')==='tab')return;el.hidden=el.dataset.tab!==t||el.dataset.off==='1'});
   document.querySelectorAll('.sn-tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===t)));
   $('hero').classList.toggle('compact',t!=='trail');if(map3d&&t==='trail')setTimeout(()=>map3d.resize(),30);
   if(scroll){const y=$('hero').getBoundingClientRect().top+scrollY-($('topbar').offsetHeight+$('subnav').offsetHeight);window.scrollTo({top:t==='trail'?0:Math.max(0,y+($('hero').offsetHeight-140)),behavior:'smooth'})}}
